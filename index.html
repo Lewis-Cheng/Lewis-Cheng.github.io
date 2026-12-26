@@ -3,43 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lewis Cheng — Data Science, Computer Vision &amp; 3D Generative AI</title>
+  <title>Lewis Cheng — Public-Health &amp; Medical Data Science, 3D Vision &amp; Applied AI</title>
   <meta
     name="description"
-    content="Portfolio of Lewis Cheng (Cheng Cho Yu) — Data Science Graduate from City University of Hong Kong specializing in Computer Vision, 3D Reconstruction, Generative AI, NLP & LLMs."
+    content="Portfolio of Lewis Cheng (Cheng Cho Yu) — CityU Data Science graduate (Top 10% Capstone) and Undergraduate Research Assistant focusing on medical/public-health data science, 3D computer vision, digital watermarking, and applied AI."
   />
   <meta name="author" content="Lewis Cheng (Cheng Cho Yu)" />
 
-  <meta property="og:title" content="Lewis Cheng — Data Science, Computer Vision &amp; 3D Generative AI" />
+  <meta property="og:title" content="Lewis Cheng — Health &amp; Applied Data Science, 3D Vision &amp; AI" />
   <meta
     property="og:description"
-    content="Projects, verified benchmarks, and interactive data graphs across 3D reconstruction, ultrasound imaging, FinBERT LoRA + RAG, Conformer speech models, and quantitative ML."
+    content="CityU Research Assistant &amp; Data Science graduate showcasing 3D/4D human motion recovery, biomedical ultrasound CV, Hong Kong public-sector analytics, rare-event ML, and LoRA/RAG systems."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lewis-cheng.github.io/" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-
-  <!-- Clean Modern Sans Typography (photography-portfolio style) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <!-- Scroll-activated blurred & translucent ML Pipeline backdrop (visible only while reading #projects) -->
+  <!-- Scroll-activated abstract blurred ML pipeline backdrop (NO ghost text; visible only while reading #projects) -->
   <div class="projects-pipeline-bg" id="projects-pipeline-bg" aria-hidden="true"></div>
 
   <!-- Top Announcement Strip -->
   <div class="announce-bar">
     <div class="announce-inner">
-      <span><span class="announce-dot" aria-hidden="true"></span>Data Science Graduate · Open to ML, Computer Vision &amp; 3D AI Roles in Hong Kong SAR</span>
-      <a class="announce-link" href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
+      <span><span class="announce-dot" aria-hidden="true"></span>Targeting Public-Health &amp; Medical Data Science · Computer Vision · Applied AI (Hong Kong SAR)</span>
+      <a class="announce-link" href="cv.html">Download CV (PDF) →</a>
     </div>
   </div>
 
@@ -50,7 +47,7 @@
         <span class="brand-mark">LC</span>
         <span class="brand-text">
           <span class="brand-name">Lewis Cheng</span>
-          <span class="brand-sub">Data Science &amp; AI</span>
+          <span class="brand-sub">Health &amp; Applied Data Science</span>
         </span>
       </a>
 
@@ -61,7 +58,7 @@
         <a href="#hero-credentials" class="nav-link">Certifications</a>
         <a href="#experience" class="nav-link">Experience</a>
         <span class="nav-divider" aria-hidden="true"></span>
-        <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer" class="nav-repo-pill">GitHub · 11</a>
+        <a href="cv.html" class="nav-repo-pill">Resume / CV</a>
       </nav>
 
       <div class="nav-right">
@@ -76,42 +73,44 @@
   </header>
 
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
-    <a href="#projects">Selected Projects</a>
+    <a href="#projects">Featured Projects</a>
     <a href="#benchmarks">Benchmarks &amp; Graphs</a>
     <a href="#architecture">The AI &amp; 3D Stack</a>
     <a href="#hero-credentials">IBM Certifications</a>
     <a href="#experience">Experience &amp; Education</a>
+    <a href="cv.html">Resume / CV (PDF)</a>
     <a href="#contact">Contact</a>
   </nav>
 
   <main>
-    <!-- 1. Bright Centered Hero with Animated KPI Rings -->
+    <!-- 1. Bright Centered Hero with Self-Description + 5 IBM Certifications -->
     <section class="hero" id="about">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <div class="hero-pill">
           <span class="announce-dot" aria-hidden="true"></span>
-          <span>Cheng Cho Yu · BSc Data Science, City University of Hong Kong</span>
+          <span>Cheng Cho Yu · CityU Data Science (Top 10% Capstone) · Research Assistant</span>
         </div>
         <h1 class="hero-title">
-          Lewis Cheng — <span class="accent">AI &amp; 3D Vision</span>
+          Lewis Cheng — <span class="accent">Health, 3D Vision &amp; AI</span>
         </h1>
         <p class="hero-lead">
-          Data Science graduate specializing in Computer Vision, 3D Reconstruction, Generative AI,
-          and applied LLM systems—backed by honest cross-validation, reproducible benchmarks, and
-          production-ready engineering.
+          Undergraduate Research Assistant at City University of Hong Kong building reliable,
+          leak-free machine learning systems across medical ultrasound, 3D/4D motion recovery,
+          public-sector mobility data, and applied NLP.
         </p>
 
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-lg btn-primary">Explore Projects →</a>
-          <a href="#benchmarks" class="btn btn-lg btn-gold">View Data Graphs</a>
+          <a href="#projects" class="btn btn-lg btn-primary">Explore Featured Work →</a>
+          <a href="cv.html" class="btn btn-lg btn-gold">Download CV (PDF)</a>
           <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-secondary">LinkedIn</a>
           <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-secondary">GitHub</a>
         </div>
 
         <div class="hero-emails">
           <a class="hero-email-link" href="mailto:dataworkch@gmail.com">dataworkch@gmail.com</a>
-          <a class="hero-email-link" href="mailto:chengchoyu2003@gmail.com">chengchoyu2003@gmail.com</a>
+          <span style="color:#CBD5E1">·</span>
+          <span>Hong Kong SAR</span>
         </div>
 
         <div class="hero-profile-grid" id="hero-profile-grid">
@@ -121,41 +120,43 @@
       </div>
     </section>
 
-    <!-- 2. HIGHEST CONTENT SECTION: Selected Projects (with scroll-activated blurred pipeline backdrop) -->
+    <!-- 2. HIGHEST CONTENT SECTION: 5 Curated Flagship Case Studies + Compact GitHub Strip -->
     <section class="section section-projects" id="projects">
       <div class="container">
         <div class="section-header-center">
-          <span class="section-kicker">01 · Selected Projects</span>
-          <h2 class="section-title">Featured Systems &amp; Repositories</h2>
+          <span class="section-kicker">01 · Featured Case Studies</span>
+          <h2 class="section-title">Selected Research &amp; ML Systems</h2>
           <p class="section-subtitle">
-            Four flagship projects arranged along an interactive technical spine, followed by the
-            complete filterable archive of all eleven public GitHub repositories.
+            Five curated case studies emphasizing biomedical imaging, public-sector Hong Kong data,
+            rare-event statistical modeling, 3D/4D research, and production MLOps.
           </p>
         </div>
 
         <div class="spine-wrapper" id="flagship-spine"></div>
 
-        <div class="archive-header">
-          <h3 class="archive-title">Complete Repository Archive (11)</h3>
+        <!-- Compact Additional Open-Source Strip (replaces homework dilution) -->
+        <div class="more-repos-box">
+          <div class="more-repos-head">
+            <div>
+              <h3 class="more-repos-title">Additional Open-Source Repositories</h3>
+              <p class="graph-sub">Six supporting repositories covering speech Conformers, 3D distillation, NLP, self-supervised CV, RecSys, and time-series simulation.</p>
+            </div>
+            <a class="btn btn-sm btn-secondary" href="https://github.com/Lewis-Cheng?tab=repositories" target="_blank" rel="noopener noreferrer">View All on GitHub →</a>
+          </div>
+          <div class="more-repos-grid" id="more-repos-grid"></div>
         </div>
-        <div class="archive-toolbar">
-          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter repositories by category"></div>
-          <label for="archive-search" class="sr-only">Search repositories</label>
-          <input type="search" id="archive-search" class="input search-input" placeholder="Search model, metric, or tool…" autocomplete="off" />
-        </div>
-        <div class="archive-grid" id="archive-grid"></div>
       </div>
     </section>
 
-    <!-- 3. Rich Benchmarks & 4 Interactive SVG Data Graphs -->
+    <!-- 3. Verified Benchmarks & Statistically Proper Graphs -->
     <section class="section section-alt" id="benchmarks">
       <div class="container">
         <div class="section-header-center">
           <span class="section-kicker">02 · Empirical Evidence</span>
-          <h2 class="section-title">Verified Benchmarks &amp; Graphs</h2>
+          <h2 class="section-title">Verified Benchmarks &amp; Statistical Plots</h2>
           <p class="section-subtitle">
-            Interactive charts compiled directly from repository evaluation logs, cross-validation
-            runs, and latency benchmarks.
+            Reported transparently with dataset context, sample standard deviations, and honest
+            baseline comparisons—never mixing unrelated tasks on a single curve.
           </p>
         </div>
 
@@ -165,12 +166,12 @@
             <div class="graph-head">
               <div>
                 <h3 class="graph-title">Benchmark Explorer</h3>
-                <p class="graph-sub">Compare accuracy, LoRA serving efficiency, and dataset scale across projects.</p>
+                <p class="graph-sub">Switch between task metrics (qualified by dataset), LoRA memory/serving efficiency, and corpus scale.</p>
               </div>
               <label for="bench-select" class="sr-only">Benchmark Dimension</label>
               <select id="bench-select" class="select-ctrl">
-                <option value="accuracy">Accuracy, F1 &amp; ROC-AUC</option>
-                <option value="efficiency">LoRA Efficiency &amp; Serving</option>
+                <option value="accuracy">Task Scores (With Baseline Refs)</option>
+                <option value="efficiency">LoRA Footprint &amp; Serving</option>
                 <option value="scale">Dataset &amp; Corpus Scale</option>
               </select>
             </div>
@@ -183,7 +184,7 @@
             <div class="graph-head">
               <div>
                 <h3 class="graph-title">FinBERT LoRA Per-Class Scores</h3>
-                <p class="graph-sub">Test set breakdown (n = 995) and serving latency percentiles (16.91 QPS).</p>
+                <p class="graph-sub">Custom expanded tech-sentiment test split (n = 995; PhraseBank ref: 85.0%). Serving: 16.91 QPS.</p>
               </div>
               <div class="legend-row">
                 <span class="legend-item"><span class="legend-swatch" style="background:#2563EB"></span>Precision</span>
@@ -195,28 +196,24 @@
             <div class="latency-strip" id="latency-strip"></div>
           </div>
 
-          <!-- Graph 3: 5-Fold Cross-Validation Stability Line Chart -->
+          <!-- Graph 3: Statistically Proper Discrete 5-Fold CV Bar Subplots (Mean ± SD) -->
           <div class="card">
             <div class="graph-head">
               <div>
-                <h3 class="graph-title">5-Fold Cross-Validation Stability</h3>
-                <p class="graph-sub">Hover or tap any fold point to inspect exact accuracy and ROC-AUC.</p>
+                <h3 class="graph-title">5-Fold CV Distribution (Mean ± SD)</h3>
+                <p class="graph-sub">Discrete bar plots per unordered fold on independent axes. Hover or tap any bar for exact delta.</p>
               </div>
-              <span class="cv-readout" id="cv-readout">Mean: 90.70% · AUC 80.20%</span>
+              <span class="cv-readout" id="cv-readout">Hover a fold bar</span>
             </div>
-            <div id="fold-cv-chart"></div>
-            <div class="legend-row" style="margin-top:12px">
-              <span class="legend-item"><span class="legend-swatch" style="background:#6D28D9"></span>Sentiment Bi-LSTM Acc (Mean 90.70%)</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:#2563EB"></span>Tabular MLP ROC-AUC (Mean 80.20%)</span>
-            </div>
+            <div class="cv-subplots" id="fold-cv-chart"></div>
           </div>
 
           <!-- Graph 4: Dual Donut Charts -->
           <div class="card graph-card-full">
             <div class="graph-head">
               <div>
-                <h3 class="graph-title">Parameter Efficiency &amp; Portfolio Mix</h3>
-                <p class="graph-sub">LoRA trainable adapter footprint (109.48M base BERT) and distribution across 11 public repos.</p>
+                <h3 class="graph-title">Parameter Efficiency &amp; Repository Domain Mix</h3>
+                <p class="graph-sub">LoRA trainable adapter footprint (109.48M base BERT) and domain distribution across 11 public GitHub repositories.</p>
               </div>
             </div>
             <div class="donuts-grid" id="donuts-grid"></div>
@@ -232,11 +229,10 @@
           <span class="section-kicker">03 · Capabilities &amp; Stack</span>
           <h2 class="section-title">The AI &amp; 3D Stack</h2>
           <p class="section-subtitle">
-            Select any domain pillar around the core architecture to explore tools, frameworks,
-            and research methods.
+            Select any domain pillar around the core architecture to explore tools, validation
+            protocols, and research methods.
           </p>
         </div>
-
         <div class="hub-grid">
           <div class="hub-col left" id="hub-left"></div>
           <div class="hub-center" id="hub-center"></div>
@@ -245,15 +241,15 @@
       </div>
     </section>
 
-    <!-- 4. BOTTOM SECTION: Education & Working Experience -->
-    <section class="section" id="experience">
+    <!-- 5. BOTTOM SECTION: Education & Targeted Working Experience -->
+    <section class="section section-warm" id="experience">
       <div class="container">
         <div class="section-header-center">
           <span class="section-kicker">04 · Background</span>
-          <h2 class="section-title">Education &amp; Working Experience</h2>
+          <h2 class="section-title">Education &amp; Relevant Experience</h2>
           <p class="section-subtitle">
-            Academic training in Data Science at City University of Hong Kong alongside industry
-            internships and operational experience.
+            CityU Data Science training paired with supervised AI research and digital analytics
+            experience—aligned for public-health, medical vision, and applied AI roles.
           </p>
         </div>
 
@@ -263,51 +259,57 @@
             <div id="education-list"></div>
           </div>
           <div>
-            <h3 class="cv-heading">Working Experience</h3>
+            <h3 class="cv-heading">Research &amp; Work Experience</h3>
             <div class="exp-list" id="experience-list"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Contact & Dispatch -->
+    <!-- 6. Recruiter-Friendly Contact (Webmail-Safe, Single Email, Printable CV) -->
     <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-header-center">
           <span class="section-kicker">05 · Contact</span>
           <h2 class="section-title">Get In Touch</h2>
           <p class="section-subtitle">
-            Open to research collaborations, applied ML/CV roles, and technical discussions.
+            Available for Public-Health &amp; Medical Data Science, Computer Vision, and Applied AI
+            opportunities in Hong Kong SAR.
           </p>
         </div>
 
         <div class="contact-grid">
           <div class="card card-accent">
-            <h3 class="cv-heading">Direct Channels</h3>
-            <div id="contact-emails"></div>
+            <h3 class="cv-heading">Direct Contact</h3>
+            <div class="email-row">
+              <div>
+                <div class="email-label">Primary Email</div>
+                <div class="email-addr">dataworkch@gmail.com</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-shrink:0">
+                <button class="btn btn-sm btn-ghost" type="button" id="copy-main-email">Copy</button>
+                <a class="btn btn-sm btn-primary" href="mailto:dataworkch@gmail.com">Mail App</a>
+              </div>
+            </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+              <a class="btn btn-md btn-gold" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dataworkch@gmail.com&amp;su=Opportunity%20%2F%20Research%20Inquiry%20-%20Lewis%20Cheng" target="_blank" rel="noopener noreferrer">Compose in Gmail →</a>
+              <a class="btn btn-md btn-secondary" href="cv.html">Download CV (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="cv-heading">Target Roles &amp; Profiles</h3>
+            <div class="tag-row" style="margin-bottom:16px" id="target-role-tags"></div>
+            <p class="exp-desc" style="margin-bottom:18px">
+              Whether hiring for Hong Kong public-health analytics (e.g., Department of Health),
+              biomedical/3D computer vision, or applied ML engineering, feel free to review the
+              1-page printable CV or connect directly on LinkedIn.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
               <a class="btn btn-md btn-primary" href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
               <a class="btn btn-md btn-secondary" href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
             </div>
           </div>
-
-          <form class="card" id="contact-form" novalidate>
-            <h3 class="cv-heading">Send a Message</h3>
-            <div class="form-group">
-              <label class="form-label" for="cf-name">Your Name</label>
-              <input class="input" id="cf-name" type="text" placeholder="Alex Chan" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="cf-email">Your Email</label>
-              <input class="input" id="cf-email" type="email" placeholder="you@organization.com" />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="cf-msg">Message</label>
-              <textarea class="input" id="cf-msg" placeholder="Role, research topic, or collaboration details…"></textarea>
-              <div class="form-error" id="cf-error"></div>
-            </div>
-            <button class="btn btn-md btn-primary" type="submit" style="width:100%">Send Message →</button>
-          </form>
         </div>
       </div>
     </section>
@@ -318,19 +320,20 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4 class="footer-col-title">Flagship Work</h4>
+          <h4 class="footer-col-title">Featured Case Studies</h4>
           <ul>
-            <li><a href="https://github.com/Lewis-Cheng/finbert-lora-rag-sentiment" target="_blank" rel="noopener noreferrer">FinBERT LoRA &amp; RAG</a></li>
+            <li><a href="#projects">CityU 3D/4D Motion &amp; Watermarking</a></li>
             <li><a href="https://github.com/Lewis-Cheng/kaggle_UMUD" target="_blank" rel="noopener noreferrer">Kaggle UMUD Ultrasound</a></li>
-            <li><a href="https://github.com/Lewis-Cheng/speaker-recognition-conformer-voxceleb" target="_blank" rel="noopener noreferrer">VoxCeleb1 Conformer</a></li>
-            <li><a href="https://github.com/Lewis-Cheng/nerf-gan-eg3d-distillation-losses" target="_blank" rel="noopener noreferrer">EG3D NeRF-GAN Distillation</a></li>
+            <li><a href="https://github.com/Lewis-Cheng/hk-border-traffic-analytics" target="_blank" rel="noopener noreferrer">HK Border Mobility Analytics</a></li>
+            <li><a href="https://github.com/Lewis-Cheng/imbalanced-tabular-classification-pytorch" target="_blank" rel="noopener noreferrer">Rare-Event Tabular ML</a></li>
+            <li><a href="https://github.com/Lewis-Cheng/finbert-lora-rag-sentiment" target="_blank" rel="noopener noreferrer">FinBERT LoRA &amp; RAG</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4 class="footer-col-title">Explore</h4>
           <ul>
-            <li><a href="#projects">Selected Projects</a></li>
-            <li><a href="#benchmarks">Benchmarks &amp; Graphs</a></li>
+            <li><a href="#projects">Featured Projects</a></li>
+            <li><a href="#benchmarks">Benchmarks &amp; Plots</a></li>
             <li><a href="#architecture">The AI &amp; 3D Stack</a></li>
             <li><a href="#experience">Experience &amp; Education</a></li>
           </ul>
@@ -338,9 +341,9 @@
         <div class="footer-col">
           <h4 class="footer-col-title">Credentials</h4>
           <ul>
+            <li><a href="cv.html">Printable CV / Resume (PDF)</a></li>
             <li><a href="#hero-credentials">IBM AI Certifications (5)</a></li>
             <li><a href="#experience">BSc Data Science · CityU</a></li>
-            <li><a href="https://github.com/Lewis-Cheng/finbert-sentiment-baseline-audit" target="_blank" rel="noopener noreferrer">FinBERT Architecture Audit</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -349,13 +352,14 @@
             <li><a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer">GitHub · Lewis-Cheng</a></li>
             <li><a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">LinkedIn · lewis-chengccy</a></li>
             <li><a href="mailto:dataworkch@gmail.com">dataworkch@gmail.com</a></li>
-            <li><a href="mailto:chengchoyu2003@gmail.com">chengchoyu2003@gmail.com</a></li>
+            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dataworkch@gmail.com" target="_blank" rel="noopener noreferrer">Compose in Gmail</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div class="footer-icons">
+          <a href="cv.html">CV (PDF)</a>
           <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="mailto:dataworkch@gmail.com">Email</a>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lewis Cheng (Cheng Cho Yu) — Curriculum Vitae</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111827;
+      --body: #374151;
+      --muted: #6B7280;
+      --accent: #A16207;
+      --border: #E2E8F0;
+      --bg-page: #F8FAFC;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-page);
+      color: var(--body);
+      line-height: 1.45;
+      font-size: 13px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+    }
+    .tb-btn.primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .sheet {
+      max-width: 820px;
+      margin: 16px auto 40px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 4px solid #CA8A04;
+      border-radius: 8px;
+      padding: 36px 42px;
+      box-shadow: 0 14px 36px -18px rgba(15, 23, 42, 0.16);
+    }
+    .cv-header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .cv-name {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .cv-role {
+      margin: 2px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .cv-contact {
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .cv-contact a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px dotted #CBD5E1;
+    }
+    h2 {
+      margin: 16px 0 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+    }
+    p { margin: 0 0 6px; }
+    .item { margin-bottom: 10px; }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .item-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .item-meta {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .item-sub {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    ul {
+      margin: 3px 0 0;
+      padding-left: 16px;
+    }
+    li { margin-bottom: 2px; font-size: 12.2px; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 18px;
+      font-size: 12px;
+    }
+    .skills-grid strong { color: var(--ink); }
+    .cert-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+      font-size: 11.5px;
+    }
+    .cert-list span { color: var(--muted); font-family: "JetBrains Mono", monospace; font-size: 10px; }
+    @media (max-width: 640px) {
+      .sheet { padding: 24px 20px; }
+      .cv-contact { text-align: left; }
+      .skills-grid, .cert-list { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #FFFFFF; font-size: 11px; line-height: 1.38; }
+      .toolbar { display: none !important; }
+      .sheet {
+        margin: 0;
+        padding: 18px 24px;
+        border: none;
+        border-top: 3px solid #CA8A04;
+        box-shadow: none;
+        max-width: 100%;
+      }
+      @page { size: A4; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="tb-btn" href="index.html">← Back to Portfolio</a>
+    <button class="tb-btn primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="cv-header">
+      <div>
+        <h1 class="cv-name">Lewis Cheng (Cheng Cho Yu)</h1>
+        <div class="cv-role">Public-Health &amp; Medical Data Science · Computer Vision · Applied AI</div>
+      </div>
+      <div class="cv-contact">
+        Hong Kong SAR · <a href="mailto:dataworkch@gmail.com">dataworkch@gmail.com</a><br />
+        <a href="https://lewis-cheng.github.io" target="_blank" rel="noopener">lewis-cheng.github.io</a> ·
+        <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener">github.com/Lewis-Cheng</a> ·
+        <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener">linkedin.com/in/lewis-chengccy</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Profile Summary</h2>
+      <p>
+        City University of Hong Kong Data Science graduate (Top 10% final-year capstone in computer vision and geometric modeling)
+        with supervised university research experience in 3D/4D human motion recovery and digital watermarking robustness.
+        Experienced in leak-free validation, biomedical ultrasound geometry, Hong Kong public-sector data analysis, rare-event
+        imbalanced classification, and reproducible ML engineering—focused on evidence-aligned claims and honest evaluation.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">City University of Hong Kong — Bachelor of Data Science</div>
+          <div class="item-meta">Sep 2022 – Aug 2026</div>
+        </div>
+        <div class="item-sub">Department of Data Science · Hong Kong SAR</div>
+        <ul>
+          <li>Completed a <strong>top-10% graduating-cohort capstone project</strong> formulating and defending a computer-vision and geometric-modeling pipeline before faculty examiners.</li>
+          <li>Relevant coursework: Computer Vision, 3D Reconstruction, Gaussian Splatting, Generative AI, NLP, LLMs, Reinforcement Learning, Statistics, and Big Data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Research &amp; Work Experience</h2>
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">Undergraduate Research Assistant (Supervised Research)</div>
+          <div class="item-meta">May 2025 – Present</div>
+        </div>
+        <div class="item-sub">Department of Data Science, City University of Hong Kong · Hong Kong SAR</div>
+        <ul>
+          <li>Contribute across laboratory meetings, literature synthesis, experiment planning, code review, and research manuscript preparation under faculty supervision.</li>
+          <li><strong>3D Vision &amp; Human Motion Recovery:</strong> Recovered human motion from sparse, uncalibrated consumer video (kata karate setting), diagnosed brittleness in generative 4D baselines, and rebuilt an evaluation pipeline attending to both joint orientation and temporal timing.</li>
+          <li><strong>Digital Watermarking &amp; Content Protection:</strong> Conducted threat-model analysis and robustness experiments under common manipulations, keeping all claims strictly aligned with empirical findings.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">Digital Marketing Intern</div>
+          <div class="item-meta">Jul 2024 – Aug 2024</div>
+        </div>
+        <div class="item-sub">R-Digital Limited · Hong Kong SAR (Hybrid)</div>
+        <ul>
+          <li>Supported data-driven digital campaigns, consumer market trend research, webpage design &amp; development, SEO/SEM reporting, and Excel analytics across multi-platform channels.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected Technical Projects</h2>
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">Medical Ultrasound Muscle Architecture (Kaggle UMUD)</div>
+          <div class="item-meta">github.com/Lewis-Cheng/kaggle_UMUD</div>
+        </div>
+        <ul>
+          <li>Built a ResNet34 U-Net (aponeurosis + fascicle segmentation at 384×576) with classical geometry to predict pennation angle, fascicle length, and muscle thickness (best Public LB: 0.29895; honest dHash/LOOCV S: 0.1345 on n=35 expert consensus).</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">Hong Kong Cross-Border Mobility &amp; Decision-Tree Analytics</div>
+          <div class="item-meta">github.com/Lewis-Cheng/hk-border-traffic-analytics</div>
+        </div>
+        <ul>
+          <li>Consolidated 11,210 official daily passenger records (2021–2024) across 5 Hong Kong land checkpoints; isolated post-reopening regimes for regression trend modeling (+76.12 pax/day Lo Wu departure slope) and decision-tree reporting.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">Rare-Event Imbalanced Tabular Classification (PyTorch)</div>
+          <div class="item-meta">github.com/Lewis-Cheng/imbalanced-tabular-classification-pytorch</div>
+        </div>
+        <ul>
+          <li>Modeled 17.1:1 class skew (14,971 rows, 40 features, 5.52% positive) via RobustScaler, PCA (95% variance), class weights, interaction features, and 5-fold stratified CV threshold tuning (0.8020 ± 0.0194 mean AUC; 0.8296 best Val AUC, 0.4646 F1).</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">Production Domain NLP &amp; Weaviate RAG (FinBERT LoRA)</div>
+          <div class="item-meta">github.com/Lewis-Cheng/finbert-lora-rag-sentiment</div>
+        </div>
+        <ul>
+          <li>Extended ProsusAI/FinBERT with PEFT/LoRA (2.36M / 109.48M trainable params, 97.85% reduction, ~9 MB adapter), Optuna tuning, Weaviate RAG, data leakage validators, pytest, Docker Compose, and GitHub Actions CI. Achieved 96.28% acc / 0.9620 Macro F1 on a custom expanded tech-sentiment test split (n=995; PhraseBank ref: 85.0%).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div><strong>Languages &amp; Analytics:</strong> Python, SQL, C++, pandas, NumPy, SciPy, Excel</div>
+        <div><strong>ML &amp; Deep Learning:</strong> PyTorch, TensorFlow/Keras, scikit-learn, Optuna, W&amp;B</div>
+        <div><strong>Vision &amp; 3D AI:</strong> ResNet U-Net, Gaussian Splatting, EG3D/NeRF, MoCo v2, Pose/Motion</div>
+        <div><strong>NLP &amp; Engineering:</strong> Hugging Face, LoRA/PEFT, Weaviate RAG, Flask, Docker, CI/CD</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>IBM Certifications (Nov–Dec 2026)</h2>
+      <div class="cert-list">
+        <div>Build &amp; Deploy AI Apps with Python &amp; Flask <span>(9O67O5ZB57G2)</span></div>
+        <div>Python for Data Science &amp; AI <span>(3OYB1A9RP1XK)</span></div>
+        <div>Prompt Engineering for Generative AI <span>(G9ZUFFD669EB)</span></div>
+        <div>Generative AI Essentials <span>(60T5KIT6I6L7)</span></div>
+        <div>AI Foundations: How AI Works <span>(Z0KJCUSH3NFJ)</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

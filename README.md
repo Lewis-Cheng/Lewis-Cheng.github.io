@@ -1,10 +1,13 @@
-# Lewis Cheng — Personal Data Science & AI Portfolio
+# Lewis Cheng — Health, 3D Vision & Applied AI Portfolio
 
-Personal portfolio website hosted at **[https://lewis-cheng.github.io](https://lewis-cheng.github.io)** featuring:
-- **Bright Modern Sans Typography** (`Inter` + `JetBrains Mono`) on crisp light surfaces (`#FFFFFF`, `#F8FAFC`, `#FAF8F3`) accented with warm gold (`#CA8A04`), royal purple (`#6D28D9`), blue (`#2563EB`), and emerald (`#16A34A`).
-- **Hero Self-Description & IBM Certifications** — Highlights Lewis's top-10% CityU Data Science capstone, supervised research in 3D/4D human motion recovery and digital watermarking, and all 5 verified IBM AI certifications with one-click Credential ID copy.
-- **Scroll-Activated Blurred ML Pipeline Backdrop** — A softly blurred, translucent end-to-end ML & 3D Vision pipeline schematic gently fades in behind frosted project cards **only while reading `#projects`**.
-- **GelData Layout & Interactive Graphs** — Alternating zig-zag flagship project spine, filterable 11-repo archive, 4 interactive SVG data graphs (`Benchmark Explorer`, `FinBERT Per-Class + Latency`, `5-Fold CV Stability`, `LoRA & Domain Donuts`), hub-and-spoke stack diagram, bottom Experience & Education section, and 4-column footer.
+Personal portfolio hosted at **[https://lewis-cheng.github.io](https://lewis-cheng.github.io)** and paired with a 1-page printable ATS-friendly resume at **[`cv.html`](https://lewis-cheng.github.io/cv.html)**.
+
+## Highlights
+- **Targeted Positioning:** Aligned for **Public-Health / Medical Data Science** (e.g., Hong Kong Department of Health), **Computer Vision & 3D AI Research**, and **Applied ML Engineering**—featuring **CityU Undergraduate Research Assistant** and **R-Digital Limited** experience.
+- **5 Curated Flagship Case Studies + Real Visuals:** CityU 3D/4D Motion Recovery & Watermarking, Kaggle UMUD Ultrasound Muscle Architecture, HK Cross-Border Mobility Analytics (`hk-border-regression.png`), Rare-Event Imbalanced Tabular ML (`tabular-correlation-heatmap.png`), and Production Domain NLP / Weaviate RAG (`finbert-lora-summary.png`), plus a compact 6-repo open-source strip.
+- **Statistically Rigorous Benchmarks:** Discrete 5-fold bar subplots with `Mean ± Sample SD`, qualified FinBERT custom test split (`n=995` vs. PhraseBank `85.0%` baseline), and honest LoRA parameter/adapter footprint metrics.
+- **Text-Free Blurred Pipeline Backdrop:** Abstract flowing ML pipeline SVG appears softly behind frosted project cards strictly while reading `#projects`.
+- **Webmail-Safe Contact:** Single professional email (`dataworkch@gmail.com`), one-click copy, direct Gmail compose link, LinkedIn, GitHub, and printable `cv.html`.
 
 ## Updating Content
-Edit `data/portfolio-data.js` and push to `main`. GitHub Pages automatically redeploys `https://lewis-cheng.github.io`.
+Edit `data/portfolio-data.js` (and `cv.html` to keep your printable resume in sync), then push to `main`.

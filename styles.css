@@ -1012,7 +1012,145 @@ button {
   line-height: 1.25;
 }
 
-/* Complete Repository Archive */
+/* Project Visual Proof Media (Real Figures & Crisp Schematics) */
+.project-media {
+  margin: 0 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #FFFFFF;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 196px;
+  object-fit: cover;
+  object-position: center;
+  background: #F8FAFC;
+}
+
+.project-media svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-media figcaption {
+  padding: 6px 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+}
+
+/* Compact Additional Open-Source Strip */
+.more-repos-box {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--r-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.more-repos-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.more-repos-title {
+  margin: 0 0 2px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.more-repos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mini-repo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.mini-repo-card:hover {
+  border-color: var(--gold);
+  background: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.mini-repo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.mini-repo-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.mini-repo-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Statistically Proper 5-Fold Discrete Bar Subplots */
+.cv-subplots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cv-subplot {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 12px;
+}
+
+.cv-subplot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.cv-subplot-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cv-subplot-stat {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
 .archive-header {
   text-align: center;
   margin: 24px 0 20px;
@@ -1821,6 +1959,8 @@ textarea.input { height: auto; min-height: 104px; resize: vertical; }
   .cv-grid,
   .contact-grid { grid-template-columns: 1fr; }
   .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .more-repos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cv-subplots { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1837,7 +1977,8 @@ textarea.input { height: auto; min-height: 104px; resize: vertical; }
 
 @media (max-width: 600px) {
   .section { padding: 56px 0; }
-  .archive-grid, .footer-grid { grid-template-columns: 1fr; }
+  .archive-grid, .more-repos-grid, .footer-grid { grid-template-columns: 1fr; }
+  .project-media img { height: 170px; }
   .latency-strip { grid-template-columns: repeat(3, 1fr); }
   .email-row { flex-direction: column; align-items: flex-start; }
   .hero-dossier-card { padding: 18px 18px; }
