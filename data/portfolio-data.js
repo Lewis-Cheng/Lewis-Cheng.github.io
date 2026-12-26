@@ -1,11 +1,12 @@
 /**
  * Portfolio Data Store — Lewis Cheng (Cheng Cho Yu)
- * QuestUI + GelData Architecture Edition
+ * Bright Gallery Sans Edition · GelData Layout · Verified Metrics & Charts
  */
 window.PORTFOLIO_DATA = {
   profile: {
     name: "Lewis Cheng",
     legalName: "Cheng Cho Yu",
+    subtitle: "Data Science & AI",
     headline: "Data Science Graduate | Computer Vision, 3D Reconstruction & Generative AI",
     location: "Hong Kong SAR",
     university: "City University of Hong Kong",
@@ -25,14 +26,13 @@ window.PORTFOLIO_DATA = {
       },
     ],
     stats: [
-      { target: 11, decimals: 0, suffix: "", label: "Public ML Repositories" },
-      { target: 96.28, decimals: 2, suffix: "%", label: "LoRA FinBERT Accuracy" },
-      { target: 90.70, decimals: 2, suffix: "%", label: "5-Fold Sentiment CV" },
-      { target: 5, decimals: 0, suffix: "", label: "IBM AI Certifications" },
+      { target: 11, decimals: 0, suffix: "", pct: 100, color: "#2563EB", label: "Public ML Repositories" },
+      { target: 96.28, decimals: 2, suffix: "%", pct: 96.28, color: "#CA8A04", label: "LoRA FinBERT Accuracy" },
+      { target: 90.70, decimals: 2, suffix: "%", pct: 90.70, color: "#6D28D9", label: "5-Fold Sentiment CV" },
+      { target: 97.85, decimals: 2, suffix: "%", pct: 97.85, color: "#16A34A", label: "LoRA Param Reduction" },
     ],
   },
 
-  // Flagship 4 Projects rendered on GelData-style Alternating Zig-Zag Spine
   flagshipIds: [
     "finbert-lora-rag-sentiment",
     "kaggle-umud",
@@ -46,7 +46,7 @@ window.PORTFOLIO_DATA = {
     {
       id: "finbert-lora-rag-sentiment",
       index: "01",
-      rarity: "LEGENDARY",
+      badge: "Featured",
       title: "FinBERT LoRA & RAG Sentiment System",
       category: "NLP & LLMs",
       repoName: "finbert-lora-rag-sentiment",
@@ -54,6 +54,11 @@ window.PORTFOLIO_DATA = {
       featured: true,
       year: "2025",
       metricHeadline: "96.28% Acc · 0.9620 Macro F1",
+      kpis: [
+        { val: "96.28%", lbl: "Test Acc" },
+        { val: "0.962", lbl: "Macro F1" },
+        { val: "59.1ms", lbl: "Latency" },
+      ],
       oneLiner:
         "Production-ready extension of ProsusAI/FinBERT with LoRA fine-tuning, Optuna optimization, Weaviate RAG, fair benchmarking, Docker Compose, and GitHub Actions CI.",
       abstract:
@@ -104,7 +109,7 @@ Ops       : Flask REST · Docker Compose · pytest · GitHub Actions`,
     {
       id: "kaggle-umud",
       index: "02",
-      rarity: "LEGENDARY",
+      badge: "Featured",
       title: "Ultrasound Muscle Architecture (Kaggle UMUD)",
       category: "CV & 3D",
       repoName: "kaggle_UMUD",
@@ -112,6 +117,11 @@ Ops       : Flask REST · Docker Compose · pytest · GitHub Actions`,
       featured: true,
       year: "2026",
       metricHeadline: "LB 0.29895 · Honest S 0.1345",
+      kpis: [
+        { val: "0.29895", lbl: "Public LB" },
+        { val: "0.1345", lbl: "LOOCV S" },
+        { val: "384×576", lbl: "U-Net Res" },
+      ],
       oneLiner:
         "Medical ultrasound pipeline estimating pennation angle, fascicle length, and muscle thickness via ResNet34 U-Nets and host-faithful classical geometry.",
       abstract:
@@ -123,7 +133,7 @@ Ops       : Flask REST · Docker Compose · pytest · GitHub Actions`,
 Best Public LB (texture_rl)   : 0.29895
 Honest Nested MultExp S       : 0.13449  (n=35 expert consensus)
 Frundles FL-Post Floor        : ~0.13294
-Finding: Offline Dice gain ≠ reliable LB transfer`,
+Finding: Offline Dice gain != reliable LB transfer`,
         },
         {
           label: "Pipeline",
@@ -158,7 +168,7 @@ Domain    : Biomedical Ultrasound · Muscle Architecture Estimation`,
     {
       id: "speaker-recognition-conformer-voxceleb",
       index: "03",
-      rarity: "RARE",
+      badge: "Deep Learning",
       title: "600-Speaker Recognition with Custom Conformer",
       category: "Speech & DL",
       repoName: "speaker-recognition-conformer-voxceleb",
@@ -166,6 +176,11 @@ Domain    : Biomedical Ultrasound · Muscle Architecture Estimation`,
       featured: true,
       year: "2025",
       metricHeadline: "From-Scratch 6-Layer Conformer",
+      kpis: [
+        { val: "600", lbl: "Speakers" },
+        { val: "61.6k", lbl: "Utterances" },
+        { val: "6×256", lbl: "Conformer" },
+      ],
       oneLiner:
         "VoxCeleb1 600-class speaker identification progressing from a Transformer encoder baseline to a custom PyTorch Conformer with relative positional bias and attentive pooling.",
       abstract:
@@ -213,7 +228,7 @@ Libraries : PyTorch · NumPy · tqdm · VoxCeleb1 (CC BY 4.0)`,
     {
       id: "nerf-gan-eg3d-distillation-losses",
       index: "04",
-      rarity: "RARE",
+      badge: "3D Vision",
       title: "NeRF-GAN (EG3D) Distillation & Loss Prototypes",
       category: "CV & 3D",
       repoName: "nerf-gan-eg3d-distillation-losses",
@@ -221,6 +236,11 @@ Libraries : PyTorch · NumPy · tqdm · VoxCeleb1 (CC BY 4.0)`,
       featured: true,
       year: "2025",
       metricHeadline: "2-Stage 3D → 2D GAN Distillation",
+      kpis: [
+        { val: "2-Stage", lbl: "Training" },
+        { val: "0.10", lbl: "Adv Weight" },
+        { val: "λ=0.5", lbl: "Bias Mix" },
+      ],
       oneLiner:
         "Architecture design and custom PyTorch perceptual, super-resolution, and dual-discriminator adversarial loss prototypes for distilling EG3D into a 2D StyleGAN student.",
       abstract:
@@ -268,7 +288,7 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     {
       id: "sentiment-analysis-phrased-w2v-bilstm",
       index: "05",
-      rarity: "RARE",
+      badge: "NLP",
       title: "Semi-Supervised Sentiment: Phrased W2V & Bi-LSTM",
       category: "NLP & LLMs",
       repoName: "sentiment-analysis-phrased-w2v-bilstm",
@@ -296,7 +316,7 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     {
       id: "flower-classification-moco-resnet50",
       index: "06",
-      rarity: "UNCOMMON",
+      badge: "CV / SSL",
       title: "Flower Classification with MoCo v2 ResNet-50",
       category: "CV & 3D",
       repoName: "flower-classification-moco-resnet50",
@@ -325,7 +345,7 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     {
       id: "llm-esr-sequential-recommendation-toys",
       index: "07",
-      rarity: "UNCOMMON",
+      badge: "RecSys",
       title: "LLM-ESR Sequential RecSys — Toys & Games",
       category: "NLP & LLMs",
       repoName: "llm-esr-sequential-recommendation-toys",
@@ -353,7 +373,7 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     {
       id: "imbalanced-tabular-classification-pytorch",
       index: "08",
-      rarity: "UNCOMMON",
+      badge: "Tabular ML",
       title: "Imbalanced Tabular Classification (PyTorch)",
       category: "ML & Quant",
       repoName: "imbalanced-tabular-classification-pytorch",
@@ -381,7 +401,7 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     {
       id: "aapl-arima-lstm-option-pricing",
       index: "09",
-      rarity: "UNCOMMON",
+      badge: "Quant",
       title: "AAPL Hybrid ARIMA-LSTM & Option Pricing",
       category: "ML & Quant",
       repoName: "aapl-arima-lstm-option-pricing",
@@ -409,7 +429,7 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     {
       id: "finbert-sentiment-baseline-audit",
       index: "10",
-      rarity: "ARCHIVE",
+      badge: "Audit",
       title: "FinBERT Baseline API & Architecture Audit",
       category: "NLP & LLMs",
       repoName: "finbert-sentiment-baseline-audit",
@@ -437,7 +457,7 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     {
       id: "hk-border-traffic-analytics",
       index: "11",
-      rarity: "ARCHIVE",
+      badge: "Analytics",
       title: "HK Border Control Point Traffic Analytics",
       category: "ML & Quant",
       repoName: "hk-border-traffic-analytics",
@@ -464,7 +484,39 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     },
   ],
 
-  // GelData-style Radial Hub-and-Spoke Architecture
+  // Verified Datasets for Interactive SVG Graphs
+  charts: {
+    perClassFinbert: [
+      { cls: "Negative (n=342)", precision: 96.54, recall: 97.95, f1: 97.24 },
+      { cls: "Neutral (n=297)", precision: 97.51, recall: 92.26, f1: 94.81 },
+      { cls: "Positive (n=356)", precision: 95.10, recall: 98.03, f1: 96.54 },
+    ],
+    latencyPercentiles: [
+      { label: "Min", ms: 47.4, color: "#16A34A" },
+      { label: "P50", ms: 58.3, color: "#2563EB" },
+      { label: "Mean", ms: 59.1, color: "#CA8A04" },
+      { label: "P95", ms: 70.3, color: "#7C3AED" },
+      { label: "P99", ms: 74.4, color: "#DC2626" },
+    ],
+    fiveFoldCV: {
+      folds: ["Fold 1", "Fold 2", "Fold 3", "Fold 4", "Fold 5"],
+      sentimentAcc: [90.62, 91.06, 89.90, 90.42, 91.48],
+      sentimentMean: 90.70,
+      tabularAuc: [81.25, 80.99, 77.00, 79.85, 81.92],
+      tabularMean: 80.20,
+    },
+    loraParams: [
+      { label: "Trainable LoRA", value: 2.36, pct: 2.15, color: "#CA8A04" },
+      { label: "Frozen Base BERT", value: 107.12, pct: 97.85, color: "#CBD5E1" },
+    ],
+    domainMix: [
+      { label: "NLP & LLMs", value: 4, pct: 36.4, color: "#CA8A04" },
+      { label: "CV & 3D Vision", value: 3, pct: 27.3, color: "#6D28D9" },
+      { label: "ML & Quant", value: 3, pct: 27.3, color: "#2563EB" },
+      { label: "Speech & DL", value: 1, pct: 9.0, color: "#16A34A" },
+    ],
+  },
+
   architecture: {
     leftPillars: [
       {
@@ -486,10 +538,10 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     ],
     centerLayers: [
       { label: "3D Reconstruction & Gaussian Splatting", tone: "purple" },
-      { label: "Generative AI · Diffusion, Flux & GANs", tone: "purple" },
+      { label: "Generative AI · Diffusion, Flux & GANs", tone: "blue" },
       { label: "LLMs, LoRA Fine-Tuning & Weaviate RAG", tone: "gold" },
-      { label: "Deep Learning · PyTorch, Conformer, MoCo v2", tone: "purple" },
-      { label: "Statistics, Math & Leak-Free Validation", tone: "crimson" },
+      { label: "Deep Learning · PyTorch, Conformer, MoCo v2", tone: "emerald" },
+      { label: "Statistics, Math & Leak-Free Validation", tone: "slate" },
     ],
     rightPillars: [
       {
@@ -511,12 +563,10 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
     ],
   },
 
-  // GelData-style Interactive Benchmarks Selector
   benchmarks: {
     accuracy: {
-      note: "Verified offline/test accuracy, Macro F1, and validation AUC across primary repositories (0–100% scale, higher is better).",
+      note: "Verified test accuracy, Macro F1, and validation ROC-AUC across primary repositories (higher is better).",
       max: 100,
-      unit: "%",
       items: [
         { label: "FinBERT LoRA · Test Accuracy (n=995)", value: 96.28, display: "96.28%", highlight: true },
         { label: "FinBERT LoRA · Macro F1 Score", value: 96.20, display: "0.9620", highlight: true },
@@ -527,9 +577,8 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
       ],
     },
     efficiency: {
-      note: "Measured parameter efficiency and inference performance from finbert-lora-rag-sentiment benchmarks (normalized to category peak).",
+      note: "Measured parameter efficiency and serving speed from finbert-lora-rag-sentiment benchmarks.",
       max: 100,
-      unit: "",
       items: [
         { label: "Trainable Parameter Reduction (LoRA)", value: 97.85, display: "97.85% (2.36M)", highlight: true },
         { label: "Speedup vs. Unaligned Base (102→59ms)", value: 78, display: "1.72× faster", highlight: true },
@@ -539,9 +588,8 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
       ],
     },
     scale: {
-      note: "Scale of training/evaluation corpora across NLP, Speech, Tabular, and Transport Analytics studies (record counts).",
+      note: "Scale of training and evaluation corpora across NLP, Speech, Tabular, and Transport Analytics studies.",
       max: 100001,
-      unit: "",
       items: [
         { label: "Sentiment Word2Vec Unlabeled+Labeled", value: 100001, display: "100,001 texts", highlight: true },
         { label: "VoxCeleb1 Mel-Spectrogram Tensors", value: 61642, display: "61,642 uttr", highlight: true },
@@ -553,43 +601,17 @@ Upstream    : NVIDIA EG3D (FFHQ · AFHQ Cats · ShapeNet Cars)`,
   },
 
   certifications: [
-    {
-      title: "Build & Deploy AI Applications with Python & Flask",
-      issuer: "IBM",
-      date: "Dec 2026",
-      credentialId: "9O67O5ZB57G2",
-    },
-    {
-      title: "Python for Data Science & AI: Hands-On Development",
-      issuer: "IBM",
-      date: "Dec 2026",
-      credentialId: "3OYB1A9RP1XK",
-    },
-    {
-      title: "Prompt Engineering for Generative AI: Build Better AI Prompts",
-      issuer: "IBM",
-      date: "Dec 2026",
-      credentialId: "G9ZUFFD669EB",
-    },
-    {
-      title: "Generative AI Essentials: From Fundamentals to Real-World Applications",
-      issuer: "IBM",
-      date: "Nov 2026",
-      credentialId: "60T5KIT6I6L7",
-    },
-    {
-      title: "AI Foundations: How Artificial Intelligence Works",
-      issuer: "IBM",
-      date: "Nov 2026",
-      credentialId: "Z0KJCUSH3NFJ",
-    },
+    { title: "Build & Deploy AI Applications with Python & Flask", issuer: "IBM", date: "Dec 2026", credentialId: "9O67O5ZB57G2" },
+    { title: "Python for Data Science & AI: Hands-On Development", issuer: "IBM", date: "Dec 2026", credentialId: "3OYB1A9RP1XK" },
+    { title: "Prompt Engineering for Generative AI: Build Better AI Prompts", issuer: "IBM", date: "Dec 2026", credentialId: "G9ZUFFD669EB" },
+    { title: "Generative AI Essentials: From Fundamentals to Real-World Applications", issuer: "IBM", date: "Nov 2026", credentialId: "60T5KIT6I6L7" },
+    { title: "AI Foundations: How Artificial Intelligence Works", issuer: "IBM", date: "Nov 2026", credentialId: "Z0KJCUSH3NFJ" },
   ],
 
   education: [
     {
       institution: "City University of Hong Kong",
       degree: "Bachelor of Data Science",
-      field: "Major in Data Science",
       period: "Sep 2022 – Aug 2026",
       location: "Hong Kong SAR",
       details:

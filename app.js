@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Lewis Cheng — Portfolio Controller (ES Module)
-   QuestUI Design System × GelData Architecture × Motion for Vanilla JS
+   Lewis Cheng — Bright Gallery Sans Portfolio Controller (ES Module)
+   Motion JS Animations + 4 Interactive Inline SVG Data Graphs
    ========================================================================== */
 
 const DATA = window.PORTFOLIO_DATA;
@@ -22,7 +22,6 @@ const esc = (str) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-// Load official Motion JS from jsDelivr with safe graceful fallback
 let motion = null;
 try {
   motion = await import("https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm");
@@ -47,7 +46,7 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
 }
 
 async function copyText(text, label) {
@@ -70,39 +69,62 @@ async function copyText(text, label) {
   }
 }
 
-// ---------- Hero Stats + Motion Number Counters ----------
+// ---------- Hero KPI Cards with Radial Progress Rings ----------
 function renderHeroStats() {
   const wrap = qs("#hero-stats");
   if (!wrap) return;
+  const r = 32;
+  const circ = 2 * Math.PI * r;
+
   wrap.innerHTML = DATA.profile.stats
-    .map(
-      (s, i) => `
-    <div class="stat-card">
-      <div class="stat-num" id="stat-num-${i}">0${esc(s.suffix)}</div>
-      <div class="stat-label">${esc(s.label)}</div>
-    </div>`
-    )
+    .map((s, i) => {
+      const targetOffset = circ * (1 - s.pct / 100);
+      return `
+      <div class="kpi-ring-card">
+        <div class="kpi-ring-wrap">
+          <svg viewBox="0 0 78 78" aria-hidden="true">
+            <circle cx="39" cy="39" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="6"/>
+            <circle
+              id="kpi-ring-${i}"
+              cx="39" cy="39" r="${r}"
+              fill="none"
+              stroke="${esc(s.color)}"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-dasharray="${circ.toFixed(2)}"
+              stroke-dashoffset="${circ.toFixed(2)}"
+              data-target="${targetOffset.toFixed(2)}"
+            />
+          </svg>
+          <div class="kpi-ring-val" id="stat-num-${i}">0${esc(s.suffix)}</div>
+        </div>
+        <div class="kpi-ring-label">${esc(s.label)}</div>
+      </div>`;
+    })
     .join("");
 
   DATA.profile.stats.forEach((s, i) => {
-    const el = qs(`#stat-num-${i}`);
-    if (!el) return;
+    const valEl = qs(`#stat-num-${i}`);
+    const ringEl = qs(`#kpi-ring-${i}`);
+    const targetOffset = Number(ringEl?.getAttribute("data-target") || 0);
     if (reducedMotion || !motion || !motion.animate) {
-      el.textContent = s.target.toFixed(s.decimals) + s.suffix;
+      if (valEl) valEl.textContent = s.target.toFixed(s.decimals) + s.suffix;
+      if (ringEl) ringEl.style.strokeDashoffset = String(targetOffset);
       return;
     }
     motion.animate(0, s.target, {
-      duration: 1.25,
-      delay: 0.12 * i,
+      duration: 1.15,
+      delay: 0.08 * i,
       ease: "circOut",
-      onUpdate: (latest) => {
-        el.textContent = latest.toFixed(s.decimals) + s.suffix;
+      onUpdate: (v) => {
+        if (valEl) valEl.textContent = v.toFixed(s.decimals) + s.suffix;
       },
     });
+    motion.animate(ringEl, { strokeDashoffset: [circ, targetOffset] }, { duration: 1.15, delay: 0.08 * i, ease: "circOut" });
   });
 }
 
-// ---------- GelData Zig-Zag Flagship Projects ----------
+// ---------- Flagship Projects Alternating Zig-Zag Spine ----------
 function renderFlagshipSpine() {
   const spine = qs("#flagship-spine");
   if (!spine) return;
@@ -111,50 +133,59 @@ function renderFlagshipSpine() {
     .map((id) => DATA.projects.find((p) => p.id === id))
     .filter(Boolean);
 
+  const badgeClass = (cat) =>
+    cat === "NLP & LLMs" ? "chip-gold" : cat === "CV & 3D" ? "chip-purple" : "chip-blue";
+
   const stepsHtml = flagships
     .map((p, idx) => {
       const side = idx % 2 === 0 ? "left" : "right";
       const tabs = p.tabs || [];
-      const chipCls = p.rarity === "LEGENDARY" ? "chip-legendary" : "chip-warning";
       return `
       <div class="spine-step ${side} reveal-step">
         <div class="spine-content">
-          <article class="q-card-elevated quest-card">
+          <article class="card card-accent">
             <div class="quest-meta">
-              <span class="quest-num">PROJECT ${esc(p.index)} · ${esc(p.category)}</span>
-              <span class="chip ${chipCls}">${esc(p.rarity)}</span>
+              <span class="quest-num">${esc(p.index)} · ${esc(p.year)}</span>
+              <span class="chip ${badgeClass(p.category)}">${esc(p.category)}</span>
             </div>
             <h3 class="quest-title">${esc(p.title)}</h3>
             <p class="quest-desc">${esc(p.oneLiner)}</p>
 
             ${
+              p.kpis
+                ? `<div class="mini-kpi-strip">
+                    ${p.kpis
+                      .map(
+                        (k) => `<div class="mini-kpi"><div class="mini-kpi-val">${esc(k.val)}</div><div class="mini-kpi-lbl">${esc(k.lbl)}</div></div>`
+                      )
+                      .join("")}
+                   </div>`
+                : ""
+            }
+
+            ${
               tabs.length
-                ? `
-              <div class="tabbed-panel" data-project-tabs="${esc(p.id)}">
-                <div class="panel-tabs" role="tablist">
-                  ${tabs
-                    .map(
-                      (t, tIdx) =>
-                        `<button class="panel-tab ${tIdx === 0 ? "active" : ""}" type="button" role="tab" aria-selected="${tIdx === 0}" data-tab-idx="${tIdx}">${esc(t.label)}</button>`
-                    )
-                    .join("")}
-                </div>
-                <pre class="panel-code">${esc(tabs[0].code)}</pre>
-              </div>`
+                ? `<div class="tabbed-panel" data-project-tabs="${esc(p.id)}">
+                    <div class="panel-tabs" role="tablist">
+                      ${tabs
+                        .map(
+                          (t, ti) =>
+                            `<button class="panel-tab ${ti === 0 ? "active" : ""}" type="button" role="tab" aria-selected="${ti === 0}" data-tab-idx="${ti}">${esc(t.label)}</button>`
+                        )
+                        .join("")}
+                    </div>
+                    <pre class="panel-code">${esc(tabs[0].code)}</pre>
+                  </div>`
                 : ""
             }
 
             <div class="quest-actions">
               <button class="btn btn-sm btn-primary" type="button" data-open-project="${esc(p.id)}">Technical Brief</button>
-              <a class="btn btn-sm btn-secondary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">
-                View on GitHub →
-              </a>
+              <a class="btn btn-sm btn-secondary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
             </div>
           </article>
         </div>
-        <div class="spine-node" aria-hidden="true">
-          <span class="spine-orb"></span>
-        </div>
+        <div class="spine-node" aria-hidden="true"><span class="spine-orb"></span></div>
       </div>`;
     })
     .join("");
@@ -165,10 +196,8 @@ function renderFlagshipSpine() {
     ${stepsHtml}
     <div class="spine-cap">ALL 11<br/>REPOS</div>`;
 
-  // Bind interactive tab switching inside each flagship card
   qsa("[data-project-tabs]", spine).forEach((panel) => {
-    const pid = panel.getAttribute("data-project-tabs");
-    const project = DATA.projects.find((item) => item.id === pid);
+    const p = DATA.projects.find((item) => item.id === panel.getAttribute("data-project-tabs"));
     const codeEl = qs(".panel-code", panel);
     const tabBtns = qsa(".panel-tab", panel);
     tabBtns.forEach((btn) => {
@@ -178,9 +207,9 @@ function renderFlagshipSpine() {
           b.classList.toggle("active", b === btn);
           b.setAttribute("aria-selected", String(b === btn));
         });
-        if (codeEl && project?.tabs?.[idx]) {
-          codeEl.textContent = project.tabs[idx].code;
-          safeAnimate(codeEl, { opacity: [0.2, 1], y: [4, 0] }, { duration: 0.25 });
+        if (codeEl && p?.tabs?.[idx]) {
+          codeEl.textContent = p.tabs[idx].code;
+          safeAnimate(codeEl, { opacity: [0.3, 1], y: [3, 0] }, { duration: 0.22 });
         }
       });
     });
@@ -191,20 +220,16 @@ function renderFlagshipSpine() {
   });
 }
 
-// ---------- Filterable Full Repository Archive (All 11) ----------
+// ---------- Filterable Full Repository Archive ----------
 function renderFilterChips() {
   const wrap = qs("#filter-chips");
   if (!wrap) return;
   wrap.innerHTML = DATA.categories
     .map((cat) => {
-      const count =
-        cat === "All"
-          ? DATA.projects.length
-          : DATA.projects.filter((p) => p.category === cat).length;
-      return `<button class="chip chip-filter ${cat === state.category ? "active" : ""}" type="button" data-cat="${esc(cat)}">${esc(cat)} (${count})</button>`;
+      const count = cat === "All" ? DATA.projects.length : DATA.projects.filter((p) => p.category === cat).length;
+      return `<button class="chip-filter ${cat === state.category ? "active" : ""}" type="button" data-cat="${esc(cat)}">${esc(cat)} (${count})</button>`;
     })
     .join("");
-
   qsa(".chip-filter", wrap).forEach((btn) => {
     btn.addEventListener("click", () => {
       state.category = btn.getAttribute("data-cat");
@@ -217,16 +242,11 @@ function renderFilterChips() {
 function renderArchiveGrid() {
   const grid = qs("#archive-grid");
   if (!grid) return;
-
   const q = state.search.trim().toLowerCase();
   const list = DATA.projects.filter((p) => {
-    const catOk = state.category === "All" || p.category === state.category;
-    if (!catOk) return false;
+    if (state.category !== "All" && p.category !== state.category) return false;
     if (!q) return true;
-    return [p.title, p.oneLiner, p.category, p.repoName, ...p.stack]
-      .join(" ")
-      .toLowerCase()
-      .includes(q);
+    return [p.title, p.oneLiner, p.category, p.repoName, ...p.stack].join(" ").toLowerCase().includes(q);
   });
 
   if (!list.length) {
@@ -234,32 +254,29 @@ function renderArchiveGrid() {
     return;
   }
 
+  const chipTone = (c) =>
+    c === "NLP & LLMs" ? "chip-gold" : c === "CV & 3D" ? "chip-purple" : c === "Speech & DL" ? "chip-emerald" : "chip-blue";
+
   grid.innerHTML = list
-    .map((p) => {
-      const rarityCls =
-        p.rarity === "LEGENDARY"
-          ? "chip-legendary"
-          : p.rarity === "RARE"
-          ? "chip-warning"
-          : "chip-success";
-      return `
-      <article class="q-card archive-card">
-        <div class="quest-meta">
-          <span class="quest-num">${esc(p.index)} · ${esc(p.category)}</span>
-          <span class="chip ${rarityCls}">${esc(p.year)}</span>
-        </div>
-        <h4 class="archive-card-title">${esc(p.title)}</h4>
-        <span class="archive-metric">${esc(p.metricHeadline)}</span>
-        <p class="archive-desc">${esc(p.oneLiner)}</p>
-        <div class="tag-row">
-          ${p.stack.slice(0, 4).map((t) => `<span class="tag-mono">${esc(t)}</span>`).join("")}
-        </div>
-        <div class="archive-footer">
-          <button class="btn btn-sm btn-ghost" type="button" data-open-project="${esc(p.id)}">Technical Brief</button>
-          <a class="announce-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">GitHub →</a>
-        </div>
-      </article>`;
-    })
+    .map(
+      (p) => `
+    <article class="card archive-card">
+      <div class="quest-meta">
+        <span class="quest-num">${esc(p.index)} · ${esc(p.year)}</span>
+        <span class="chip ${chipTone(p.category)}">${esc(p.category)}</span>
+      </div>
+      <h4 class="archive-card-title">${esc(p.title)}</h4>
+      <span class="archive-metric">${esc(p.metricHeadline)}</span>
+      <p class="archive-desc">${esc(p.oneLiner)}</p>
+      <div class="tag-row">
+        ${p.stack.slice(0, 4).map((t) => `<span class="tag-mono">${esc(t)}</span>`).join("")}
+      </div>
+      <div class="archive-footer">
+        <button class="btn btn-sm btn-ghost" type="button" data-open-project="${esc(p.id)}">Technical Brief</button>
+        <a class="announce-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">GitHub →</a>
+      </div>
+    </article>`
+    )
     .join("");
 
   qsa("[data-open-project]", grid).forEach((btn) => {
@@ -268,15 +285,267 @@ function renderArchiveGrid() {
 
   safeAnimate(
     qsa(".archive-card", grid),
-    { opacity: [0, 1], y: [14, 0] },
-    {
-      duration: 0.32,
-      delay: motion && motion.stagger ? motion.stagger(0.035) : 0,
-    }
+    { opacity: [0.2, 1], y: [10, 0] },
+    { duration: 0.28, delay: motion && motion.stagger ? motion.stagger(0.03) : 0 }
   );
 }
 
-// ---------- GelData Hub-and-Spoke Architecture ----------
+// ==========================================================================
+// 4 INTERACTIVE SVG DATA GRAPHS (#benchmarks)
+// ==========================================================================
+
+// Graph 1: Interactive Benchmark Explorer Bar Chart
+function renderBenchmarks() {
+  const wrap = qs("#bench-bars");
+  const noteEl = qs("#bench-note");
+  const select = qs("#bench-select");
+  if (!wrap || !noteEl) return;
+
+  const ds = DATA.benchmarks[state.benchKey] || DATA.benchmarks.accuracy;
+  noteEl.textContent = ds.note;
+
+  wrap.innerHTML = ds.items
+    .map(
+      (item) => `
+    <div class="bench-row">
+      <div class="bench-name">${esc(item.label)}</div>
+      <div class="bench-track">
+        <div class="bench-fill ${item.highlight ? "highlight" : ""}" data-pct="${Math.max(5, Math.min(100, (item.value / ds.max) * 100)).toFixed(1)}"></div>
+      </div>
+      <div class="bench-val">${esc(item.display)}</div>
+    </div>`
+    )
+    .join("");
+
+  qsa(".bench-fill", wrap).forEach((bar, i) => {
+    const pct = bar.getAttribute("data-pct");
+    if (reducedMotion || !motion || !motion.animate) {
+      bar.style.width = `${pct}%`;
+    } else {
+      motion.animate(bar, { width: ["0%", `${pct}%`] }, { duration: 0.6, delay: 0.05 * i, ease: "circOut" });
+    }
+  });
+
+  if (select && !select.dataset.bound) {
+    select.dataset.bound = "1";
+    select.addEventListener("change", (e) => {
+      state.benchKey = e.target.value;
+      renderBenchmarks();
+    });
+  }
+}
+
+// Graph 2: FinBERT LoRA Per-Class Grouped Bar Chart + Latency Percentiles
+function renderFinbertClassChart() {
+  const wrap = qs("#finbert-class-chart");
+  const latWrap = qs("#latency-strip");
+  if (!wrap) return;
+
+  const rows = DATA.charts.perClassFinbert;
+  const W = 500;
+  const H = 228;
+  const padL = 42;
+  const padR = 16;
+  const padT = 18;
+  const padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const yMin = 85;
+  const yMax = 100;
+  const yOf = (v) => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+  let gridLines = "";
+  for (const tick of [85, 90, 95, 100]) {
+    const y = yOf(tick).toFixed(1);
+    gridLines += `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="${tick === 85 ? "" : "3 3"}"/>
+      <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#6B7280" font-family="JetBrains Mono, monospace" font-size="10.5">${tick}%</text>`;
+  }
+
+  const groupW = plotW / rows.length;
+  const barW = 28;
+  const gap = 8;
+  let bars = "";
+  rows.forEach((r, gi) => {
+    const center = padL + groupW * (gi + 0.5);
+    const startX = center - (barW * 3 + gap * 2) / 2;
+    const series = [
+      { v: r.precision, c: "#2563EB" },
+      { v: r.recall, c: "#6D28D9" },
+      { v: r.f1, c: "#CA8A04" },
+    ];
+    series.forEach((s, si) => {
+      const x = startX + si * (barW + gap);
+      const y = yOf(s.v);
+      const h = padT + plotH - y;
+      bars += `
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="4" fill="${s.c}"/>
+        <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#111827" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">${s.v.toFixed(1)}</text>`;
+    });
+    bars += `<text x="${center.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#374151" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">${esc(r.cls)}</text>`;
+  });
+
+  wrap.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="FinBERT LoRA per-class precision, recall, and F1 chart">${gridLines}${bars}</svg>`;
+
+  if (latWrap) {
+    latWrap.innerHTML = DATA.charts.latencyPercentiles
+      .map(
+        (l) => `
+      <div class="lat-box">
+        <div class="lat-lbl">${esc(l.label)}</div>
+        <div class="lat-ms" style="color:${esc(l.color)}">${l.ms.toFixed(1)}ms</div>
+      </div>`
+      )
+      .join("");
+  }
+}
+
+// Graph 3: 5-Fold Cross-Validation Stability Dual Line & Area Chart (Interactive Hover)
+function renderFoldCVChart() {
+  const wrap = qs("#fold-cv-chart");
+  const readout = qs("#cv-readout");
+  if (!wrap) return;
+
+  const d = DATA.charts.fiveFoldCV;
+  const W = 500;
+  const H = 228;
+  const padL = 42;
+  const padR = 20;
+  const padT = 18;
+  const padB = 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const yMin = 74;
+  const yMax = 96;
+  const xOf = (i) => padL + (i / (d.folds.length - 1)) * plotW;
+  const yOf = (v) => padT + ((yMax - v) / (yMax - yMin)) * plotH;
+
+  let grid = "";
+  for (const t of [75, 80, 85, 90, 95]) {
+    const y = yOf(t).toFixed(1);
+    grid += `
+      <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3 3"/>
+      <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#6B7280" font-family="JetBrains Mono, monospace" font-size="10.5">${t}%</text>`;
+  }
+
+  const ptsS = d.sentimentAcc.map((v, i) => [xOf(i), yOf(v)]);
+  const ptsT = d.tabularAuc.map((v, i) => [xOf(i), yOf(v)]);
+  const pathLine = (pts) => pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const pathArea = (pts) => `${pathLine(pts)} L${pts[pts.length - 1][0].toFixed(1)},${(padT + plotH).toFixed(1)} L${pts[0][0].toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+  const xLabels = d.folds
+    .map((f, i) => `<text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#374151" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">${esc(f)}</text>`)
+    .join("");
+
+  const meanS = yOf(d.sentimentMean).toFixed(1);
+  const meanT = yOf(d.tabularMean).toFixed(1);
+
+  const dotsS = ptsS
+    .map(
+      (p, i) => `<circle class="cv-dot" data-fold="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5.5" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5" style="cursor:pointer"/>`
+    )
+    .join("");
+  const dotsT = ptsT
+    .map(
+      (p, i) => `<circle class="cv-dot" data-fold="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.5" style="cursor:pointer"/>`
+    )
+    .join("");
+
+  wrap.innerHTML = `
+    <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="5-fold cross-validation stability line chart">
+      <defs>
+        <linearGradient id="gSent" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#6D28D9" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#6D28D9" stop-opacity="0.01"/>
+        </linearGradient>
+        <linearGradient id="gTab" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2563EB" stop-opacity="0.16"/>
+          <stop offset="100%" stop-color="#2563EB" stop-opacity="0.01"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      <line x1="${padL}" y1="${meanS}" x2="${W - padR}" y2="${meanS}" stroke="#6D28D9" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+      <line x1="${padL}" y1="${meanT}" x2="${W - padR}" y2="${meanT}" stroke="#2563EB" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+      <path d="${pathArea(ptsS)}" fill="url(#gSent)"/>
+      <path d="${pathArea(ptsT)}" fill="url(#gTab)"/>
+      <path d="${pathLine(ptsS)}" fill="none" stroke="#6D28D9" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${pathLine(ptsT)}" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${dotsS}
+      ${dotsT}
+      ${xLabels}
+    </svg>`;
+
+  qsa(".cv-dot", wrap).forEach((dot) => {
+    const show = () => {
+      const i = Number(dot.getAttribute("data-fold"));
+      if (readout) {
+        readout.textContent = `${d.folds[i]}: Sentiment ${d.sentimentAcc[i].toFixed(2)}% · Tabular AUC ${d.tabularAuc[i].toFixed(2)}%`;
+      }
+    };
+    dot.addEventListener("pointerenter", show);
+    dot.addEventListener("click", show);
+  });
+}
+
+// Graph 4: Dual Donut Ring Charts (LoRA Parameters + Domain Mix)
+function buildDonutSvg(segments, centerBig, centerSub) {
+  const r = 64;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  const circles = segments
+    .map((seg) => {
+      const len = (seg.pct / 100) * circ;
+      const html = `<circle cx="84" cy="84" r="${r}" fill="none" stroke="${esc(seg.color)}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${(circ - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"/>`;
+      offset += len;
+      return html;
+    })
+    .join("");
+
+  const legend = segments
+    .map(
+      (s) => `
+    <div class="donut-leg-row">
+      <span class="legend-item"><span class="legend-swatch" style="background:${esc(s.color)}"></span>${esc(s.label)}</span>
+      <span class="donut-leg-val">${esc(s.displayVal)}</span>
+    </div>`
+    )
+    .join("");
+
+  return `
+    <div class="donut-block">
+      <div class="donut-svg-wrap">
+        <svg viewBox="0 0 168 168" style="transform:rotate(-90deg)" role="img" aria-label="${esc(centerSub)} donut chart">
+          <circle cx="84" cy="84" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="20"/>
+          ${circles}
+        </svg>
+        <div class="donut-center">
+          <div class="donut-center-big">${esc(centerBig)}</div>
+          <div class="donut-center-sub">${esc(centerSub)}</div>
+        </div>
+      </div>
+      <div class="donut-legend">${legend}</div>
+    </div>`;
+}
+
+function renderDonutCharts() {
+  const wrap = qs("#donuts-grid");
+  if (!wrap) return;
+
+  const loraSegs = DATA.charts.loraParams.map((s) => ({
+    ...s,
+    displayVal: `${s.value}M (${s.pct}%)`,
+  }));
+  const domSegs = DATA.charts.domainMix.map((s) => ({
+    ...s,
+    displayVal: `${s.value} repos (${Math.round(s.pct)}%)`,
+  }));
+
+  wrap.innerHTML =
+    buildDonutSvg(loraSegs, "2.15%", "LoRA Trainable") +
+    buildDonutSvg(domSegs, "11", "Public ML Repos");
+}
+
+// ---------- Hub-and-Spoke Architecture ----------
 function renderHubArchitecture() {
   const leftEl = qs("#hub-left");
   const centerEl = qs("#hub-center");
@@ -302,12 +571,7 @@ function renderHubArchitecture() {
   centerEl.innerHTML = `
     <div class="hub-emblem">Lewis Cheng · Core Stack</div>
     <div class="hub-layers">
-      ${DATA.architecture.centerLayers
-        .map(
-          (l) =>
-            `<div class="hub-layer ${l.tone === "gold" ? "gold" : l.tone === "crimson" ? "crimson" : ""}">${esc(l.label)}</div>`
-        )
-        .join("")}
+      ${DATA.architecture.centerLayers.map((l) => `<div class="hub-layer ${esc(l.tone)}">${esc(l.label)}</div>`).join("")}
     </div>`;
 
   qsa(".accordion-pill").forEach((pill) => {
@@ -319,52 +583,9 @@ function renderHubArchitecture() {
       pill.classList.toggle("open", opening);
       trigger.setAttribute("aria-expanded", String(opening));
       icon.textContent = opening ? "−" : "+";
-      if (opening) {
-        safeAnimate(body, { opacity: [0, 1], y: [-6, 0] }, { duration: 0.25 });
-      }
+      if (opening) safeAnimate(body, { opacity: [0, 1], y: [-5, 0] }, { duration: 0.22 });
     });
   });
-}
-
-// ---------- GelData Interactive Benchmarks Bar Chart ----------
-function renderBenchmarks() {
-  const wrap = qs("#bench-bars");
-  const noteEl = qs("#bench-note");
-  const select = qs("#bench-select");
-  if (!wrap || !noteEl) return;
-
-  const ds = DATA.benchmarks[state.benchKey] || DATA.benchmarks.accuracy;
-  noteEl.textContent = ds.note;
-
-  wrap.innerHTML = ds.items
-    .map(
-      (item) => `
-    <div class="bench-row">
-      <div class="bench-name">${esc(item.label)}</div>
-      <div class="bench-track">
-        <div class="bench-fill ${item.highlight ? "highlight" : ""}" data-pct="${Math.max(6, Math.min(100, (item.value / ds.max) * 100)).toFixed(1)}"></div>
-      </div>
-      <div class="bench-val">${esc(item.display)}</div>
-    </div>`
-    )
-    .join("");
-
-  qsa(".bench-fill", wrap).forEach((bar, i) => {
-    const pct = bar.getAttribute("data-pct");
-    if (reducedMotion || !motion || !motion.animate) {
-      bar.style.width = `${pct}%`;
-    } else {
-      motion.animate(bar, { width: ["0%", `${pct}%`] }, { duration: 0.65, delay: 0.06 * i, ease: "circOut" });
-    }
-  });
-
-  if (select && !select.dataset.bound) {
-    select.dataset.bound = "1";
-    select.addEventListener("change", (e) => {
-      state.benchKey = e.target.value;
-      renderBenchmarks();
-    });
-  }
 }
 
 // ---------- Certifications ----------
@@ -374,15 +595,15 @@ function renderCertifications() {
   grid.innerHTML = DATA.certifications
     .map(
       (c) => `
-    <article class="q-card cert-card">
+    <article class="card cert-card">
       <div class="cert-top">
-        <span class="chip chip-success">Verified · ${esc(c.issuer)}</span>
+        <span class="chip chip-emerald">Verified · ${esc(c.issuer)}</span>
         <span class="cert-id">${esc(c.date)}</span>
       </div>
       <h4 class="cert-title">${esc(c.title)}</h4>
       <div class="cert-id-row">
         <span class="cert-id">ID: ${esc(c.credentialId)}</span>
-        <button class="btn btn-sm btn-secondary" type="button" data-copy-cred="${esc(c.credentialId)}">Copy</button>
+        <button class="btn btn-sm btn-ghost" type="button" data-copy-cred="${esc(c.credentialId)}">Copy</button>
       </div>
     </article>`
     )
@@ -400,9 +621,9 @@ function renderExperienceAndEducation() {
     eduEl.innerHTML = DATA.education
       .map(
         (e) => `
-      <article class="q-card-elevated">
+      <article class="card card-accent">
         <div class="cert-top">
-          <span class="chip chip-warning">${esc(e.period)}</span>
+          <span class="chip chip-gold">${esc(e.period)}</span>
           <span class="cert-id">${esc(e.location)}</span>
         </div>
         <h4 class="edu-degree">${esc(e.degree)}</h4>
@@ -434,7 +655,7 @@ function renderExperienceAndEducation() {
   }
 }
 
-// ---------- Contact Emails & Quick Message Form ----------
+// ---------- Contact & Dispatch Form ----------
 function renderContact() {
   const emailsEl = qs("#contact-emails");
   if (emailsEl) {
@@ -447,7 +668,7 @@ function renderContact() {
           <div class="email-addr">${esc(e.address)}</div>
         </div>
         <div style="display:flex;gap:6px;flex-shrink:0">
-          <button class="btn btn-sm btn-secondary" type="button" data-copy-email="${esc(e.address)}">Copy</button>
+          <button class="btn btn-sm btn-ghost" type="button" data-copy-email="${esc(e.address)}">Copy</button>
           <a class="btn btn-sm btn-primary" href="mailto:${esc(e.address)}">Mail</a>
         </div>
       </div>`
@@ -481,48 +702,34 @@ function renderContact() {
   }
 }
 
-// ---------- Ornate Technical Brief Modal ----------
+// ---------- Technical Brief Modal ----------
 let lastFocus = null;
 function openProjectModal(id) {
   const p = DATA.projects.find((item) => item.id === id);
   if (!p) return;
   lastFocus = document.activeElement;
   const content = qs("#modal-content");
-  const chipCls = p.rarity === "LEGENDARY" ? "chip-legendary" : "chip-warning";
   content.innerHTML = `
-    <span class="chip ${chipCls}">${esc(p.rarity)} · ${esc(p.category)} · ${esc(p.year)}</span>
+    <span class="chip chip-gold">${esc(p.category)} · ${esc(p.year)}</span>
     <h2 class="modal-title" id="modal-title">${esc(p.title)}</h2>
     <p class="quest-desc">${esc(p.abstract)}</p>
     <div class="modal-metrics">
-      ${p.metrics
-        .map(
-          (m) => `
-        <div class="modal-metric">
-          <div class="modal-metric-val">${esc(m.value)}</div>
-          <div class="modal-metric-label">${esc(m.label)}</div>
-        </div>`
-        )
-        .join("")}
+      ${p.metrics.map((m) => `<div class="modal-metric"><div class="modal-metric-val">${esc(m.value)}</div><div class="modal-metric-label">${esc(m.label)}</div></div>`).join("")}
     </div>
     <div class="modal-sub">Architecture &amp; Methodology</div>
-    <ul class="modal-list">
-      ${p.methodology.map((step) => `<li>${esc(step)}</li>`).join("")}
-    </ul>
+    <ul class="modal-list">${p.methodology.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
     <div class="modal-sub">Technologies</div>
-    <div class="tag-row">
-      ${p.stack.map((t) => `<span class="tag-mono">${esc(t)}</span>`).join("")}
-    </div>
+    <div class="tag-row">${p.stack.map((t) => `<span class="tag-mono">${esc(t)}</span>`).join("")}</div>
     <div class="modal-actions">
       <span class="cert-id">Lewis-Cheng/${esc(p.repoName)}</span>
       <a class="btn btn-md btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open Repository →</a>
     </div>`;
 
   const bd = qs("#project-modal");
-  const dialog = qs(".modal-dialog", bd);
   bd.classList.add("open");
   bd.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
-  safeAnimate(dialog, { opacity: [0, 1], scale: [0.96, 1], y: [10, 0] }, { duration: 0.28, ease: "easeOut" });
+  safeAnimate(qs(".modal-dialog", bd), { opacity: [0, 1], scale: [0.96, 1], y: [10, 0] }, { duration: 0.25 });
   qs("#modal-close")?.focus();
 }
 
@@ -532,7 +739,7 @@ function closeModal() {
   bd.classList.remove("open");
   bd.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
-  if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+  lastFocus?.focus?.();
 }
 
 function initModal() {
@@ -545,7 +752,7 @@ function initModal() {
   });
 }
 
-// ---------- Scroll-Linked Motion & Navigation ----------
+// ---------- Scroll Motion & Nav ----------
 function initMotionAndNav() {
   const navbar = qs("#navbar");
   const progress = qs("#scroll-progress");
@@ -553,12 +760,10 @@ function initMotionAndNav() {
   const sections = qsa("main section[id]");
   const navLinks = qsa(".nav-link");
 
-  // Scroll-linked top bar using Motion if available, fallback otherwise
   if (!reducedMotion && motion && motion.scroll && progress) {
     motion.scroll(motion.animate(progress, { scaleX: [0, 1] }, { ease: "linear" }));
   }
 
-  // Scroll-linked golden zig-zag spine beam inside #projects
   const spineWrap = qs("#flagship-spine");
   if (!reducedMotion && motion && motion.scroll && spineFill && spineWrap) {
     motion.scroll(motion.animate(spineFill, { scaleY: [0, 1] }, { ease: "linear" }), {
@@ -569,22 +774,9 @@ function initMotionAndNav() {
     spineFill.style.transform = "translateX(-50%) scaleY(1)";
   }
 
-  // In-view dignified reveal for zig-zag steps
-  if (!reducedMotion && motion && motion.inView) {
-    qsa(".reveal-step").forEach((el) => {
-      motion.inView(
-        el,
-        () => {
-          safeAnimate(el, { opacity: [0.15, 1], y: [18, 0] }, { duration: 0.42, ease: "easeOut" });
-        },
-        { amount: 0.08 }
-      );
-    });
-  }
-
   function onScroll() {
     const y = window.scrollY;
-    navbar?.classList.toggle("scrolled", y > 20);
+    navbar?.classList.toggle("scrolled", y > 16);
     if (!motion || !motion.scroll) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress && max > 0) progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
@@ -599,7 +791,6 @@ function initMotionAndNav() {
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // Mobile menu
   const toggle = qs("#menu-toggle");
   const drawer = qs("#mobile-drawer");
   if (toggle && drawer) {
@@ -616,16 +807,15 @@ function initMotionAndNav() {
   }
 }
 
-// ---------- Subtle 3D Golden / Royal-Purple Point Cloud Hero Canvas ----------
+// ---------- Bright Airy 3D Point-Cloud Hero Canvas ----------
 function initHeroCanvas() {
   const canvas = qs("#hero-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  let w = 0;
-  let h = 0;
-  const N = 120;
+  let w = 0, h = 0;
+  const N = 110;
   const golden = Math.PI * (3 - Math.sqrt(5));
   const pts = Array.from({ length: N }, (_, i) => {
     const y = 1 - (i / (N - 1)) * 2;
@@ -636,14 +826,12 @@ function initHeroCanvas() {
       x: Math.cos(theta) * r * j,
       y: y * j,
       z: Math.sin(theta) * r * j,
-      s: 1.5 + (i % 4) * 0.5,
-      tone: i % 5 === 0 ? "purple" : i % 3 === 0 ? "crimson" : "gold",
+      s: 1.6 + (i % 4) * 0.55,
+      tone: i % 4 === 0 ? "gold" : i % 3 === 0 ? "purple" : "blue",
     };
   });
 
-  let angle = 0;
-  let mx = 0;
-  let my = 0;
+  let angle = 0, mx = 0, my = 0;
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -656,24 +844,17 @@ function initHeroCanvas() {
   }
 
   window.addEventListener("resize", resize);
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      mx = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      my = (e.clientY / window.innerHeight - 0.5) * 0.35;
-    },
-    { passive: true }
-  );
+  window.addEventListener("pointermove", (e) => {
+    mx = (e.clientX / window.innerWidth - 0.5) * 0.45;
+    my = (e.clientY / window.innerHeight - 0.5) * 0.3;
+  }, { passive: true });
   resize();
 
   function frame() {
     ctx.clearRect(0, 0, w, h);
-    const cosY = Math.cos(angle + mx);
-    const sinY = Math.sin(angle + mx);
-    const cosX = Math.cos(0.24 + my);
-    const sinX = Math.sin(0.24 + my);
-    const cx = w * 0.5;
-    const cy = h * 0.46;
+    const cosY = Math.cos(angle + mx), sinY = Math.sin(angle + mx);
+    const cosX = Math.cos(0.24 + my), sinX = Math.sin(0.24 + my);
+    const cx = w * 0.5, cy = h * 0.45;
     const scale = Math.min(w, h) * 0.44;
     const fov = 3.2;
 
@@ -683,17 +864,17 @@ function initHeroCanvas() {
       const y2 = p.y * cosX - z1 * sinX;
       const z2 = p.y * sinX + z1 * cosX;
       const persp = fov / (fov + z2 + 1.1);
-      return { sx: cx + x1 * scale * persp, sy: cy + y2 * scale * persp, z: z2, s: p.s * persp, tone: p.tone, persp };
+      return { sx: cx + x1 * scale * persp, sy: cy + y2 * scale * persp, z: z2, s: p.s * persp, tone: p.tone };
     });
 
     ctx.lineWidth = 0.7;
     for (let i = 0; i < proj.length; i += 3) {
       const a = proj[i];
-      for (let j = i + 1; j < Math.min(i + 9, proj.length); j++) {
+      for (let j = i + 1; j < Math.min(i + 8, proj.length); j++) {
         const b = proj[j];
         const d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
         if (d < 92) {
-          ctx.strokeStyle = `rgba(202, 138, 4, ${((1 - d / 92) * 0.16).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(148, 163, 184, ${((1 - d / 92) * 0.24).toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.sx, a.sy);
           ctx.lineTo(b.sx, b.sy);
@@ -703,8 +884,8 @@ function initHeroCanvas() {
     }
 
     for (const p of proj) {
-      const a = Math.max(0.14, Math.min(0.65, (1.4 - p.z) * 0.36));
-      const rgb = p.tone === "purple" ? "147, 51, 234" : p.tone === "crimson" ? "185, 28, 28" : "202, 138, 4";
+      const a = Math.max(0.14, Math.min(0.42, (1.4 - p.z) * 0.24));
+      const rgb = p.tone === "gold" ? "202, 138, 4" : p.tone === "purple" ? "109, 40, 217" : "37, 99, 235";
       ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(p.sx, p.sy, p.s * 1.15, 0, Math.PI * 2);
@@ -724,8 +905,11 @@ renderHeroStats();
 renderFlagshipSpine();
 renderFilterChips();
 renderArchiveGrid();
-renderHubArchitecture();
 renderBenchmarks();
+renderFinbertClassChart();
+renderFoldCVChart();
+renderDonutCharts();
+renderHubArchitecture();
 renderCertifications();
 renderExperienceAndEducation();
 renderContact();
