@@ -32,6 +32,8 @@
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <!-- Scroll-activated blurred & translucent ML Pipeline backdrop (visible only while reading #projects) -->
+  <div class="projects-pipeline-bg" id="projects-pipeline-bg" aria-hidden="true"></div>
 
   <!-- Top Announcement Strip -->
   <div class="announce-bar">
@@ -56,7 +58,7 @@
         <a href="#projects" class="nav-link">Projects</a>
         <a href="#benchmarks" class="nav-link">Benchmarks</a>
         <a href="#architecture" class="nav-link">Stack</a>
-        <a href="#credentials" class="nav-link">Certifications</a>
+        <a href="#hero-credentials" class="nav-link">Certifications</a>
         <a href="#experience" class="nav-link">Experience</a>
         <span class="nav-divider" aria-hidden="true"></span>
         <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer" class="nav-repo-pill">GitHub · 11</a>
@@ -77,7 +79,7 @@
     <a href="#projects">Selected Projects</a>
     <a href="#benchmarks">Benchmarks &amp; Graphs</a>
     <a href="#architecture">The AI &amp; 3D Stack</a>
-    <a href="#credentials">IBM Certifications</a>
+    <a href="#hero-credentials">IBM Certifications</a>
     <a href="#experience">Experience &amp; Education</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -112,12 +114,15 @@
           <a class="hero-email-link" href="mailto:chengchoyu2003@gmail.com">chengchoyu2003@gmail.com</a>
         </div>
 
-        <div class="hero-stats" id="hero-stats"></div>
+        <div class="hero-profile-grid" id="hero-profile-grid">
+          <article class="hero-dossier-card hero-about-card" id="hero-about-card"></article>
+          <article class="hero-dossier-card hero-certs-card" id="hero-credentials"></article>
+        </div>
       </div>
     </section>
 
-    <!-- 2. HIGHEST CONTENT SECTION: Selected Projects -->
-    <section class="section" id="projects">
+    <!-- 2. HIGHEST CONTENT SECTION: Selected Projects (with scroll-activated blurred pipeline backdrop) -->
+    <section class="section section-projects" id="projects">
       <div class="container">
         <div class="section-header-center">
           <span class="section-kicker">01 · Selected Projects</span>
@@ -240,26 +245,11 @@
       </div>
     </section>
 
-    <!-- 5. Verified IBM Certifications -->
-    <section class="section section-warm" id="credentials">
-      <div class="container">
-        <div class="section-header-center">
-          <span class="section-kicker">04 · Credentials</span>
-          <h2 class="section-title">IBM AI Certifications</h2>
-          <p class="section-subtitle">
-            Five verified IBM credentials covering Python, Flask AI deployment, Prompt Engineering,
-            Generative AI, and AI Foundations (Nov–Dec 2026).
-          </p>
-        </div>
-        <div class="certs-grid" id="certs-grid"></div>
-      </div>
-    </section>
-
-    <!-- 6. BOTTOM SECTION: Education & Working Experience -->
+    <!-- 4. BOTTOM SECTION: Education & Working Experience -->
     <section class="section" id="experience">
       <div class="container">
         <div class="section-header-center">
-          <span class="section-kicker">05 · Background</span>
+          <span class="section-kicker">04 · Background</span>
           <h2 class="section-title">Education &amp; Working Experience</h2>
           <p class="section-subtitle">
             Academic training in Data Science at City University of Hong Kong alongside industry
@@ -284,7 +274,7 @@
     <section class="section section-alt" id="contact">
       <div class="container">
         <div class="section-header-center">
-          <span class="section-kicker">06 · Contact</span>
+          <span class="section-kicker">05 · Contact</span>
           <h2 class="section-title">Get In Touch</h2>
           <p class="section-subtitle">
             Open to research collaborations, applied ML/CV roles, and technical discussions.
@@ -348,7 +338,7 @@
         <div class="footer-col">
           <h4 class="footer-col-title">Credentials</h4>
           <ul>
-            <li><a href="#credentials">IBM AI Certifications (5)</a></li>
+            <li><a href="#hero-credentials">IBM AI Certifications (5)</a></li>
             <li><a href="#experience">BSc Data Science · CityU</a></li>
             <li><a href="https://github.com/Lewis-Cheng/finbert-sentiment-baseline-audit" target="_blank" rel="noopener noreferrer">FinBERT Architecture Audit</a></li>
           </ul>

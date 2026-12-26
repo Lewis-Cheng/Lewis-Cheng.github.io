@@ -69,59 +69,188 @@ async function copyText(text, label) {
   }
 }
 
-// ---------- Hero KPI Cards with Radial Progress Rings ----------
-function renderHeroStats() {
-  const wrap = qs("#hero-stats");
-  if (!wrap) return;
-  const r = 32;
-  const circ = 2 * Math.PI * r;
-
-  wrap.innerHTML = DATA.profile.stats
-    .map((s, i) => {
-      const targetOffset = circ * (1 - s.pct / 100);
-      return `
-      <div class="kpi-ring-card">
-        <div class="kpi-ring-wrap">
-          <svg viewBox="0 0 78 78" aria-hidden="true">
-            <circle cx="39" cy="39" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="6"/>
-            <circle
-              id="kpi-ring-${i}"
-              cx="39" cy="39" r="${r}"
-              fill="none"
-              stroke="${esc(s.color)}"
-              stroke-width="6"
-              stroke-linecap="round"
-              stroke-dasharray="${circ.toFixed(2)}"
-              stroke-dashoffset="${circ.toFixed(2)}"
-              data-target="${targetOffset.toFixed(2)}"
-            />
-          </svg>
-          <div class="kpi-ring-val" id="stat-num-${i}">0${esc(s.suffix)}</div>
-        </div>
-        <div class="kpi-ring-label">${esc(s.label)}</div>
+// ---------- Hero Self-Description + IBM Certifications ----------
+function renderHeroProfileAndCerts() {
+  const aboutCard = qs("#hero-about-card");
+  if (aboutCard) {
+    const sd = DATA.profile.selfDescription;
+    aboutCard.innerHTML = `
+      <div class="dossier-head">
+        <span class="dossier-kicker">${esc(sd.eyebrow)}</span>
+        <span class="chip chip-gold">CityU Hong Kong</span>
+      </div>
+      <h2 class="self-desc-title">${esc(sd.title)}</h2>
+      <p class="self-desc-lead">${esc(sd.lead)}</p>
+      ${sd.paragraphs.map((p) => `<p class="self-desc-p">${esc(p)}</p>`).join("")}
+      <div class="self-desc-chips">
+        ${sd.chips.map((c, idx) => `<span class="chip ${idx === 0 ? "chip-gold" : idx === 2 ? "chip-purple" : "chip-blue"}">${esc(c)}</span>`).join("")}
       </div>`;
-    })
-    .join("");
+  }
 
-  DATA.profile.stats.forEach((s, i) => {
-    const valEl = qs(`#stat-num-${i}`);
-    const ringEl = qs(`#kpi-ring-${i}`);
-    const targetOffset = Number(ringEl?.getAttribute("data-target") || 0);
-    if (reducedMotion || !motion || !motion.animate) {
-      if (valEl) valEl.textContent = s.target.toFixed(s.decimals) + s.suffix;
-      if (ringEl) ringEl.style.strokeDashoffset = String(targetOffset);
-      return;
-    }
-    motion.animate(0, s.target, {
-      duration: 1.15,
-      delay: 0.08 * i,
-      ease: "circOut",
-      onUpdate: (v) => {
-        if (valEl) valEl.textContent = v.toFixed(s.decimals) + s.suffix;
-      },
+  const certCard = qs("#hero-credentials");
+  if (certCard) {
+    certCard.innerHTML = `
+      <div class="dossier-head">
+        <span class="dossier-kicker emerald">Verified Credentials</span>
+        <span class="chip chip-emerald">${DATA.certifications.length} IBM Certs</span>
+      </div>
+      <div class="hero-cert-list">
+        ${DATA.certifications
+          .map(
+            (c) => `
+          <div class="hero-cert-item">
+            <div class="hero-cert-main">
+              <div class="hero-cert-name">${esc(c.title)}</div>
+              <div class="hero-cert-meta">${esc(c.issuer)} · ${esc(c.date)} · ID: ${esc(c.credentialId)}</div>
+            </div>
+            <button class="hero-cert-copy" type="button" data-copy-cred="${esc(c.credentialId)}">Copy</button>
+          </div>`
+          )
+          .join("")}
+      </div>`;
+
+    qsa("[data-copy-cred]", certCard).forEach((btn) => {
+      btn.addEventListener("click", () => copyText(btn.getAttribute("data-copy-cred"), "Credential ID"));
     });
-    motion.animate(ringEl, { strokeDashoffset: [circ, targetOffset] }, { duration: 1.15, delay: 0.08 * i, ease: "circOut" });
-  });
+  }
+}
+
+// ---------- Scroll-Activated Blurred ML Pipeline Backdrop Behind #projects ----------
+function initProjectsPipelineBackdrop() {
+  const bg = qs("#projects-pipeline-bg");
+  const projSection = qs("#projects");
+  if (!bg || !projSection) return;
+
+  bg.innerHTML = `
+    <svg id="pipeline-svg" viewBox="0 0 1440 860" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+      <defs>
+        <linearGradient id="pGoldBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#CA8A04"/>
+          <stop offset="50%" stop-color="#6D28D9"/>
+          <stop offset="100%" stop-color="#2563EB"/>
+        </linearGradient>
+        <linearGradient id="pPurpleGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6D28D9"/>
+          <stop offset="100%" stop-color="#16A34A"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Subtle grid dots -->
+      <pattern id="pipeDots" width="36" height="36" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.4" fill="#CBD5E1"/>
+      </pattern>
+      <rect width="1440" height="860" fill="url(#pipeDots)" opacity="0.5"/>
+
+      <!-- Main Curved Flow Conduits -->
+      <path d="M160 190 C280 190, 290 290, 410 290 C530 290, 560 180, 690 180 C820 180, 860 320, 990 320 C1120 320, 1140 210, 1270 210" stroke="url(#pGoldBlue)" stroke-width="3.5" class="pipe-flow"/>
+      <path d="M160 440 C300 440, 300 290, 410 290 C540 290, 550 520, 690 520 C840 520, 850 320, 990 320 C1120 320, 1130 560, 1270 560" stroke="url(#pPurpleGreen)" stroke-width="3" class="pipe-flow"/>
+      <path d="M160 660 C290 660, 310 560, 430 560 C560 560, 560 520, 690 520 C840 520, 850 670, 1000 670 C1130 670, 1160 560, 1270 560" stroke="#94A3B8" stroke-width="2.5" class="pipe-flow"/>
+
+      <!-- Stage 1: Raw Inputs -->
+      <g transform="translate(50, 140)">
+        <rect width="205" height="96" rx="12" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+        <text x="18" y="34" fill="#854D0E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">01 · RAW INPUTS</text>
+        <text x="18" y="58" fill="#374151" font-family="Inter, sans-serif" font-size="13">Consumer Video · Ultrasound</text>
+        <text x="18" y="78" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">Financial Text · Mel Audio</text>
+      </g>
+      <g transform="translate(50, 390)">
+        <rect width="205" height="96" rx="12" fill="#F3E8FF" stroke="#6D28D9" stroke-width="2"/>
+        <text x="18" y="34" fill="#5B21B6" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">DATA CURATION</text>
+        <text x="18" y="58" fill="#374151" font-family="Inter, sans-serif" font-size="13">dHash Duplicate Grouping</text>
+        <text x="18" y="78" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">Leak-Free Stratified Splits</text>
+      </g>
+      <g transform="translate(50, 610)">
+        <rect width="205" height="96" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <text x="18" y="34" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">PREPROCESSING</text>
+        <text x="18" y="58" fill="#374151" font-family="Inter, sans-serif" font-size="13">Tokenization · PCA · Scaling</text>
+        <text x="18" y="78" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">Camera Calibration &amp; Pose</text>
+      </g>
+
+      <!-- Stage 2: Representation -->
+      <g transform="translate(335, 240)">
+        <rect width="215" height="104" rx="12" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+        <text x="18" y="34" fill="#6D28D9" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">02 · EMBEDDINGS</text>
+        <text x="18" y="58" fill="#111827" font-family="Inter, sans-serif" font-size="13" font-weight="600">Weaviate RAG · MiniLM</text>
+        <text x="18" y="80" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">Phrased W2V · MoCo v2 SSL</text>
+      </g>
+      <g transform="translate(335, 510)">
+        <rect width="215" height="104" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
+        <text x="18" y="34" fill="#2563EB" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">GEOMETRY &amp; PRIORS</text>
+        <text x="18" y="58" fill="#111827" font-family="Inter, sans-serif" font-size="13" font-weight="600">Triplanes · Apo Curves</text>
+        <text x="18" y="80" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">Hough PA · Joint Orientation</text>
+      </g>
+
+      <!-- Stage 3: Core Models -->
+      <g transform="translate(615, 128)">
+        <rect width="235" height="110" rx="12" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.4"/>
+        <text x="18" y="34" fill="#854D0E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">03 · MODEL TRAINING</text>
+        <text x="18" y="58" fill="#111827" font-family="Inter, sans-serif" font-size="13" font-weight="600">LoRA FinBERT · Conformer</text>
+        <text x="18" y="80" fill="#374151" font-family="Inter, sans-serif" font-size="12">ResNet34 U-Net · EG3D Student</text>
+      </g>
+      <g transform="translate(615, 466)">
+        <rect width="235" height="110" rx="12" fill="#F3E8FF" stroke="#6D28D9" stroke-width="2.4"/>
+        <text x="18" y="34" fill="#5B21B6" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">LOSSES &amp; TUNING</text>
+        <text x="18" y="58" fill="#111827" font-family="Inter, sans-serif" font-size="13" font-weight="600">Optuna · Smooth L1 + VGG16</text>
+        <text x="18" y="80" fill="#374151" font-family="Inter, sans-serif" font-size="12">Dual-D L_adv · Label Smoothing</text>
+      </g>
+
+      <!-- Stage 4: Evaluation -->
+      <g transform="translate(915, 268)">
+        <rect width="215" height="106" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
+        <text x="18" y="34" fill="#15803D" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">04 · HONEST EVAL</text>
+        <text x="18" y="58" fill="#111827" font-family="Inter, sans-serif" font-size="13" font-weight="600">5-Fold CV · LOOCV Gate</text>
+        <text x="18" y="80" fill="#374151" font-family="Inter, sans-serif" font-size="12">Fair Benchmarks · Ablations</text>
+      </g>
+      <g transform="translate(915, 616)">
+        <rect width="215" height="100" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+        <text x="18" y="34" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">ROBUSTNESS CHECK</text>
+        <text x="18" y="58" fill="#374151" font-family="Inter, sans-serif" font-size="13">Watermark Threat Tests</text>
+        <text x="18" y="78" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">Timing &amp; Pose Consistency</text>
+      </g>
+
+      <!-- Stage 5: Deployment -->
+      <g transform="translate(1185, 160)">
+        <rect width="205" height="100" rx="12" fill="#FFFFFF" stroke="#CA8A04" stroke-width="2.2"/>
+        <text x="18" y="34" fill="#854D0E" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">05 · SERVING</text>
+        <text x="18" y="58" fill="#111827" font-family="Inter, sans-serif" font-size="13" font-weight="600">Docker Compose · Flask</text>
+        <text x="18" y="78" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">59ms Latency · 16.9 QPS</text>
+      </g>
+      <g transform="translate(1185, 510)">
+        <rect width="205" height="100" rx="12" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.2"/>
+        <text x="18" y="34" fill="#15803D" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">CI / REPRODUCE</text>
+        <text x="18" y="58" fill="#111827" font-family="Inter, sans-serif" font-size="13" font-weight="600">pytest · GitHub Actions</text>
+        <text x="18" y="78" fill="#6B7280" font-family="Inter, sans-serif" font-size="12">Public Research Code</text>
+      </g>
+
+      <!-- Node Connectors -->
+      <circle cx="255" cy="190" r="5" fill="#CA8A04"/>
+      <circle cx="255" cy="440" r="5" fill="#6D28D9"/>
+      <circle cx="550" cy="290" r="5" fill="#6D28D9"/>
+      <circle cx="550" cy="560" r="5" fill="#2563EB"/>
+      <circle cx="850" cy="180" r="5" fill="#CA8A04"/>
+      <circle cx="850" cy="520" r="5" fill="#6D28D9"/>
+      <circle cx="1130" cy="320" r="5" fill="#16A34A"/>
+      <circle cx="1130" cy="666" r="5" fill="#2563EB"/>
+    </svg>`;
+
+  function updateVisibility() {
+    const rect = projSection.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const inReadingBand = rect.top < vh * 0.65 && rect.bottom > vh * 0.25;
+    bg.classList.toggle("is-visible", inReadingBand);
+  }
+
+  window.addEventListener("scroll", updateVisibility, { passive: true });
+  window.addEventListener("resize", updateVisibility, { passive: true });
+  updateVisibility();
+
+  const pipeSvg = qs("#pipeline-svg", bg);
+  if (!reducedMotion && motion && motion.scroll && pipeSvg) {
+    motion.scroll(motion.animate(pipeSvg, { y: [30, -30] }, { ease: "linear" }), {
+      target: projSection,
+      offset: ["start end", "end start"],
+    });
+  }
 }
 
 // ---------- Flagship Projects Alternating Zig-Zag Spine ----------
@@ -901,7 +1030,7 @@ function initHeroCanvas() {
 }
 
 // ---------- Boot ----------
-renderHeroStats();
+renderHeroProfileAndCerts();
 renderFlagshipSpine();
 renderFilterChips();
 renderArchiveGrid();
@@ -910,11 +1039,11 @@ renderFinbertClassChart();
 renderFoldCVChart();
 renderDonutCharts();
 renderHubArchitecture();
-renderCertifications();
 renderExperienceAndEducation();
 renderContact();
 initModal();
 initMotionAndNav();
+initProjectsPipelineBackdrop();
 initHeroCanvas();
 
 qs("#archive-search")?.addEventListener("input", (e) => {

@@ -2,10 +2,9 @@
 
 Personal portfolio website hosted at **[https://lewis-cheng.github.io](https://lewis-cheng.github.io)** featuring:
 - **Bright Modern Sans Typography** (`Inter` + `JetBrains Mono`) on crisp light surfaces (`#FFFFFF`, `#F8FAFC`, `#FAF8F3`) accented with warm gold (`#CA8A04`), royal purple (`#6D28D9`), blue (`#2563EB`), and emerald (`#16A34A`).
-- **GelData Layout Architecture** — Top announcement strip, clean sticky navbar, centered hero with animated KPI rings, alternating zig-zag flagship project spine, filterable 11-repo archive, hub-and-spoke stack diagram, and 4-column footer.
-- **Interactive SVG Data Graphs** — Benchmark explorer dropdown bars, FinBERT LoRA per-class Precision/Recall/F1 grouped bar chart + latency percentiles, interactive 5-fold CV stability dual line/area chart, and dual donut charts (LoRA parameter footprint & domain mix).
-- **Motion for Vanilla JS** — Scroll-linked progress bar and spine beam, animated KPI ring counters, bar transitions, tab fades, and modal transitions.
-- **Hierarchy** — **Selected Projects** first right below the Hero; **Education & Working Experience** at the bottom above Contact.
+- **Hero Self-Description & IBM Certifications** — Highlights Lewis's top-10% CityU Data Science capstone, supervised research in 3D/4D human motion recovery and digital watermarking, and all 5 verified IBM AI certifications with one-click Credential ID copy.
+- **Scroll-Activated Blurred ML Pipeline Backdrop** — A softly blurred, translucent end-to-end ML & 3D Vision pipeline schematic gently fades in behind frosted project cards **only while reading `#projects`**.
+- **GelData Layout & Interactive Graphs** — Alternating zig-zag flagship project spine, filterable 11-repo archive, 4 interactive SVG data graphs (`Benchmark Explorer`, `FinBERT Per-Class + Latency`, `5-Fold CV Stability`, `LoRA & Domain Donuts`), hub-and-spoke stack diagram, bottom Experience & Education section, and 4-column footer.
 
 ## Updating Content
 Edit `data/portfolio-data.js` and push to `main`. GitHub Pages automatically redeploys `https://lewis-cheng.github.io`.

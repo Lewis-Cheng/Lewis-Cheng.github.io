@@ -25,12 +25,22 @@ window.PORTFOLIO_DATA = {
         note: "Direct correspondence & networking",
       },
     ],
-    stats: [
-      { target: 11, decimals: 0, suffix: "", pct: 100, color: "#2563EB", label: "Public ML Repositories" },
-      { target: 96.28, decimals: 2, suffix: "%", pct: 96.28, color: "#CA8A04", label: "LoRA FinBERT Accuracy" },
-      { target: 90.70, decimals: 2, suffix: "%", pct: 90.70, color: "#6D28D9", label: "5-Fold Sentiment CV" },
-      { target: 97.85, decimals: 2, suffix: "%", pct: 97.85, color: "#16A34A", label: "LoRA Param Reduction" },
-    ],
+    selfDescription: {
+      eyebrow: "About & Research Profile",
+      title: "Self-Description",
+      lead: "A Data Science graduate shaped by hands-on rebuilding of mathematical and computational foundations—culminating in a top-10% final-year capstone in computer vision and geometric modeling at City University of Hong Kong.",
+      paragraphs: [
+        "Since May 2025, I have contributed to supervised research in CityU's Department of Data Science across two intersecting threads: recovering human motion from sparse, uncalibrated consumer video (applied to kata karate) and evaluating digital watermarking robustness under common manipulations.",
+        "I care deeply about scientific judgment over headline numbers—stating what a model assumes, diagnosing where generative 4D or ML baselines break on fine pose, timing, or generalization, and redesigning cleaner follow-up experiments so every claim matches the evidence."
+      ],
+      chips: [
+        "Top 10% CityU Capstone",
+        "CityU Research (May 2025–Present)",
+        "3D Vision & 4D Motion",
+        "Digital Watermarking",
+        "Evidence-First ML"
+      ],
+    },
   },
 
   flagshipIds: [
