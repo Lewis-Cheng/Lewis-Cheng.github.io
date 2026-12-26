@@ -1,91 +1,70 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lewis Cheng — Data Science, Computer Vision &amp; 3D Generative AI</title>
+  <title>Lewis Cheng — Data Science, 3D Reconstruction &amp; Generative AI</title>
   <meta
     name="description"
-    content="Academic and machine learning portfolio of Lewis Cheng (Cheng Cho Yu), Data Science graduate from City University of Hong Kong specializing in Computer Vision, 3D Reconstruction, and Generative AI."
+    content="Portfolio of Lewis Cheng (Cheng Cho Yu) — Data Science Graduate from City University of Hong Kong specializing in Computer Vision, 3D Reconstruction, Generative AI, NLP & LLMs."
   />
   <meta name="author" content="Lewis Cheng (Cheng Cho Yu)" />
 
-  <!-- Open Graph / Social -->
-  <meta property="og:title" content="Lewis Cheng — Data Science, Computer Vision &amp; 3D Generative AI" />
+  <meta property="og:title" content="Lewis Cheng — Data Science, 3D Reconstruction &amp; Generative AI" />
   <meta
     property="og:description"
-    content="Portfolio showcasing 3D reconstruction, NeRF-GAN distillation, ultrasound computer vision, LoRA FinBERT + RAG, Conformer speech recognition, and quantitative ML."
+    content="Projects in 3D Gaussian Splatting, EG3D NeRF-GAN distillation, ultrasound muscle imaging, FinBERT LoRA + RAG, Conformer speech recognition, and quantitative ML."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lewis-cheng.github.io/" />
-  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-  <!-- Typography: Editorial Serif + Geometric Sans + Technical Mono -->
+  <!-- Strict QuestUI Dual-Serif + Mono Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Fira+Code:wght@400;500;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap"
     rel="stylesheet"
   />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Ambient Background -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-    <div class="academic-grid"></div>
-  </div>
-
-  <!-- Reading Progress -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- Navigation -->
+  <!-- Top Announcement Strip (GelData Pattern) -->
+  <div class="announce-bar">
+    <div class="announce-inner">
+      <span><span class="announce-dot" aria-hidden="true"></span>Data Science Graduate · Open to ML, Computer Vision &amp; 3D AI Roles in Hong Kong SAR</span>
+      <a class="announce-link" href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">Connect on LinkedIn →</a>
+    </div>
+  </div>
+
+  <!-- Single-Row Navbar (GelData Pattern) -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#about" class="brand" aria-label="Lewis Cheng Home">
-        <span class="brand-mark">LC</span>
-        <span class="brand-text">
-          <span class="brand-name">Lewis Cheng</span>
-          <span class="brand-sub">BSc Data Science · CityU</span>
-        </span>
+        <span class="brand-crest">LC</span>
+        <span class="brand-name">Lewis Cheng</span>
       </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#research" class="nav-link">Research</a>
+      <nav class="nav-center" aria-label="Primary Navigation">
         <a href="#projects" class="nav-link">Projects</a>
-        <a href="#experience" class="nav-link">Background</a>
-        <a href="#certifications" class="nav-link">Certifications</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#benchmarks" class="nav-link">Benchmarks</a>
+        <a href="#credentials" class="nav-link">Credentials</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer" class="nav-repo-pill">
+          GitHub · 11
+        </a>
       </nav>
 
-      <div class="nav-actions">
-        <button
-          class="icon-btn"
-          id="theme-toggle"
-          type="button"
-          aria-label="Switch to light mode"
-          title="Toggle Theme"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-          </svg>
-        </button>
-
-        <button
-          class="icon-btn menu-toggle"
-          id="menu-toggle"
-          type="button"
-          aria-label="Toggle Menu"
-          aria-expanded="false"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <div class="nav-right">
+        <a href="#contact" class="btn btn-sm btn-primary">Contact</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open Navigation Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -93,261 +72,270 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
   <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
-    <a href="#research">Research Pillars</a>
     <a href="#projects">Selected Projects</a>
-    <a href="#experience">Education &amp; Experience</a>
-    <a href="#certifications">Certifications</a>
-    <a href="#skills">Technical Skills</a>
+    <a href="#architecture">The AI &amp; 3D Stack</a>
+    <a href="#benchmarks">Verified Benchmarks</a>
+    <a href="#credentials">IBM Certifications</a>
+    <a href="#experience">Experience &amp; Education</a>
     <a href="#contact">Contact</a>
   </nav>
 
   <main>
-    <!-- Hero -->
+    <!-- 1. Centered Monumental Hero (GelData × QuestUI) -->
     <section class="hero" id="about">
-      <div class="hero-canvas-wrap" aria-hidden="true">
-        <canvas id="hero-canvas"></canvas>
-      </div>
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <div class="hero-badge">Cheng Cho Yu · CityU Hong Kong · BSc Data Science</div>
+        <h1 class="hero-title">
+          Lewis Cheng
+          <span class="gold-line">AI &amp; 3D Vision</span>
+        </h1>
+        <p class="hero-lead">
+          Data Science graduate specializing in Computer Vision, 3D Reconstruction, Generative AI,
+          and applied LLM systems—built with mathematical rigor, honest cross-validation, and
+          production-minded engineering.
+        </p>
 
-      <div class="container hero-grid">
-        <div>
-          <div class="status-pill">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>Open to ML / AI Research &amp; Engineering Roles · Hong Kong</span>
-          </div>
-
-          <div class="hero-legal">Cheng Cho Yu · Academic &amp; Engineering Portfolio</div>
-          <h1 class="hero-title">
-            Lewis <span class="italic-accent">Cheng</span>
-          </h1>
-          <p class="hero-headline">
-            Data Science Graduate | Computer Vision, 3D Reconstruction &amp; Generative AI
-          </p>
-          <p class="hero-summary">
-            Data Science graduate from City University of Hong Kong focused on building rigorous,
-            reproducible machine learning systems—spanning 3D Gaussian Splatting, NeRF-GAN
-            distillation, ultrasound medical imaging, LoRA-adapted LLMs &amp; RAG, Conformer speech
-            models, and quantitative forecasting.
-          </p>
-
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              Explore Projects
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-              GitHub
-            </a>
-          </div>
-
-          <div class="hero-links">
-            <a href="mailto:dataworkch@gmail.com" class="hero-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              dataworkch@gmail.com
-            </a>
-            <a href="mailto:chengchoyu2003@gmail.com" class="hero-link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-              chengchoyu2003@gmail.com
-            </a>
-          </div>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-lg btn-primary">Explore Projects</a>
+          <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-secondary">LinkedIn</a>
+          <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer" class="btn btn-lg btn-secondary">GitHub</a>
         </div>
 
-        <aside class="hero-card" aria-label="Academic Profile Snapshot">
-          <div class="hero-card-top">
-            <span class="dossier-label">Academic Dossier</span>
-            <span class="dossier-coord">22.337° N · 114.173° E</span>
-          </div>
+        <div class="hero-emails">
+          <a class="hero-email-link" href="mailto:dataworkch@gmail.com">dataworkch@gmail.com</a>
+          <a class="hero-email-link" href="mailto:chengchoyu2003@gmail.com">chengchoyu2003@gmail.com</a>
+        </div>
 
-          <div class="hero-stats" id="hero-stats"></div>
-
-          <div class="hero-card-meta">
-            <div class="meta-row">
-              <span class="meta-key">Institution</span>
-              <span class="meta-val">CityU Hong Kong</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-key">Degree</span>
-              <span class="meta-val">BSc Data Science (2022–2026)</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-key">Focus</span>
-              <span class="meta-val">CV · 3D Recon · GenAI · NLP</span>
-            </div>
-            <div class="meta-row">
-              <span class="meta-key">Location</span>
-              <span class="meta-val">Hong Kong SAR</span>
-            </div>
-          </div>
-        </aside>
+        <div class="hero-stats" id="hero-stats"></div>
       </div>
     </section>
 
-    <!-- Research Pillars -->
-    <section class="section" id="research">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">01 · Focus &amp; Interests</div>
-          <h2 class="section-title">Research &amp; Engineering Pillars</h2>
-          <p class="section-subtitle">
-            Bridging principled mathematical modeling with modern deep learning pipelines—evaluated
-            with leak-free cross-validation, clear ablations, and reproducible deployment.
-          </p>
-        </div>
-
-        <div class="pillars-grid" id="pillars-grid"></div>
-      </div>
-    </section>
-
-    <!-- Projects -->
+    <!-- 2. HIGHEST CONTENT SECTION: Selected Projects (GelData Zig-Zag Spine + Archive) -->
     <section class="section" id="projects">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">02 · Selected Work</div>
-          <h2 class="section-title">Featured Repositories &amp; Studies</h2>
+        <div class="section-header-center">
+          <div class="section-ornament" aria-hidden="true"><span class="ornament-gem"></span></div>
+          <span class="section-kicker">I · Portfolio Showcase</span>
+          <h2 class="section-title">Selected Projects</h2>
           <p class="section-subtitle">
-            Eleven curated public repositories spanning 3D vision, medical ultrasound, NLP/LLMs,
-            Conformer speech recognition, recommender systems, and quantitative simulation. Click
-            <strong>Technical Brief</strong> on any project for verified metrics and architecture notes.
+            Flagship machine learning systems arranged along a technical progression spine, followed
+            by the full filterable archive of all eleven public repositories.
           </p>
         </div>
 
-        <div class="projects-toolbar reveal">
-          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter projects by category"></div>
-          <div class="search-wrap">
-            <label for="project-search" class="sr-only">Search projects</label>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <input
-              type="search"
-              id="project-search"
-              class="search-input"
-              placeholder="Search models, metrics, stacks..."
-              autocomplete="off"
-            />
-          </div>
-        </div>
+        <!-- Part A: Alternating Zig-Zag Spine with Tabbed Panels -->
+        <div class="spine-wrapper" id="flagship-spine"></div>
 
-        <div class="projects-grid all-mode" id="projects-grid"></div>
+        <!-- Part B: Complete Filterable Repository Archive -->
+        <div class="archive-header">
+          <h3 class="archive-title">Complete Repository Archive (11)</h3>
+        </div>
+        <div class="archive-toolbar">
+          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter repositories by category"></div>
+          <label for="archive-search" class="sr-only">Search repositories</label>
+          <input type="search" id="archive-search" class="q-input search-input" placeholder="Search model, metric, or tool…" autocomplete="off" />
+        </div>
+        <div class="archive-grid" id="archive-grid"></div>
       </div>
     </section>
 
-    <!-- Education & Experience -->
-    <section class="section" id="experience">
+    <!-- 3. Radial Hub-and-Spoke Architecture (GelData "Fresh database experience") -->
+    <section class="section arch-section" id="architecture">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">03 · Academic &amp; Professional Path</div>
-          <h2 class="section-title">Education &amp; Experience</h2>
+        <div class="section-header-center">
+          <div class="section-ornament" aria-hidden="true"><span class="ornament-gem"></span></div>
+          <span class="section-kicker">II · Capabilities &amp; Craft</span>
+          <h2 class="section-title">The AI &amp; 3D Stack</h2>
           <p class="section-subtitle">
-            Academic training in Data Science at City University of Hong Kong complemented by
-            digital analytics, operations, and collaborative project experience.
+            From mathematical foundations and leak-free evaluation to 3D reconstruction, generative
+            modeling, and containerized LLM systems. Select any domain pillar to inspect tools.
+          </p>
+        </div>
+
+        <div class="hub-grid">
+          <div class="hub-col left" id="hub-left"></div>
+          <div class="hub-center" id="hub-center"></div>
+          <div class="hub-col right" id="hub-right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Interactive Benchmarks (GelData "FAST") + Verified Certifications -->
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-header-center">
+          <div class="section-ornament" aria-hidden="true"><span class="ornament-gem"></span></div>
+          <span class="section-kicker">III · Empirical Evidence</span>
+          <h2 class="section-title">Verified Benchmarks</h2>
+          <p class="section-subtitle">
+            Reproducible metrics recorded directly from repository evaluation logs and reports.
+          </p>
+        </div>
+
+        <div class="q-card-elevated bench-panel">
+          <div class="bench-toolbar">
+            <label for="bench-select" class="bench-label">Benchmark Dimension</label>
+            <select id="bench-select" class="q-select">
+              <option value="accuracy">Accuracy, F1 &amp; ROC-AUC</option>
+              <option value="efficiency">LoRA Efficiency &amp; Serving</option>
+              <option value="scale">Dataset &amp; Corpus Scale</option>
+            </select>
+          </div>
+          <div class="bench-bars" id="bench-bars"></div>
+          <p class="bench-note" id="bench-note"></p>
+        </div>
+
+        <!-- Licenses & Certifications -->
+        <div id="credentials">
+          <div class="section-header-center" style="margin-bottom:32px">
+            <span class="section-kicker">IV · Verified Credentials</span>
+            <h2 class="section-title">IBM Certifications</h2>
+            <p class="section-subtitle">
+              Five IBM credentials covering Python, Flask AI deployment, Prompt Engineering,
+              Generative AI, and AI Foundations (Nov–Dec 2026).
+            </p>
+          </div>
+          <div class="certs-grid" id="certs-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOTTOM SECTION: Working Experience & Education -->
+    <section class="section exp-section" id="experience">
+      <div class="container">
+        <div class="section-header-center">
+          <div class="section-ornament" aria-hidden="true"><span class="ornament-gem"></span></div>
+          <span class="section-kicker">V · Background</span>
+          <h2 class="section-title">Education &amp; Working Experience</h2>
+          <p class="section-subtitle">
+            Academic training in Data Science at City University of Hong Kong alongside industry
+            internships and operational roles.
           </p>
         </div>
 
         <div class="cv-grid">
           <div>
-            <h3 class="cv-col-title">Education</h3>
+            <h3 class="cv-heading">Education</h3>
             <div id="education-list"></div>
           </div>
-
           <div>
-            <h3 class="cv-col-title">Experience</h3>
-            <div class="timeline" id="experience-list"></div>
+            <h3 class="cv-heading">Working Experience</h3>
+            <div class="exp-list" id="experience-list"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Certifications -->
-    <section class="section" id="certifications">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">04 · Verified Credentials</div>
-          <h2 class="section-title">Licenses &amp; Certifications</h2>
-          <p class="section-subtitle">
-            Five IBM-issued credentials in Python, Flask AI deployment, Prompt Engineering,
-            Generative AI, and AI Foundations (Nov–Dec 2026).
-          </p>
-        </div>
-
-        <div class="certs-grid" id="certs-grid"></div>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker">05 · Technical Stack</div>
-          <h2 class="section-title">Methods, Domains &amp; Tooling</h2>
-          <p class="section-subtitle">
-            Skills drawn directly from coursework, LinkedIn profile endorsements, and shipped ML
-            repositories.
-          </p>
-        </div>
-
-        <div class="skills-grid" id="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- Contact -->
+    <!-- 6. Contact & Dispatch -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="contact-panel reveal">
-          <div>
-            <div class="section-kicker">06 · Correspondence</div>
-            <h2 class="contact-title">Let's build something <span style="font-style:italic;color:var(--gold)">rigorous</span> together.</h2>
-            <p class="contact-text">
-              I'm open to graduate opportunities, applied ML engineering roles, and research
-              collaborations in Computer Vision, 3D Reconstruction, Generative AI, and NLP. Reach
-              out directly via email or connect on LinkedIn and GitHub.
-            </p>
-            <div style="display:flex;flex-wrap:wrap;gap:12px">
-              <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Connect on LinkedIn</a>
-              <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Browse GitHub</a>
+        <div class="section-header-center">
+          <div class="section-ornament" aria-hidden="true"><span class="ornament-gem"></span></div>
+          <span class="section-kicker">VI · Correspondence</span>
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle">
+            Open to research collaborations, applied ML/CV roles, and technical discussions.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="q-card-elevated">
+            <h3 class="cv-heading" style="margin-bottom:14px">Direct Channels</h3>
+            <div id="contact-emails"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+              <a class="btn btn-md btn-primary" href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+              <a class="btn btn-md btn-secondary" href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
             </div>
           </div>
 
-          <div class="contact-cards" id="contact-emails"></div>
+          <form class="q-card" id="contact-form" novalidate>
+            <h3 class="cv-heading" style="margin-bottom:14px">Send a Message</h3>
+            <div class="form-group">
+              <label class="form-label" for="cf-name">Your Name</label>
+              <input class="q-input" id="cf-name" type="text" placeholder="Dr. / Alex Chan" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cf-email">Your Email</label>
+              <input class="q-input" id="cf-email" type="email" placeholder="you@organization.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cf-msg">Message</label>
+              <textarea class="q-input" id="cf-msg" placeholder="Role, research topic, or collaboration details…"></textarea>
+              <div class="form-error" id="cf-error"></div>
+            </div>
+            <button class="btn btn-md btn-primary" type="submit" style="width:100%">Compose Email Dispatch →</button>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- 4-Column GelData-Style Footer -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>&copy; <span id="footer-year">2026</span> Lewis Cheng (Cheng Cho Yu). Hosted on GitHub Pages.</div>
-      <div class="footer-links">
-        <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:dataworkch@gmail.com">Work Email</a>
-        <a href="#about">Back to top ↑</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">Flagship Work</h4>
+          <ul>
+            <li><a href="https://github.com/Lewis-Cheng/finbert-lora-rag-sentiment" target="_blank" rel="noopener noreferrer">FinBERT LoRA &amp; RAG</a></li>
+            <li><a href="https://github.com/Lewis-Cheng/kaggle_UMUD" target="_blank" rel="noopener noreferrer">Kaggle UMUD Ultrasound</a></li>
+            <li><a href="https://github.com/Lewis-Cheng/speaker-recognition-conformer-voxceleb" target="_blank" rel="noopener noreferrer">VoxCeleb1 Conformer</a></li>
+            <li><a href="https://github.com/Lewis-Cheng/nerf-gan-eg3d-distillation-losses" target="_blank" rel="noopener noreferrer">EG3D NeRF-GAN Distillation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Explore</h4>
+          <ul>
+            <li><a href="#projects">Selected Projects</a></li>
+            <li><a href="#architecture">The AI &amp; 3D Stack</a></li>
+            <li><a href="#benchmarks">Verified Benchmarks</a></li>
+            <li><a href="#experience">Experience &amp; Education</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Credentials</h4>
+          <ul>
+            <li><a href="#credentials">IBM AI Certifications (5)</a></li>
+            <li><a href="#experience">BSc Data Science · CityU</a></li>
+            <li><a href="https://github.com/Lewis-Cheng/finbert-sentiment-baseline-audit" target="_blank" rel="noopener noreferrer">FinBERT Architecture Audit</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Direct Links</h4>
+          <ul>
+            <li><a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer">GitHub · Lewis-Cheng</a></li>
+            <li><a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">LinkedIn · lewis-chengccy</a></li>
+            <li><a href="mailto:dataworkch@gmail.com">dataworkch@gmail.com</a></li>
+            <li><a href="mailto:chengchoyu2003@gmail.com">chengchoyu2003@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-icons">
+          <a href="https://github.com/Lewis-Cheng" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/lewis-chengccy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:dataworkch@gmail.com">Email</a>
+          <a href="#about">Back to Top ↑</a>
+        </div>
+        <div>&copy; <span id="footer-year">2026</span> Lewis Cheng (Cheng Cho Yu). Hosted on GitHub Pages.</div>
       </div>
     </div>
   </footer>
 
-  <!-- Technical Brief Modal -->
+  <!-- Ornate Technical Brief Modal -->
   <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
-      <button class="icon-btn modal-close" id="modal-close" type="button" aria-label="Close Technical Brief">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close Technical Brief">✕</button>
       <div id="modal-content"></div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data/portfolio-data.js"></script>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

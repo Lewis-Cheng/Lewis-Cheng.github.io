@@ -1,18 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#818CF8"/>
-      <stop offset="52%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#D4AF37"/>
-    </linearGradient>
-    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B0F1A"/>
-      <stop offset="100%" stop-color="#13192B"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#g)" stroke-width="1.5" stroke-opacity="0.7"/>
-  <path d="M18 18V44H30" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M47 23.5C44.8 20.4 41.2 18.5 37 18.5C30.4 18.5 25.5 23.8 25.5 31C25.5 38.2 30.4 43.5 37 43.5C41.2 43.5 44.8 41.6 47 38.5" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
-  <circle cx="48" cy="17" r="2.6" fill="#D4AF37"/>
+  <rect x="2" y="2" width="60" height="60" rx="6" fill="#1A0F0A" stroke="#CA8A04" stroke-width="2"/>
+  <rect x="7" y="7" width="50" height="50" rx="3" fill="#2C1A10" stroke="#5C3D2E" stroke-width="1"/>
+  <path d="M19 20V44H30" stroke="#F5E6D3" stroke-width="3.6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M46 24.5C43.8 21.4 40.4 19.8 36.4 19.8C30.1 19.8 25.8 24.9 25.8 32C25.8 39.1 30.1 44.2 36.4 44.2C40.4 44.2 43.8 42.6 46 39.5" stroke="#CA8A04" stroke-width="3.6" stroke-linecap="square"/>
+  <polygon points="32,9 35.5,13 32,17 28.5,13" fill="#581C87" stroke="#DAA520" stroke-width="1"/>
 </svg>
