@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="FIG. 5: Production Domain NLP and Weaviate RAG Pipeline (FinBERT LoRA)">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', Inter, -apple-system, Roboto, Arial, sans-serif; }
+      .mono { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A16207"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <pattern id="bgDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#E2E8F0"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="620" rx="12" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1198" height="618" rx="11" fill="url(#bgDots)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="66" height="28" rx="6" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.2"/>
+  <text x="57" y="38.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#854D0E">FIG. 5</text>
+  <text x="102" y="37" class="sans" font-size="16.5" font-weight="800" fill="#0F172A">Production Domain NLP &amp; Weaviate RAG Pipeline (FinBERT PEFT/LoRA)</text>
+  <text x="102" y="54" class="sans" font-size="11" fill="#64748B">Phase 0 Integrity Audit · Vector Retrieval · Low-Rank Adapters (2.36M / 109.48M) · Docker Compose &amp; GitHub Actions CI</text>
+
+  <rect x="916" y="22" width="128" height="30" rx="7" fill="#FEF9C3" stroke="#FDE047" stroke-width="1.1"/>
+  <text x="980" y="40.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#854D0E">−97.85% Params</text>
+  <rect x="1052" y="22" width="124" height="30" rx="7" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.1"/>
+  <text x="1114" y="40.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#15803D">96.28%* Test</text>
+  <line x1="24" y1="66" x2="1176" y2="66" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- ================= STAGE 1: DATA & INTEGRITY AUDIT (x=24, w=200) ================= -->
+  <rect x="24" y="78" width="200" height="476" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="40" y="90" width="168" height="24" rx="12" fill="#E2E8F0"/>
+  <text x="124" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E293B">1 · DATA &amp; AUDIT</text>
+
+  <rect x="38" y="128" width="172" height="148" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="124" y="148" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Domain Text Corpora</text>
+  <rect x="50" y="162" width="148" height="28" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
+  <text x="124" y="179.5" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#1D4ED8">FNSPID Financial News</text>
+  <rect x="50" y="196" width="148" height="28" rx="5" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="0.9"/>
+  <text x="124" y="213.5" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#5B21B6">SEC Filings Corpus</text>
+  <rect x="50" y="230" width="148" height="28" rx="5" fill="#FEF9C3" stroke="#FDE047" stroke-width="0.9"/>
+  <text x="124" y="247.5" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#854D0E">Tech Sentiment Split</text>
+
+  <line x1="124" y1="276" x2="124" y2="296" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Phase 0 Integrity Audit -->
+  <rect x="38" y="298" width="172" height="114" rx="8" fill="#FFFFFF" stroke="#F59E0B" stroke-width="1.3"/>
+  <rect x="48" y="308" width="152" height="20" rx="4" fill="#FEF3C7"/>
+  <text x="124" y="321.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#92400E">PHASE 0 · DIAGNOSTIC</text>
+  <text x="124" y="344" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Label-Mapping Audit</text>
+  <text x="124" y="362" text-anchor="middle" class="mono" font-size="8" fill="#475569">diagnose_model_issue.py</text>
+  <text x="124" y="381" text-anchor="middle" class="mono" font-size="8.1" fill="#15803D">✓ Verified ID↔Label map</text>
+  <text x="124" y="396" text-anchor="middle" class="mono" font-size="8" fill="#64748B">0: Neg · 1: Neu · 2: Pos</text>
+
+  <rect x="38" y="426" width="172" height="112" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="124" y="446" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Automated Validators</text>
+  <text x="52" y="468" class="mono" font-size="8.2" fill="#166534">✓ Schema Verification</text>
+  <text x="52" y="486" class="mono" font-size="8.2" fill="#166534">✓ Train/Test Leakage</text>
+  <text x="52" y="504" class="mono" font-size="8.2" fill="#166534">✓ Class-Balance Check</text>
+  <text x="52" y="522" class="mono" font-size="8" fill="#64748B">Ref: PhraseBank (n=585)</text>
+
+  <!-- ================= STAGE 2: WEAVIATE RAG (x=248, w=210) ================= -->
+  <rect x="248" y="78" width="210" height="476" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="268" y="90" width="170" height="24" rx="12" fill="#DDD6FE"/>
+  <text x="353" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#5B21B6">2 · WEAVIATE RAG</text>
+
+  <rect x="262" y="128" width="182" height="72" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="353" y="150" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Document Chunking</text>
+  <rect x="280" y="162" width="40" height="20" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.9"/>
+  <rect x="326" y="162" width="40" height="20" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.9"/>
+  <rect x="372" y="162" width="40" height="20" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="0.9"/>
+  <text x="353" y="193" text-anchor="middle" class="mono" font-size="7.6" fill="#64748B">Sliding context windows</text>
+
+  <line x1="353" y1="200" x2="353" y2="218" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="262" y="220" width="182" height="68" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="353" y="242" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Dense Embeddings</text>
+  <text x="353" y="261" text-anchor="middle" class="mono" font-size="8.4" fill="#5B21B6">[0.12, −0.48, 0.91, ... ]</text>
+  <text x="353" y="276" text-anchor="middle" class="mono" font-size="7.6" fill="#64748B">Semantic vector encoding</text>
+
+  <line x1="353" y1="288" x2="353" y2="306" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Weaviate Vector DB Cylinder Icon -->
+  <rect x="262" y="308" width="182" height="122" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="353" y="328" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#4C1D95">Weaviate Vector DB</text>
+  <!-- Cylinder -->
+  <path d="M312 350 v42 a41 11 0 0 0 82 0 v-42" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+  <ellipse cx="353" cy="350" rx="41" ry="11" fill="#DDD6FE" stroke="#7C3AED" stroke-width="1.4"/>
+  <path d="M312 371 a41 11 0 0 0 82 0" fill="none" stroke="#8B5CF6" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="353" y="384" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#4C1D95">HNSW Index</text>
+  <text x="353" y="418" text-anchor="middle" class="mono" font-size="7.8" fill="#64748B">setup_weaviate_schema.py</text>
+
+  <line x1="353" y1="430" x2="353" y2="448" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="262" y="450" width="182" height="88" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="353" y="472" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Top-K Retrieval</text>
+  <rect x="276" y="484" width="154" height="22" rx="4" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="0.9"/>
+  <text x="353" y="498.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#5B21B6">Grounded Context Injection</text>
+  <text x="353" y="524" text-anchor="middle" class="mono" font-size="7.8" fill="#64748B">Query + Top-K Passages</text>
+
+  <!-- ================= STAGE 3: PEFT / LoRA FINE-TUNING (x=482, w=232) ================= -->
+  <rect x="482" y="78" width="232" height="476" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="506" y="90" width="184" height="24" rx="12" fill="#BFDBFE"/>
+  <text x="598" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E40AF">3 · PEFT / LoRA</text>
+
+  <!-- Parallel Frozen vs Trainable Adapter Schematic -->
+  <rect x="496" y="128" width="204" height="256" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="598" y="148" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Low-Rank Adapter Bypass</text>
+
+  <!-- Input token arrow -->
+  <rect x="556" y="160" width="84" height="20" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="0.9"/>
+  <text x="598" y="173.5" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#334155">h_in (d)</text>
+  <!-- Split arrows -->
+  <path d="M578 180 L542 200" stroke="#475569" stroke-width="1.3" marker-end="url(#arrow)"/>
+  <path d="M618 180 L648 200" stroke="#CA8A04" stroke-width="1.5" marker-end="url(#arrowGold)"/>
+
+  <!-- Left: Frozen Base FinBERT -->
+  <rect x="508" y="202" width="84" height="106" rx="6" fill="#E2E8F0" stroke="#64748B" stroke-width="1.3"/>
+  <text x="550" y="224" text-anchor="middle" class="mono" font-size="7.8" font-weight="700" fill="#334155">FROZEN W₀</text>
+  <text x="550" y="242" text-anchor="middle" class="sans" font-size="9.5" font-weight="700" fill="#0F172A">FinBERT</text>
+  <text x="550" y="256" text-anchor="middle" class="mono" font-size="7.4" fill="#475569">ProsusAI</text>
+  <text x="550" y="276" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#1E293B">107.12M</text>
+  <text x="550" y="291" text-anchor="middle" class="mono" font-size="7.5" fill="#475569">97.85% locked</text>
+
+  <!-- Right: Trainable LoRA B * A -->
+  <rect x="610" y="202" width="76" height="106" rx="6" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.4"/>
+  <text x="648" y="218" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#854D0E">TRAINABLE</text>
+  <!-- Trapezoid A then B -->
+  <polygon points="622,226 674,226 660,248 636,248" fill="#FDE047" stroke="#A16207" stroke-width="1"/>
+  <text x="648" y="240" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#713F12">A (r×d)</text>
+  <polygon points="636,256 660,256 674,278 622,278" fill="#FACC15" stroke="#A16207" stroke-width="1"/>
+  <text x="648" y="270" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#713F12">B (d×r)</text>
+  <text x="648" y="293" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#854D0E">2.36M (2.15%)</text>
+
+  <!-- Merge to Sum (+) -->
+  <path d="M550 308 L584 328" stroke="#475569" stroke-width="1.3"/>
+  <path d="M648 308 L612 328" stroke="#CA8A04" stroke-width="1.5"/>
+  <circle cx="598" cy="334" r="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="598" y="338.5" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#1E40AF">+</text>
+
+  <text x="598" y="362" text-anchor="middle" class="mono" font-size="8.7" font-weight="700" fill="#1E40AF">W = W₀ + ΔW = W₀ + B·A</text>
+  <text x="598" y="376" text-anchor="middle" class="mono" font-size="7.7" fill="#64748B">Total base: 109.48M params</text>
+
+  <!-- Footprint + Optuna Card -->
+  <rect x="496" y="398" width="204" height="140" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="598" y="418" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Adapter Efficiency &amp; HPO</text>
+  <!-- Disk size comparison bar -->
+  <text x="510" y="438" class="mono" font-size="7.7" fill="#64748B">Full Checkpoint: 438 MB</text>
+  <rect x="510" y="443" width="176" height="10" rx="3" fill="#CBD5E1"/>
+  <text x="510" y="469" class="mono" font-size="7.7" font-weight="700" fill="#15803D">LoRA Adapter: ~9 MB (−97.9%)</text>
+  <rect x="510" y="474" width="176" height="10" rx="3" fill="#F1F5F9"/>
+  <rect x="510" y="474" width="8" height="10" rx="2" fill="#16A34A"/>
+
+  <rect x="510" y="496" width="176" height="30" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
+  <text x="598" y="514.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#1D4ED8">Optuna HPO (lr, rank, α)</text>
+
+  <!-- ================= STAGE 4: EVAL & CI/CD (x=738, w=216) ================= -->
+  <rect x="738" y="78" width="216" height="476" rx="12" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="758" y="90" width="176" height="24" rx="12" fill="#FEF08A"/>
+  <text x="846" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#854D0E">4 · EVAL &amp; CI/CD</text>
+
+  <!-- Per-Class F1 Mini Bars -->
+  <rect x="752" y="128" width="188" height="178" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="846" y="148" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Per-Class F1 (n = 995)*</text>
+  <!-- Neg F1: 0.9724 -->
+  <text x="766" y="178" class="mono" font-size="8.3" font-weight="700" fill="#0F172A">Neg (342)</text>
+  <rect x="766" y="184" width="154" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="766" y="184" width="149" height="12" rx="3" fill="#2563EB"/>
+  <text x="920" y="178" text-anchor="end" class="mono" font-size="8.1" font-weight="700" fill="#1D4ED8">0.972</text>
+  <!-- Neu F1: 0.9481 -->
+  <text x="766" y="218" class="mono" font-size="8.3" font-weight="700" fill="#0F172A">Neu (297)</text>
+  <rect x="766" y="224" width="154" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="766" y="224" width="146" height="12" rx="3" fill="#7C3AED"/>
+  <text x="920" y="218" text-anchor="end" class="mono" font-size="8.1" font-weight="700" fill="#5B21B6">0.948</text>
+  <!-- Pos F1: 0.9654 -->
+  <text x="766" y="258" class="mono" font-size="8.3" font-weight="700" fill="#0F172A">Pos (356)</text>
+  <rect x="766" y="264" width="154" height="12" rx="3" fill="#E2E8F0"/>
+  <rect x="766" y="264" width="148" height="12" rx="3" fill="#CA8A04"/>
+  <text x="920" y="258" text-anchor="end" class="mono" font-size="8.1" font-weight="700" fill="#854D0E">0.965</text>
+  <text x="846" y="294" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#334155">Macro F1 = 0.9620</text>
+
+  <line x1="846" y1="306" x2="846" y2="326" stroke="#A16207" stroke-width="1.5" marker-end="url(#arrowGold)"/>
+
+  <!-- Automated Testing & CI -->
+  <rect x="752" y="328" width="188" height="106" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="846" y="348" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">pytest Test Suite</text>
+  <text x="766" y="369" class="mono" font-size="8.2" fill="#166534">✓ Unit &amp; Schema Tests</text>
+  <text x="766" y="387" class="mono" font-size="8.2" fill="#166534">✓ Regression Benchmarks</text>
+  <text x="766" y="405" class="mono" font-size="8.2" fill="#166534">✓ API Contract Checks</text>
+  <text x="766" y="422" class="mono" font-size="7.6" fill="#64748B">pytest tests/</text>
+
+  <line x1="846" y1="434" x2="846" y2="452" stroke="#A16207" stroke-width="1.5" marker-end="url(#arrowGold)"/>
+
+  <rect x="752" y="454" width="188" height="84" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2"/>
+  <rect x="764" y="464" width="164" height="22" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/>
+  <text x="846" y="478.5" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#166534">✓ GitHub Actions CI</text>
+  <text x="846" y="502" text-anchor="middle" class="mono" font-size="8" fill="#334155">Automated Lint · Test · Build</text>
+  <text x="846" y="520" text-anchor="middle" class="mono" font-size="7.7" fill="#64748B">On every push / PR</text>
+
+  <!-- ================= STAGE 5: SERVING & RESULTS (x=978, w=198) ================= -->
+  <rect x="978" y="78" width="198" height="476" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="994" y="90" width="166" height="24" rx="12" fill="#BBF7D0"/>
+  <text x="1077" y="106" text-anchor="middle" class="mono" font-size="9.9" font-weight="700" fill="#166534">5 · SERVING &amp; STATS</text>
+
+  <!-- Deployment Card -->
+  <rect x="992" y="128" width="170" height="96" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.3"/>
+  <rect x="1004" y="139" width="146" height="20" rx="4" fill="#0F172A"/>
+  <text x="1077" y="152.5" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#FFFFFF">DOCKER COMPOSE</text>
+  <text x="1077" y="177" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Flask REST API</text>
+  <text x="1077" y="195" text-anchor="middle" class="mono" font-size="8" fill="#475569">LoRA + Weaviate Service</text>
+  <text x="1077" y="211" text-anchor="middle" class="mono" font-size="7.6" fill="#15803D">Reproducible Containers</text>
+
+  <!-- Accuracy Card (Honest split qualifier) -->
+  <rect x="992" y="238" width="170" height="122" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="1077" y="259" text-anchor="middle" class="mono" font-size="7.9" fill="#64748B">CUSTOM TEST SPLIT (n=995)*</text>
+  <text x="1077" y="291" text-anchor="middle" class="mono" font-size="22" font-weight="700" fill="#166534">96.28%*</text>
+  <line x1="1008" y1="304" x2="1146" y2="304" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="1077" y="322" text-anchor="middle" class="mono" font-size="7.9" font-weight="700" fill="#334155">PhraseBank Ref (n=585):</text>
+  <text x="1077" y="338" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#475569">85.0% Baseline</text>
+
+  <!-- Latency & Throughput Card -->
+  <rect x="992" y="374" width="170" height="164" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.3"/>
+  <text x="1077" y="394" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Serving Telemetry</text>
+  <rect x="1004" y="406" width="146" height="32" rx="5" fill="#FEF9C3" stroke="#FDE047" stroke-width="0.9"/>
+  <text x="1077" y="420" text-anchor="middle" class="mono" font-size="7.6" fill="#854D0E">MEAN LATENCY</text>
+  <text x="1077" y="433" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#854D0E">59.1 ms</text>
+  <rect x="1004" y="446" width="146" height="32" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="0.9"/>
+  <text x="1077" y="460" text-anchor="middle" class="mono" font-size="7.6" fill="#5B21B6">P95 LATENCY</text>
+  <text x="1077" y="473" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5B21B6">70.3 ms</text>
+  <rect x="1004" y="486" width="146" height="38" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/>
+  <text x="1077" y="501" text-anchor="middle" class="mono" font-size="7.6" fill="#1D4ED8">THROUGHPUT</text>
+  <text x="1077" y="516" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#1E3A8A">16.91 QPS</text>
+
+  <!-- ================= ARROWS ================= -->
+  <line x1="224" y1="225" x2="246" y2="225" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="458" y1="365" x2="480" y2="365" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <line x1="714" y1="295" x2="736" y2="295" stroke="#A16207" stroke-width="2" marker-end="url(#arrowGold)"/>
+  <line x1="954" y1="295" x2="976" y2="295" stroke="#15803D" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Footer -->
+  <rect x="24" y="566" width="1152" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1"/>
+  <text x="40" y="589" class="sans" font-size="10.2" fill="#475569">*96.28% evaluated on custom expanded tech-sentiment test split (n=995), distinct from Financial PhraseBank ref (85.0%). Toggle "Empirical Figure" for summary plot.</text>
+  <text x="1160" y="589" text-anchor="end" class="mono" font-size="9.4" font-weight="600" fill="#334155">PEFT/LoRA · Weaviate · Docker · pytest</text>
+</svg>

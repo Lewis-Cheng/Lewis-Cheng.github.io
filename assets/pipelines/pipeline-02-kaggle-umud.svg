@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="FIG. 2: Biomedical Ultrasound Muscle Architecture Pipeline (Kaggle UMUD)">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', Inter, -apple-system, Roboto, Arial, sans-serif; }
+      .mono { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A16207"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <pattern id="bgDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#E2E8F0"/>
+    </pattern>
+    <pattern id="speckle" width="10" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.7" fill="#334155" opacity="0.65"/>
+      <circle cx="7" cy="4" r="0.6" fill="#475569" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="620" rx="12" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1198" height="618" rx="11" fill="url(#bgDots)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="66" height="28" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="57" y="38.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#1D4ED8">FIG. 2</text>
+  <text x="102" y="37" class="sans" font-size="16.5" font-weight="800" fill="#0F172A">Biomedical Ultrasound Muscle Architecture Pipeline (Kaggle UMUD)</text>
+  <text x="102" y="54" class="sans" font-size="11" fill="#64748B">ResNet34 U-Net Dual Segmentation · Classical Host-Faithful Geometry · Leak-Free dHash + LOOCV Calibration</text>
+
+  <rect x="916" y="22" width="128" height="30" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+  <text x="980" y="40.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1D4ED8">LB: 0.29895 (↓)</text>
+  <rect x="1052" y="22" width="124" height="30" rx="7" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.1"/>
+  <text x="1114" y="40.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#15803D">LOOCV S: 0.1345</text>
+  <line x1="24" y1="66" x2="1176" y2="66" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- ================= STAGE 1: INPUT & SPLIT GATE (x=24, w=200) ================= -->
+  <rect x="24" y="78" width="200" height="476" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="40" y="90" width="168" height="24" rx="12" fill="#E2E8F0"/>
+  <text x="124" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E293B">1 · INPUT &amp; SPLIT GATE</text>
+
+  <rect x="38" y="128" width="172" height="162" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="124" y="148" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0F172A">B-Mode Ultrasound</text>
+  <!-- Mini grayscale ultrasound tile -->
+  <rect x="52" y="160" width="144" height="82" rx="5" fill="#0F172A" stroke="#334155" stroke-width="1.2"/>
+  <rect x="52" y="160" width="144" height="82" rx="5" fill="url(#speckle)"/>
+  <path d="M56 177 Q124 170 192 181" stroke="#CBD5E1" stroke-width="2.2" fill="none" opacity="0.85"/>
+  <path d="M56 225 Q124 220 192 223" stroke="#CBD5E1" stroke-width="2.2" fill="none" opacity="0.85"/>
+  <line x1="76" y1="222" x2="112" y2="174" stroke="#94A3B8" stroke-width="1.1" opacity="0.7"/>
+  <line x1="108" y1="222" x2="144" y2="174" stroke="#94A3B8" stroke-width="1.1" opacity="0.7"/>
+  <line x1="140" y1="222" x2="176" y2="176" stroke="#94A3B8" stroke-width="1.1" opacity="0.7"/>
+  <text x="124" y="259" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#0F172A">384 × 576 px Input</text>
+  <text x="124" y="275" text-anchor="middle" class="mono" font-size="8.4" fill="#64748B">309 Test Images (.tif/.png)</text>
+
+  <line x1="124" y1="290" x2="124" y2="310" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="38" y="312" width="172" height="126" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="48" y="322" width="152" height="20" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="0.9"/>
+  <text x="124" y="335.5" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#92400E">LEAKAGE SAFETY GATE</text>
+  <text x="124" y="357" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">dHash Group Split</text>
+  <text x="124" y="374" text-anchor="middle" class="mono" font-size="8.3" fill="#475569">Near-duplicate hashing</text>
+  <text x="124" y="388" text-anchor="middle" class="mono" font-size="8.3" fill="#475569">keeps identical scans</text>
+  <text x="124" y="402" text-anchor="middle" class="mono" font-size="8.3" fill="#475569">inside the same fold</text>
+  <rect x="52" y="411" width="144" height="18" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.8"/>
+  <text x="124" y="423" text-anchor="middle" class="mono" font-size="7.9" font-weight="700" fill="#166534">Zero Train-Val Leakage</text>
+
+  <rect x="38" y="452" width="172" height="86" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="124" y="472" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Held-Out Expert Set</text>
+  <text x="124" y="490" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#1D4ED8">MultExpData (n = 35)</text>
+  <text x="124" y="507" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Excluded from U-Net fit</text>
+  <text x="124" y="522" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Reserved for LOOCV only</text>
+
+  <!-- ================= STAGE 2: DUAL U-NET SEG (x=248, w=210) ================= -->
+  <rect x="248" y="78" width="210" height="476" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="266" y="90" width="174" height="24" rx="12" fill="#DDD6FE"/>
+  <text x="353" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#5B21B6">2 · DUAL U-NET SEG</text>
+
+  <!-- U-Net Architecture Card -->
+  <rect x="262" y="128" width="182" height="196" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.3"/>
+  <text x="353" y="148" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0F172A">SMP ResNet34 U-Net</text>
+  <text x="353" y="162" text-anchor="middle" class="mono" font-size="8.4" fill="#64748B">Frundles Backbone · 384×576</text>
+  <!-- Crisp U-shape encoder-decoder graphic -->
+  <!-- Encoder blocks -->
+  <rect x="280" y="178" width="18" height="72" rx="3" fill="#7C3AED"/>
+  <rect x="303" y="198" width="18" height="58" rx="3" fill="#8B5CF6"/>
+  <rect x="326" y="220" width="18" height="44" rx="3" fill="#A78BFA"/>
+  <!-- Bottleneck -->
+  <rect x="344" y="252" width="18" height="28" rx="3" fill="#4C1D95"/>
+  <!-- Decoder blocks -->
+  <rect x="362" y="220" width="18" height="44" rx="3" fill="#60A5FA"/>
+  <rect x="385" y="198" width="18" height="58" rx="3" fill="#3B82F6"/>
+  <rect x="408" y="178" width="18" height="72" rx="3" fill="#2563EB"/>
+  <!-- Skip connections -->
+  <line x1="298" y1="186" x2="408" y2="186" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <line x1="321" y1="208" x2="385" y2="208" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <line x1="344" y1="230" x2="362" y2="230" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <text x="296" y="294" text-anchor="middle" class="mono" font-size="8" fill="#5B21B6">Encoder</text>
+  <text x="353" y="294" text-anchor="middle" class="mono" font-size="8" fill="#4C1D95">Latent</text>
+  <text x="410" y="294" text-anchor="middle" class="mono" font-size="8" fill="#1D4ED8">Decoder</text>
+  <text x="353" y="313" text-anchor="middle" class="mono" font-size="8.2" fill="#475569">Skip Connections · BCE/Dice</text>
+
+  <line x1="353" y1="324" x2="353" y2="344" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Output Probability Maps -->
+  <rect x="262" y="346" width="182" height="90" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="353" y="365" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Aponeurosis Map (apo)</text>
+  <rect x="278" y="375" width="150" height="44" rx="4" fill="#0F172A"/>
+  <path d="M284 387 Q353 381 422 390" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M284 409 Q353 405 422 408" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="353" y="430" text-anchor="middle" class="mono" font-size="7.9" fill="#0369A1">Superficial &amp; Deep Boundaries</text>
+
+  <rect x="262" y="448" width="182" height="90" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="353" y="467" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Fascicle Map (fasc)</text>
+  <rect x="278" y="477" width="150" height="44" rx="4" fill="#0F172A"/>
+  <line x1="296" y1="517" x2="328" y2="481" stroke="#FACC15" stroke-width="2"/>
+  <line x1="330" y1="517" x2="364" y2="481" stroke="#FACC15" stroke-width="2.2"/>
+  <line x1="364" y1="517" x2="398" y2="482" stroke="#FACC15" stroke-width="2"/>
+  <line x1="392" y1="517" x2="418" y2="489" stroke="#FACC15" stroke-width="1.8"/>
+  <text x="353" y="532" text-anchor="middle" class="mono" font-size="7.9" fill="#854D0E">Oriented Muscle Fibers</text>
+
+  <!-- ================= STAGE 3: CLASSICAL GEOMETRY (x=482, w=232) ================= -->
+  <rect x="482" y="78" width="232" height="476" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="502" y="90" width="192" height="24" rx="12" fill="#BFDBFE"/>
+  <text x="598" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E40AF">3 · CLASSICAL GEOMETRY</text>
+
+  <!-- Crisp Annotated Ultrasound Geometry Schematic -->
+  <rect x="496" y="128" width="204" height="170" rx="8" fill="#0F172A" stroke="#1E40AF" stroke-width="1.4"/>
+  <rect x="496" y="128" width="204" height="170" rx="8" fill="url(#speckle)"/>
+  <text x="506" y="144" class="mono" font-size="8" fill="#93C5FD">Superficial Aponeurosis</text>
+  <!-- Apo curves -->
+  <path d="M508 164 Q598 154 688 169" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M508 258 Q598 248 688 254" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- Fascicle lines -->
+  <line x1="522" y1="255" x2="578" y2="160" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="556" y1="252" x2="614" y2="159" stroke="#FACC15" stroke-width="2.4"/>
+  <line x1="598" y1="250" x2="652" y2="163" stroke="#FACC15" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <!-- Pennation Angle Arc -->
+  <path d="M578 251 A24 24 0 0 0 568 232" stroke="#FB7185" stroke-width="2.2" fill="none"/>
+  <text x="580" y="238" class="mono" font-size="8.6" font-weight="700" fill="#FDA4AF">PA (°)</text>
+  <text x="586" y="198" class="mono" font-size="8.8" font-weight="700" fill="#FDE047">FL (mm)</text>
+  <!-- Muscle Thickness vertical line -->
+  <line x1="668" y1="167" x2="668" y2="251" stroke="#4ADE80" stroke-width="2.4"/>
+  <circle cx="668" cy="167" r="3.5" fill="#4ADE80"/>
+  <circle cx="668" cy="251" r="3.5" fill="#4ADE80"/>
+  <text x="652" y="213" text-anchor="end" class="mono" font-size="8.5" font-weight="700" fill="#4ADE80">MT</text>
+  <text x="506" y="280" class="mono" font-size="8" fill="#93C5FD">Deep Aponeurosis · Scale px→mm</text>
+
+  <!-- 3 Geometry Extractor Cards -->
+  <rect x="496" y="314" width="204" height="66" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <rect x="506" y="324" width="44" height="20" rx="4" fill="#DCFCE7"/>
+  <text x="528" y="337.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#15803D">MT</text>
+  <text x="558" y="336" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Apo-Curve Fit</text>
+  <text x="558" y="352" class="mono" font-size="8.1" fill="#475569">Vertical boundary gap</text>
+  <text x="598" y="369" text-anchor="middle" class="mono" font-size="8.2" fill="#15803D">mt_mm = |y_deep − y_sup|</text>
+
+  <rect x="496" y="392" width="204" height="66" rx="8" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="1.2"/>
+  <rect x="506" y="402" width="44" height="20" rx="4" fill="#FEE2E2"/>
+  <text x="528" y="415.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#991B1B">PA</text>
+  <text x="558" y="414" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Hough / Texture</text>
+  <text x="558" y="430" class="mono" font-size="8.1" fill="#475569">Dominant fiber orientation</text>
+  <text x="598" y="447" text-anchor="middle" class="mono" font-size="8.2" fill="#991B1B">pa_deg = ∠ (fasc, apo_deep)</text>
+
+  <rect x="496" y="470" width="204" height="68" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <rect x="506" y="480" width="44" height="20" rx="4" fill="#FEF9C3"/>
+  <text x="528" y="493.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#854D0E">FL</text>
+  <text x="558" y="492" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Sin-Weighted Proj.</text>
+  <text x="558" y="508" class="mono" font-size="8.1" fill="#475569">Host-faithful trig estimate</text>
+  <text x="598" y="526" text-anchor="middle" class="mono" font-size="8.2" fill="#854D0E">fl_mm ≈ MT / sin(PA) [sin_w]</text>
+
+  <!-- ================= STAGE 4: LOOCV CALIBRATION (x=738, w=216) ================= -->
+  <rect x="738" y="78" width="216" height="476" rx="12" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="756" y="90" width="180" height="24" rx="12" fill="#FEF08A"/>
+  <text x="846" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#854D0E">4 · LOOCV CALIBRATION</text>
+
+  <!-- Affine Calibration Card -->
+  <rect x="752" y="128" width="188" height="170" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="846" y="148" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Leave-One-Out Affine</text>
+  <text x="846" y="164" text-anchor="middle" class="mono" font-size="8.4" fill="#64748B">MultExpData Consensus (n=35)</text>
+  <!-- Mini affine scatter line -->
+  <rect x="768" y="175" width="156" height="66" rx="5" fill="#FFFBEB" stroke="#FDE68A" stroke-width="0.9"/>
+  <line x1="780" y1="230" x2="912" y2="184" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="780" y1="226" x2="912" y2="190" stroke="#CA8A04" stroke-width="2.1"/>
+  <circle cx="798" cy="218" r="2.8" fill="#2563EB"/>
+  <circle cx="822" cy="214" r="2.8" fill="#2563EB"/>
+  <circle cx="848" cy="204" r="2.8" fill="#2563EB"/>
+  <circle cx="876" cy="200" r="2.8" fill="#2563EB"/>
+  <circle cx="898" cy="193" r="2.8" fill="#2563EB"/>
+  <text x="846" y="259" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#854D0E">y' = a · y + b  (per-fold)</text>
+  <text x="846" y="276" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Fit on 34 scans → test on 1</text>
+  <text x="846" y="290" text-anchor="middle" class="mono" font-size="7.9" fill="#15803D">Zero train-test leakage</text>
+
+  <!-- Selective Application -->
+  <rect x="752" y="312" width="188" height="114" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="846" y="332" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Selective Calibration</text>
+  <rect x="764" y="344" width="164" height="28" rx="5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/>
+  <text x="846" y="362" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#166534">PA + MT : Affine Calibrated</text>
+  <rect x="764" y="380" width="164" height="32" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="846" y="395" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#334155">FL : Kept Raw (Unscaled)</text>
+  <text x="846" y="407" text-anchor="middle" class="mono" font-size="7.4" fill="#64748B">Prevents small-n overfit</text>
+
+  <!-- Honest Negative Finding -->
+  <rect x="752" y="440" width="188" height="98" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="846" y="460" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#9F1239">HONEST NEGATIVE FINDING</text>
+  <text x="846" y="481" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#881337">Offline Dice  ↛  LB</text>
+  <text x="846" y="500" text-anchor="middle" class="sans" font-size="9.4" fill="#4C0519">Higher mask Dice did not</text>
+  <text x="846" y="514" text-anchor="middle" class="sans" font-size="9.4" fill="#4C0519">guarantee hidden LB gains;</text>
+  <text x="846" y="528" text-anchor="middle" class="sans" font-size="9.4" fill="#4C0519">texture_rl transferred best.</text>
+
+  <!-- ================= STAGE 5: METRIC & RESULTS (x=978, w=198) ================= -->
+  <rect x="978" y="78" width="198" height="476" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="994" y="90" width="166" height="24" rx="12" fill="#BBF7D0"/>
+  <text x="1077" y="106" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#166534">5 · METRIC &amp; RESULTS</text>
+
+  <!-- Official Metric Formula -->
+  <rect x="992" y="128" width="170" height="106" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="1077" y="148" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Normalized MAE Metric</text>
+  <rect x="1002" y="158" width="150" height="46" rx="5" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="0.9"/>
+  <text x="1077" y="176" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#166534">S = mean(MAE_PA / 6°,</text>
+  <text x="1077" y="191" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#166534">MAE_FL/12mm, MAE_MT/3mm)</text>
+  <text x="1077" y="220" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#15803D">↓ Lower Score = Better</text>
+
+  <!-- Verified Score Cards -->
+  <rect x="992" y="248" width="170" height="82" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="1077" y="269" text-anchor="middle" class="mono" font-size="8.4" fill="#64748B">HONEST NESTED LOOCV</text>
+  <text x="1077" y="298" text-anchor="middle" class="mono" font-size="22" font-weight="700" fill="#166534">0.1345</text>
+  <text x="1077" y="317" text-anchor="middle" class="mono" font-size="8" fill="#475569">MultExpData (n = 35)</text>
+
+  <rect x="992" y="344" width="170" height="72" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="1077" y="364" text-anchor="middle" class="mono" font-size="8.2" fill="#64748B">FRUNDLES FL-POST FLOOR</text>
+  <text x="1077" y="390" text-anchor="middle" class="mono" font-size="18.5" font-weight="700" fill="#334155">~0.1329</text>
+  <text x="1077" y="406" text-anchor="middle" class="mono" font-size="7.8" fill="#64748B">Reference upper bound</text>
+
+  <rect x="992" y="430" width="170" height="108" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="1004" y="441" width="146" height="20" rx="4" fill="#2563EB"/>
+  <text x="1077" y="454.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#FFFFFF">BEST PUBLIC LB</text>
+  <text x="1077" y="486" text-anchor="middle" class="mono" font-size="21" font-weight="700" fill="#1E3A8A">0.29895</text>
+  <text x="1077" y="505" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#1D4ED8">model: texture_rl</text>
+  <text x="1077" y="523" text-anchor="middle" class="mono" font-size="7.8" fill="#475569">Verified Kaggle Submission</text>
+
+  <!-- ================= ARROWS ================= -->
+  <line x1="224" y1="210" x2="246" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 458 391 L 470 391 L 470 212 L 480 212" stroke="#1D4ED8" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <path d="M 458 493 L 470 493 L 470 425 L 480 425" stroke="#1D4ED8" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
+  <line x1="714" y1="348" x2="736" y2="348" stroke="#A16207" stroke-width="2" marker-end="url(#arrowGold)"/>
+  <line x1="954" y1="290" x2="976" y2="290" stroke="#15803D" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- Held-out MultExpData direct dotted route to LOOCV -->
+  <path d="M 210 520 L 236 520 L 236 546 L 726 546 L 726 218 L 736 218" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowBlue)"/>
+  <text x="480" y="551" text-anchor="middle" class="mono" font-size="7.5" font-weight="600" fill="#1D4ED8">Held-Out MultExpData (n=35) bypasses U-Net training → LOOCV Calibration Only</text>
+
+  <!-- Footer -->
+  <rect x="24" y="566" width="1152" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1"/>
+  <text x="40" y="589" class="sans" font-size="10.2" fill="#475569">Repo: github.com/Lewis-Cheng/kaggle_UMUD · Lower normalized MAE (S) indicates better biomechanical agreement.</text>
+  <text x="1160" y="589" text-anchor="end" class="mono" font-size="9.6" font-weight="600" fill="#334155">PyTorch · SMP ResNet34 U-Net · OpenCV · dHash · LOOCV</text>
+</svg>

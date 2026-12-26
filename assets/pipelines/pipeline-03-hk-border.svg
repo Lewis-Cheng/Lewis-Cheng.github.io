@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="FIG. 3: Hong Kong Cross-Border Mobility and Decision-Tree Analytics Pipeline">
+  <defs>
+    <style>
+      .sans { font-family: 'Segoe UI', Inter, -apple-system, Roboto, Arial, sans-serif; }
+      .mono { font-family: Consolas, 'JetBrains Mono', Menlo, monospace; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#A16207"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <pattern id="bgDots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#E2E8F0"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="620" rx="12" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="1198" height="618" rx="11" fill="url(#bgDots)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="24" y="20" width="66" height="28" rx="6" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.2"/>
+  <text x="57" y="38.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#166534">FIG. 3</text>
+  <text x="102" y="37" class="sans" font-size="16.5" font-weight="800" fill="#0F172A">Hong Kong Cross-Border Mobility &amp; Decision-Tree Analytics Pipeline</text>
+  <text x="102" y="54" class="sans" font-size="11" fill="#64748B">Official Daily Passenger Surveillance · Active Post-Reopening Regime Modeling · Public-Sector Reporting</text>
+
+  <rect x="916" y="22" width="128" height="30" rx="7" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.1"/>
+  <text x="980" y="40.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#15803D">11,210 Records</text>
+  <rect x="1052" y="22" width="124" height="30" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.1"/>
+  <text x="1114" y="40.5" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1D4ED8">+76.12 pax/day</text>
+  <line x1="24" y1="66" x2="1176" y2="66" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- ================= STAGE 1: OFFICIAL HK DATA (x=24, w=200) ================= -->
+  <rect x="24" y="78" width="200" height="476" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="40" y="90" width="168" height="24" rx="12" fill="#E2E8F0"/>
+  <text x="124" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E293B">1 · OFFICIAL HK DATA</text>
+
+  <rect x="38" y="128" width="172" height="108" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="124" y="150" text-anchor="middle" class="mono" font-size="22" font-weight="700" fill="#0F172A">11,210</text>
+  <text x="124" y="168" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#15803D">Daily Passenger Records</text>
+  <line x1="56" y1="180" x2="192" y2="180" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="124" y="198" text-anchor="middle" class="mono" font-size="8.6" fill="#475569">2021-01-01 → 2024-01-12</text>
+  <text x="124" y="216" text-anchor="middle" class="mono" font-size="8.2" fill="#64748B">HK Immigration Dept. Feed</text>
+
+  <rect x="38" y="250" width="172" height="202" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="124" y="270" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">5 Land Control Points</text>
+  <rect x="48" y="284" width="152" height="26" rx="5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/>
+  <text x="124" y="300.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#166534">Lo Wu (Primary Fit)</text>
+  <rect x="48" y="316" width="152" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="124" y="331.5" text-anchor="middle" class="mono" font-size="8.4" fill="#334155">Heung Yuen Wai</text>
+  <rect x="48" y="346" width="152" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="124" y="361.5" text-anchor="middle" class="mono" font-size="8.4" fill="#334155">Lok Ma Chau</text>
+  <rect x="48" y="376" width="152" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="124" y="391.5" text-anchor="middle" class="mono" font-size="8.4" fill="#334155">Man Kam To</text>
+  <rect x="48" y="406" width="152" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="124" y="421.5" text-anchor="middle" class="mono" font-size="8.4" fill="#334155">Shenzhen Bay</text>
+
+  <rect x="38" y="466" width="172" height="72" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="124" y="486" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Direction Flag</text>
+  <rect x="50" y="497" width="68" height="24" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.8"/>
+  <text x="84" y="512.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#1D4ED8">Arrival</text>
+  <rect x="130" y="497" width="68" height="24" rx="4" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="0.8"/>
+  <text x="164" y="512.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#5B21B6">Departure</text>
+
+  <!-- ================= STAGE 2: ETL & CONSOLIDATION (x=248, w=210) ================= -->
+  <rect x="248" y="78" width="210" height="476" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="266" y="90" width="174" height="24" rx="12" fill="#DDD6FE"/>
+  <text x="353" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#5B21B6">2 · CONSOLIDATION</text>
+
+  <rect x="262" y="128" width="182" height="114" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="353" y="148" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0F172A">Multi-CSV Ingestion</text>
+  <!-- Mini stacked file sheets -->
+  <rect x="282" y="162" width="44" height="32" rx="3" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1"/>
+  <text x="304" y="182" text-anchor="middle" class="mono" font-size="7.5" fill="#5B21B6">.csv ×5</text>
+  <path d="M332 178 H366" stroke="#7C3AED" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="372" y="160" width="56" height="36" rx="3" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.1"/>
+  <text x="400" y="176" text-anchor="middle" class="mono" font-size="7.4" font-weight="700" fill="#166534">Master</text>
+  <text x="400" y="188" text-anchor="middle" class="mono" font-size="7.2" fill="#166534">Table</text>
+  <text x="353" y="218" text-anchor="middle" class="mono" font-size="8.3" fill="#475569">Date parsing &amp; schema check</text>
+  <text x="353" y="232" text-anchor="middle" class="mono" font-size="8.1" fill="#64748B">Long-Form CSV + Excel Book</text>
+
+  <line x1="353" y1="242" x2="353" y2="262" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="262" y="264" width="182" height="148" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.3"/>
+  <text x="353" y="284" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">3 Population Segments</text>
+  <rect x="276" y="298" width="154" height="28" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/>
+  <text x="353" y="315.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#1D4ED8">HK Residents</text>
+  <rect x="276" y="334" width="154" height="28" rx="5" fill="#FEF9C3" stroke="#FDE047" stroke-width="0.9"/>
+  <text x="353" y="351.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#854D0E">Mainland Visitors</text>
+  <rect x="276" y="370" width="154" height="28" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="0.9"/>
+  <text x="353" y="387.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#166534">Other Visitors</text>
+
+  <line x1="353" y1="412" x2="353" y2="432" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="262" y="434" width="182" height="104" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="353" y="455" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Derived Aggregates</text>
+  <text x="276" y="476" class="mono" font-size="8.3" fill="#334155">• Daily Total per Port</text>
+  <text x="276" y="493" class="mono" font-size="8.3" fill="#334155">• Arrival vs. Departure</text>
+  <text x="276" y="510" class="mono" font-size="8.3" fill="#334155">• Segment Share Ratios</text>
+  <text x="276" y="527" class="mono" font-size="8.3" fill="#5B21B6">• Time Index (days t)</text>
+
+  <!-- ================= STAGE 3: REGIME FILTERING (x=482, w=232) ================= -->
+  <rect x="482" y="78" width="232" height="476" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="506" y="90" width="184" height="24" rx="12" fill="#BFDBFE"/>
+  <text x="598" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E40AF">3 · REGIME FILTERING</text>
+
+  <!-- Regime Timeline Schematic -->
+  <rect x="496" y="128" width="204" height="214" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="598" y="148" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Pandemic vs. Active Regime</text>
+  <!-- Plot area -->
+  <rect x="514" y="162" width="168" height="106" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <!-- Shaded excluded closure zone -->
+  <rect x="514" y="162" width="96" height="106" fill="#FEE2E2" opacity="0.72"/>
+  <text x="562" y="182" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#991B1B">EXCLUDED</text>
+  <text x="562" y="194" text-anchor="middle" class="mono" font-size="7.2" fill="#991B1B">Closures (0)</text>
+  <!-- Active zone -->
+  <rect x="610" y="162" width="72" height="106" fill="#DCFCE7" opacity="0.65"/>
+  <text x="646" y="182" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#166534">ACTIVE</text>
+  <!-- Bars: flat zeros then rising post-reopening -->
+  <line x1="518" y1="258" x2="606" y2="258" stroke="#DC2626" stroke-width="2.6"/>
+  <rect x="614" y="232" width="7" height="26" fill="#2563EB"/>
+  <rect x="624" y="220" width="7" height="38" fill="#2563EB"/>
+  <rect x="634" y="210" width="7" height="48" fill="#2563EB"/>
+  <rect x="644" y="202" width="7" height="56" fill="#2563EB"/>
+  <rect x="654" y="194" width="7" height="64" fill="#1D4ED8"/>
+  <rect x="664" y="188" width="7" height="70" fill="#1D4ED8"/>
+  <!-- Cutoff dashed line -->
+  <line x1="610" y1="162" x2="610" y2="268" stroke="#16A34A" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <text x="562" y="282" text-anchor="middle" class="mono" font-size="7.7" fill="#64748B">2021 – Early 2023</text>
+  <text x="646" y="282" text-anchor="middle" class="mono" font-size="7.7" fill="#166534">Reopening</text>
+  <rect x="512" y="294" width="172" height="34" rx="5" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
+  <text x="598" y="309" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#1E40AF">Prevents Zero-Inflation Bias</text>
+  <text x="598" y="321" text-anchor="middle" class="mono" font-size="7.6" fill="#475569">on linear demand trend slopes</text>
+
+  <line x1="598" y1="342" x2="598" y2="362" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Filter Rules -->
+  <rect x="496" y="364" width="204" height="174" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="598" y="384" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Active-Regime Thresholds</text>
+  <rect x="510" y="398" width="176" height="36" rx="5" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.9"/>
+  <text x="598" y="414" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#991B1B">Drop: Total == 0 Rows</text>
+  <text x="598" y="427" text-anchor="middle" class="mono" font-size="7.6" fill="#7F1D1D">Pandemic port closure days</text>
+
+  <rect x="510" y="444" width="176" height="38" rx="5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/>
+  <text x="598" y="460" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#166534">Arrival: Total &gt; 5,090</text>
+  <text x="598" y="474" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#166534">Departure: Total &gt; 5,089</text>
+
+  <rect x="510" y="492" width="176" height="34" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="598" y="512.5" text-anchor="middle" class="mono" font-size="8.1" fill="#334155">Clean Feature Matrix → Models</text>
+
+  <!-- ================= STAGE 4: DUAL MODELING (x=738, w=216) ================= -->
+  <rect x="738" y="78" width="216" height="476" rx="12" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="758" y="90" width="176" height="24" rx="12" fill="#FEF08A"/>
+  <text x="846" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#854D0E">4 · DUAL MODELING</text>
+
+  <!-- Upper: Linear Regression Trend -->
+  <rect x="752" y="128" width="188" height="196" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="764" y="138" width="164" height="20" rx="4" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/>
+  <text x="846" y="151.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1D4ED8">MODEL A · LINEAR REG.</text>
+  <!-- Mini scatter + regression line -->
+  <rect x="766" y="168" width="160" height="84" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <line x1="776" y1="238" x2="916" y2="180" stroke="#DC2626" stroke-width="2"/>
+  <circle cx="786" cy="231" r="2.3" fill="#2563EB"/>
+  <circle cx="800" cy="236" r="2.3" fill="#2563EB"/>
+  <circle cx="815" cy="217" r="2.3" fill="#2563EB"/>
+  <circle cx="830" cy="222" r="2.3" fill="#2563EB"/>
+  <circle cx="848" cy="204" r="2.3" fill="#2563EB"/>
+  <circle cx="862" cy="210" r="2.3" fill="#2563EB"/>
+  <circle cx="882" cy="193" r="2.3" fill="#2563EB"/>
+  <circle cx="896" cy="182" r="2.3" fill="#2563EB"/>
+  <circle cx="910" cy="188" r="2.3" fill="#2563EB"/>
+  <text x="846" y="272" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#0F172A">Lo Wu Departure Fit</text>
+  <text x="846" y="289" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#15803D">Slope: +76.12 pax/day</text>
+  <text x="846" y="306" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Intercept: 57,016 pax</text>
+
+  <!-- Lower: Decision Tree Classifier -->
+  <rect x="752" y="338" width="188" height="200" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="764" y="348" width="164" height="20" rx="4" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="0.9"/>
+  <text x="846" y="361.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#5B21B6">MODEL B · DECISION TREE</text>
+  <!-- Crisp 3-level binary tree graphic -->
+  <!-- Root -->
+  <rect x="812" y="382" width="68" height="24" rx="5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.2"/>
+  <text x="846" y="397" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#4C1D95">Flow ≤ τ₁</text>
+  <!-- Edges L1->L2 -->
+  <line x1="830" y1="406" x2="796" y2="428" stroke="#475569" stroke-width="1.2"/>
+  <line x1="862" y1="406" x2="896" y2="428" stroke="#475569" stroke-width="1.2"/>
+  <!-- Level 2 -->
+  <rect x="766" y="428" width="60" height="22" rx="4" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="796" y="442" text-anchor="middle" class="mono" font-size="7.2" font-weight="700" fill="#1D4ED8">Share ≤ τ₂</text>
+  <rect x="866" y="428" width="60" height="22" rx="4" fill="#FEF9C3" stroke="#CA8A04" stroke-width="1.1"/>
+  <text x="896" y="442" text-anchor="middle" class="mono" font-size="7.2" font-weight="700" fill="#854D0E">Total ≤ τ₃</text>
+  <!-- Edges L2->Leaves -->
+  <line x1="783" y1="450" x2="774" y2="472" stroke="#475569" stroke-width="1.1"/>
+  <line x1="809" y1="450" x2="818" y2="472" stroke="#475569" stroke-width="1.1"/>
+  <line x1="883" y1="450" x2="874" y2="472" stroke="#475569" stroke-width="1.1"/>
+  <line x1="909" y1="450" x2="918" y2="472" stroke="#475569" stroke-width="1.1"/>
+  <!-- Leaves -->
+  <rect x="759" y="472" width="32" height="18" rx="3" fill="#DCFCE7" stroke="#16A34A" stroke-width="0.9"/>
+  <text x="775" y="484" text-anchor="middle" class="mono" font-size="6.8" font-weight="700" fill="#166534">MKT</text>
+  <rect x="802" y="472" width="32" height="18" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="0.9"/>
+  <text x="818" y="484" text-anchor="middle" class="mono" font-size="6.8" font-weight="700" fill="#1D4ED8">HYW</text>
+  <rect x="858" y="472" width="32" height="18" rx="3" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.9"/>
+  <text x="874" y="484" text-anchor="middle" class="mono" font-size="6.8" font-weight="700" fill="#854D0E">SZB</text>
+  <rect x="901" y="472" width="32" height="18" rx="3" fill="#F3E8FF" stroke="#7C3AED" stroke-width="0.9"/>
+  <text x="917" y="484" text-anchor="middle" class="mono" font-size="6.8" font-weight="700" fill="#5B21B6">LoWu</text>
+  <text x="846" y="510" text-anchor="middle" class="sans" font-size="9.8" font-weight="700" fill="#0F172A">Checkpoint Classification</text>
+  <text x="846" y="526" text-anchor="middle" class="mono" font-size="7.9" fill="#475569">Interpretable split rules (PDF)</text>
+
+  <!-- ================= STAGE 5: PUBLIC-SECTOR OUTPUT (x=978, w=198) ================= -->
+  <rect x="978" y="78" width="198" height="476" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="992" y="90" width="170" height="24" rx="12" fill="#BBF7D0"/>
+  <text x="1077" y="106" text-anchor="middle" class="mono" font-size="9.9" font-weight="700" fill="#166534">5 · PUBLIC OUTPUTS</text>
+
+  <rect x="992" y="128" width="170" height="122" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="1077" y="148" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Recovery Trend Plots</text>
+  <!-- Mini bar comparison -->
+  <rect x="1012" y="206" width="22" height="26" rx="2" fill="#86EFAC"/>
+  <rect x="1040" y="192" width="22" height="40" rx="2" fill="#4ADE80"/>
+  <rect x="1068" y="180" width="22" height="52" rx="2" fill="#22C55E"/>
+  <rect x="1096" y="170" width="22" height="62" rx="2" fill="#16A34A"/>
+  <rect x="1124" y="160" width="22" height="72" rx="2" fill="#15803D"/>
+  <text x="1077" y="244" text-anchor="middle" class="mono" font-size="7.8" fill="#475569">Post-Reopening Growth</text>
+
+  <rect x="992" y="264" width="170" height="122" rx="8" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.2"/>
+  <text x="1077" y="284" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Deliverables Package</text>
+  <rect x="1004" y="298" width="146" height="22" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
+  <text x="1077" y="312" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1D4ED8">Comparison PDF Reports</text>
+  <rect x="1004" y="326" width="146" height="22" rx="4" fill="#FEF9C3" stroke="#FDE047" stroke-width="0.8"/>
+  <text x="1077" y="340" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#854D0E">Master Excel Workbook</text>
+  <rect x="1004" y="354" width="146" height="22" rx="4" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="0.8"/>
+  <text x="1077" y="368" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#5B21B6">Reproducible Notebook</text>
+
+  <rect x="992" y="400" width="170" height="138" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="1004" y="411" width="146" height="20" rx="4" fill="#16A34A"/>
+  <text x="1077" y="424.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#FFFFFF">POLICY RELEVANCE</text>
+  <text x="1077" y="450" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Capacity Planning</text>
+  <text x="1077" y="468" text-anchor="middle" class="sans" font-size="9.5" fill="#334155">Port flow monitoring &amp;</text>
+  <text x="1077" y="482" text-anchor="middle" class="sans" font-size="9.5" fill="#334155">health/public-sector</text>
+  <text x="1077" y="496" text-anchor="middle" class="sans" font-size="9.5" fill="#334155">mobility readiness</text>
+  <text x="1077" y="521" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#15803D">5 Ports · 3 Segments</text>
+
+  <!-- ================= ARROWS ================= -->
+  <line x1="224" y1="295" x2="246" y2="295" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="458" y1="295" x2="480" y2="295" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <!-- Split to dual models -->
+  <path d="M 714 270 L 726 270 L 726 226 L 736 226" stroke="#A16207" stroke-width="2" fill="none" marker-end="url(#arrowGold)"/>
+  <path d="M 714 438 L 726 438 L 726 438 L 736 438" stroke="#A16207" stroke-width="2" fill="none" marker-end="url(#arrowGold)"/>
+  <!-- Merge to outputs -->
+  <path d="M 954 226 L 966 226 L 966 196 L 976 196" stroke="#15803D" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+  <path d="M 954 438 L 966 438 L 966 330 L 976 330" stroke="#15803D" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- Footer -->
+  <rect x="24" y="566" width="1152" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1"/>
+  <text x="40" y="589" class="sans" font-size="10.2" fill="#475569">Repo: github.com/Lewis-Cheng/hk-border-traffic-analytics · Toggle "Empirical Figure" on card for actual Lo Wu regression plot.</text>
+  <text x="1160" y="589" text-anchor="end" class="mono" font-size="9.6" font-weight="600" fill="#334155">Python · pandas · NumPy · scikit-learn · Excel</text>
+</svg>

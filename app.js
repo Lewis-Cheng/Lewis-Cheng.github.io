@@ -211,77 +211,32 @@ function initProjectsPipelineBackdrop() {
   }
 }
 
-// ---------- Inline Visual Schematics for Unpublished/Private-Data Flagships ----------
+// ---------- Project Visuals (Standalone SVG Pipelines + Empirical Switcher + Zoom) ----------
 function renderProjectMedia(p) {
-  if (p.visualType === "image") {
-    return `
-      <figure class="project-media">
-        <img src="${esc(p.visualSrc)}" alt="${esc(p.visualAlt)}" loading="lazy" />
-        <figcaption>${esc(p.visualCaption)}</figcaption>
-      </figure>`;
-  }
-  if (p.visualType === "svg-motion") {
-    return `
-      <figure class="project-media">
-        <svg viewBox="0 0 520 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3D human motion recovery and watermarking schematic">
-          <rect width="520" height="156" fill="#FAF8F3"/>
-          <!-- Sparse camera frames -->
-          <rect x="20" y="34" width="58" height="42" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6"/>
-          <rect x="30" y="48" width="58" height="42" rx="6" fill="#FFFFFF" stroke="#6D28D9" stroke-width="1.6"/>
-          <rect x="40" y="62" width="58" height="42" rx="6" fill="#F3E8FF" stroke="#6D28D9" stroke-width="1.8"/>
-          <text x="59" y="128" text-anchor="middle" fill="#5B21B6" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Sparse Video</text>
-          <!-- Arrow -->
-          <path d="M114 78 H162" stroke="#CA8A04" stroke-width="2" stroke-dasharray="4 3"/>
-          <polygon points="162,73 172,78 162,83" fill="#CA8A04"/>
-          <!-- 3D stick figure wireframe (kata pose) -->
-          <circle cx="222" cy="40" r="8" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
-          <path d="M222 48 V84 M222 58 L196 46 M222 58 L250 66 M222 84 L200 112 M222 84 L246 108" stroke="#111827" stroke-width="2.4" stroke-linecap="round"/>
-          <circle cx="196" cy="46" r="3" fill="#6D28D9"/><circle cx="250" cy="66" r="3" fill="#6D28D9"/>
-          <circle cx="200" cy="112" r="3" fill="#2563EB"/><circle cx="246" cy="108" r="3" fill="#2563EB"/>
-          <text x="222" y="132" text-anchor="middle" fill="#374151" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">4D Pose + Timing</text>
-          <!-- Branch arrows -->
-          <path d="M268 78 H308" stroke="#2563EB" stroke-width="2" stroke-dasharray="4 3"/>
-          <polygon points="308,73 318,78 308,83" fill="#2563EB"/>
-          <!-- Evaluation & Watermark box -->
-          <rect x="326" y="24" width="174" height="46" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.6"/>
-          <text x="413" y="44" text-anchor="middle" fill="#15803D" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">TIMING &amp; JOINT EVAL</text>
-          <text x="413" y="60" text-anchor="middle" fill="#374151" font-family="Inter, sans-serif" font-size="10">Baseline Audit + Ablations</text>
-          <rect x="326" y="84" width="174" height="46" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
-          <text x="413" y="104" text-anchor="middle" fill="#1D4ED8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">WATERMARK ROBUSTNESS</text>
-          <text x="413" y="120" text-anchor="middle" fill="#374151" font-family="Inter, sans-serif" font-size="10">Threat Model &amp; Stress Tests</text>
-        </svg>
-        <figcaption>${esc(p.visualCaption)}</figcaption>
-      </figure>`;
-  }
-  if (p.visualType === "svg-ultrasound") {
-    return `
-      <figure class="project-media">
-        <svg viewBox="0 0 520 156" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ultrasound muscle aponeurosis and fascicle geometry diagram">
-          <rect width="520" height="156" fill="#0F172A"/>
-          <!-- Subtle speckle horizontal texture -->
-          <path d="M24 34 Q260 22 496 42" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M24 122 Q260 110 496 116" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- Fascicle lines -->
-          <line x1="90" y1="117" x2="188" y2="31" stroke="#EAB308" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="170" y1="114" x2="268" y2="29" stroke="#EAB308" stroke-width="2.4"/>
-          <line x1="250" y1="112" x2="348" y2="32" stroke="#EAB308" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="330" y1="112" x2="424" y2="37" stroke="#EAB308" stroke-width="2" stroke-dasharray="5 3"/>
-          <!-- MT vertical line -->
-          <line x1="452" y1="40" x2="452" y2="114" stroke="#22C55E" stroke-width="2.2"/>
-          <circle cx="452" cy="40" r="3.5" fill="#22C55E"/>
-          <circle cx="452" cy="114" r="3.5" fill="#22C55E"/>
-          <!-- Pennation angle arc -->
-          <path d="M210 113 A40 40 0 0 0 198 92" stroke="#F43F5E" stroke-width="2" fill="none"/>
-          <!-- Labels -->
-          <text x="28" y="21" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="10">Superficial Aponeurosis (U-Net Map)</text>
-          <text x="28" y="142" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="10">Deep Aponeurosis · Pennation Angle (pa_deg)</text>
-          <text x="234" y="84" fill="#FDE047" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">fl_mm</text>
-          <text x="460" y="82" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">mt_mm</text>
-        </svg>
-        <figcaption>${esc(p.visualCaption)}</figcaption>
-      </figure>`;
-  }
-  return "";
+  const hasEmpirical = Boolean(p.empiricalSrc);
+  const toolbarLeft = hasEmpirical
+    ? `<div class="media-switch" role="tablist" aria-label="Visual view switcher">
+         <button class="media-switch-btn active" type="button" role="tab" aria-selected="true" data-media-view="pipeline">Pipeline Diagram</button>
+         <button class="media-switch-btn" type="button" role="tab" aria-selected="false" data-media-view="empirical">Empirical Figure</button>
+       </div>`
+    : `<span class="media-label-solo">Architecture Pipeline</span>`;
+
+  return `
+    <figure class="project-media" data-project-media="${esc(p.id)}">
+      <div class="media-toolbar">
+        ${toolbarLeft}
+        <button class="media-zoom-btn" type="button" data-zoom-media aria-label="Zoom ${esc(p.title)} diagram">⤢ Zoom</button>
+      </div>
+      <div class="project-media-stage">
+        <img
+          src="${esc(p.pipelineSrc)}"
+          alt="${esc(p.pipelineAlt)}"
+          loading="lazy"
+          data-zoom-media
+        />
+      </div>
+      <figcaption>${esc(p.pipelineCaption)}</figcaption>
+    </figure>`;
 }
 
 // ---------- 5 Curated Flagship Case Studies ----------
@@ -357,6 +312,50 @@ function renderFlagshipSpine() {
           codeEl.textContent = p.tabs[idx].code;
           safeAnimate(codeEl, { opacity: [0.3, 1], y: [3, 0] }, { duration: 0.2 });
         }
+      })
+    );
+  });
+
+  qsa("[data-project-media]", spine).forEach((figure) => {
+    const p = DATA.flagshipProjects.find((item) => item.id === figure.getAttribute("data-project-media"));
+    if (!p) return;
+    const imgEl = qs("img", figure);
+    const capEl = qs("figcaption", figure);
+    const switchBtns = qsa("[data-media-view]", figure);
+    let currentView = "pipeline";
+
+    switchBtns.forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const view = btn.getAttribute("data-media-view");
+        if (view === currentView) return;
+        currentView = view;
+        switchBtns.forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-selected", String(b === btn));
+        });
+        if (imgEl && capEl) {
+          if (view === "empirical" && p.empiricalSrc) {
+            imgEl.src = p.empiricalSrc;
+            imgEl.alt = p.empiricalAlt || p.title;
+            capEl.textContent = p.empiricalCaption || "";
+          } else {
+            imgEl.src = p.pipelineSrc;
+            imgEl.alt = p.pipelineAlt || p.title;
+            capEl.textContent = p.pipelineCaption || "";
+          }
+          safeAnimate(imgEl, { opacity: [0.35, 1] }, { duration: 0.22 });
+        }
+      })
+    );
+
+    qsa("[data-zoom-media]", figure).forEach((trigger) =>
+      trigger.addEventListener("click", () => {
+        const isEmp = currentView === "empirical" && p.empiricalSrc;
+        openLightbox(
+          isEmp ? p.empiricalSrc : p.pipelineSrc,
+          isEmp ? p.empiricalAlt || p.title : p.pipelineAlt || p.title,
+          isEmp ? p.empiricalCaption || p.title : p.pipelineCaption || p.title
+        );
       })
     );
   });
@@ -646,16 +645,62 @@ function initContact() {
   }
 }
 
-// ---------- Modal ----------
+// ---------- Modal & Full-Screen Diagram Lightbox ----------
 let lastFocus = null;
+let lastLightboxFocus = null;
+
+function openLightbox(src, alt, caption) {
+  const bd = qs("#image-lightbox");
+  const img = qs("#lightbox-img");
+  const cap = qs("#lightbox-caption");
+  if (!bd || !img || !cap) return;
+  lastLightboxFocus = document.activeElement;
+  img.src = src;
+  img.alt = alt || caption || "Pipeline diagram";
+  cap.textContent = caption || alt || "";
+  bd.classList.add("open");
+  bd.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  safeAnimate(qs(".lightbox-dialog", bd), { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.2 });
+  qs("#lightbox-close")?.focus();
+}
+
+function closeLightbox() {
+  const bd = qs("#image-lightbox");
+  if (!bd || !bd.classList.contains("open")) return;
+  bd.classList.remove("open");
+  bd.setAttribute("aria-hidden", "true");
+  const modalOpen = qs("#project-modal")?.classList.contains("open");
+  if (!modalOpen) document.body.style.overflow = "";
+  lastLightboxFocus?.focus?.();
+}
+
+function initLightbox() {
+  qs("#lightbox-close")?.addEventListener("click", closeLightbox);
+  qs("#image-lightbox")?.addEventListener("click", (e) => {
+    if (e.target.id === "image-lightbox") closeLightbox();
+  });
+}
+
 function openProjectModal(id) {
   const p = DATA.flagshipProjects.find((item) => item.id === id);
   if (!p) return;
   lastFocus = document.activeElement;
+  const diagramBlock = p.pipelineSrc
+    ? `<figure class="modal-diagram">
+         <img src="${esc(p.pipelineSrc)}" alt="${esc(p.pipelineAlt || p.title)}" data-modal-zoom />
+         <figcaption>
+           <span>${esc(p.pipelineCaption || p.title)}</span>
+           <button class="media-zoom-btn" type="button" data-modal-zoom>⤢ Zoom</button>
+         </figcaption>
+       </figure>`
+    : "";
+
   qs("#modal-content").innerHTML = `
     <span class="chip ${esc(p.badgeTone)}">${esc(p.badge)} · ${esc(p.year)}</span>
     <h2 class="modal-title" id="modal-title">${esc(p.title)}</h2>
     <p class="quest-desc">${esc(p.abstract)}</p>
+    ${diagramBlock}
     <div class="modal-metrics">
       ${p.metrics.map((m) => `<div class="modal-metric"><div class="modal-metric-val">${esc(m.value)}</div><div class="modal-metric-label">${esc(m.label)}</div></div>`).join("")}
     </div>
@@ -667,6 +712,12 @@ function openProjectModal(id) {
       <span class="cert-id">${esc(p.category)}</span>
       <a class="btn btn-md btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel)}</a>
     </div>`;
+
+  qsa("[data-modal-zoom]", qs("#modal-content")).forEach((trigger) =>
+    trigger.addEventListener("click", () =>
+      openLightbox(p.pipelineSrc, p.pipelineAlt || p.title, p.pipelineCaption || p.title)
+    )
+  );
 
   const bd = qs("#project-modal");
   bd.classList.add("open");
@@ -691,7 +742,13 @@ function initModal() {
     if (e.target.id === "project-modal") closeModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") {
+      if (qs("#image-lightbox")?.classList.contains("open")) {
+        closeLightbox();
+      } else {
+        closeModal();
+      }
+    }
   });
 }
 
@@ -823,6 +880,7 @@ renderHubArchitecture();
 renderExperienceAndEducation();
 initContact();
 initModal();
+initLightbox();
 initMotionAndNav();
 initProjectsPipelineBackdrop();
 initHeroCanvas();
