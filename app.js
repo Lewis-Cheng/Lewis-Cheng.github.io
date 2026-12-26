@@ -537,7 +537,7 @@ function renderDonutCharts() {
   }));
   const domSegs = DATA.charts.domainMix.map((s) => ({
     ...s,
-    displayVal: `${s.value} repos (${Math.round(s.pct)}%)`,
+    displayVal: `${s.value} ${s.value === 1 ? "repo" : "repos"} (${Math.round(s.pct)}%)`,
   }));
 
   wrap.innerHTML =
