@@ -44,7 +44,7 @@
   <line x1="24" y1="66" x2="1176" y2="66" stroke="#E2E8F0" stroke-width="1.2"/>
 
   <!-- ================= STAGE 1: INPUT (x=24, w=200) ================= -->
-  <rect x="24" y="78" width="200" height="476" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="24" y="78" width="200" height="448" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="44" y="90" width="160" height="24" rx="12" fill="#E2E8F0"/>
   <text x="124" y="106" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1E293B">1 · INPUT DATA</text>
 
@@ -76,14 +76,14 @@
   <text x="124" y="419.5" text-anchor="middle" class="mono" font-size="8.5" fill="#334155">Dynamic Camera Background</text>
 
   <!-- Sub-card 1C: Target Asset -->
-  <rect x="38" y="460" width="172" height="78" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="124" y="480" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Protected Media Track</text>
-  <text x="124" y="497" text-anchor="middle" class="mono" font-size="8.5" fill="#475569">Reference vs. Query Clips</text>
-  <rect x="52" y="506" width="144" height="20" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
-  <text x="124" y="519.5" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#1D4ED8">Embed Payload + Threat Spec</text>
+  <rect x="38" y="452" width="172" height="64" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="124" y="468" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Protected Media Track</text>
+  <text x="124" y="483" text-anchor="middle" class="mono" font-size="8.4" fill="#475569">Reference vs. Query Clips</text>
+  <rect x="52" y="491" width="144" height="18" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.9"/>
+  <text x="124" y="503" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#1D4ED8">Embed Payload + Threat Spec</text>
 
   <!-- ================= STAGE 2: BASELINE AUDIT (x=248, w=210) ================= -->
-  <rect x="248" y="78" width="210" height="476" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="248" y="78" width="210" height="448" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="268" y="90" width="170" height="24" rx="12" fill="#DDD6FE"/>
   <text x="353" y="106" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#5B21B6">2 · PREP &amp; AUDIT</text>
 
@@ -123,18 +123,18 @@
   <text x="353" y="386" text-anchor="middle" class="mono" font-size="8.2" fill="#5B21B6">Root-Cause → Rebuild Spec</text>
 
   <!-- Internal vertical connector -->
-  <line x1="353" y1="404" x2="353" y2="424" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="353" y1="404" x2="353" y2="418" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
 
   <!-- Sub-card 2C: Protocol -->
-  <rect x="262" y="426" width="182" height="112" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
-  <text x="353" y="446" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0F172A">Experiment Protocol</text>
-  <text x="276" y="467" class="mono" font-size="8.5" fill="#334155">• Weekly Lab Reviews</text>
-  <text x="276" y="484" class="mono" font-size="8.5" fill="#334155">• Controlled Code Audits</text>
-  <text x="276" y="501" class="mono" font-size="8.5" fill="#334155">• Failure-First Logging</text>
-  <text x="276" y="518" class="mono" font-size="8.5" fill="#5B21B6">• Literature Synthesis</text>
+  <rect x="262" y="420" width="182" height="96" rx="8" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1.2"/>
+  <text x="353" y="438" text-anchor="middle" class="sans" font-size="11" font-weight="700" fill="#0F172A">Experiment Protocol</text>
+  <text x="276" y="456" class="mono" font-size="8.5" fill="#334155">• Weekly Lab Reviews</text>
+  <text x="276" y="471" class="mono" font-size="8.5" fill="#334155">• Controlled Code Audits</text>
+  <text x="276" y="486" class="mono" font-size="8.5" fill="#334155">• Failure-First Logging</text>
+  <text x="276" y="501" class="mono" font-size="8.5" fill="#5B21B6">• Literature Synthesis</text>
 
   <!-- ================= STAGE 3: 3D/4D RECOVERY (x=482, w=232) ================= -->
-  <rect x="482" y="78" width="232" height="476" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="482" y="78" width="232" height="448" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
   <rect x="506" y="90" width="184" height="24" rx="12" fill="#BFDBFE"/>
   <text x="598" y="106" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#1E40AF">3 · 3D/4D RECOVERY</text>
 
@@ -172,25 +172,25 @@
   <text x="630" y="256" class="mono" font-size="8.2" font-weight="700" fill="#DC2626">θ_j(t)</text>
   <text x="598" y="372" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#1E40AF">R_j(t) ∈ SO(3)  |  p_j(t) ∈ ℝ³</text>
 
-  <line x1="598" y1="383" x2="598" y2="400" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="598" y1="383" x2="598" y2="394" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
 
   <!-- Sub-card 3C: Temporal Alignment (DTW Mini-Matrix) -->
-  <rect x="496" y="402" width="204" height="136" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
-  <text x="598" y="421" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Temporal Alignment (DTW)</text>
+  <rect x="496" y="396" width="204" height="120" rx="8" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2"/>
+  <text x="598" y="414" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Temporal Alignment (DTW)</text>
   <!-- Cost matrix visual -->
-  <rect x="514" y="432" width="76" height="76" rx="4" fill="url(#dtwGrad)" stroke="#334155" stroke-width="1"/>
-  <path d="M518 504 C530 492, 535 480, 548 470 C562 460, 567 449, 586 436" stroke="#FEF08A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-  <path d="M518 504 L586 436" stroke="#FFFFFF" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.7"/>
+  <rect x="514" y="424" width="66" height="66" rx="4" fill="url(#dtwGrad)" stroke="#334155" stroke-width="1"/>
+  <path d="M518 486 C528 475, 534 464, 545 456 C556 447, 562 438, 576 428" stroke="#FEF08A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M518 486 L576 428" stroke="#FFFFFF" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.7"/>
   <!-- Formula & note beside matrix -->
-  <text x="602" y="450" class="mono" font-size="8.6" font-weight="700" fill="#1E40AF">Warping Path π</text>
-  <text x="602" y="466" class="mono" font-size="8.2" fill="#334155">d_SO3(R_a, R_b)</text>
-  <text x="602" y="481" class="mono" font-size="8.2" fill="#334155">min Σ cost(i,j)</text>
-  <rect x="602" y="490" width="84" height="18" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
-  <text x="644" y="502" text-anchor="middle" class="mono" font-size="7.8" font-weight="700" fill="#1D4ED8">Sync Ref/Query</text>
-  <text x="598" y="527" text-anchor="middle" class="mono" font-size="8.2" fill="#64748B">Separates speed vs. pose error</text>
+  <text x="594" y="440" class="mono" font-size="8.6" font-weight="700" fill="#1E40AF">Warping Path π</text>
+  <text x="594" y="454" class="mono" font-size="8.2" fill="#334155">d_SO3(R_a, R_b)</text>
+  <text x="594" y="468" class="mono" font-size="8.2" fill="#334155">min Σ cost(i,j)</text>
+  <rect x="594" y="475" width="90" height="17" rx="4" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="0.8"/>
+  <text x="639" y="486.5" text-anchor="middle" class="mono" font-size="7.8" font-weight="700" fill="#1D4ED8">Sync Ref/Query</text>
+  <text x="598" y="507" text-anchor="middle" class="mono" font-size="8.1" fill="#64748B">Separates speed vs. pose error</text>
 
   <!-- ================= STAGE 4: DUAL-TRACK VERIFICATION (x=738, w=216) ================= -->
-  <rect x="738" y="78" width="216" height="476" rx="12" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="738" y="78" width="216" height="448" rx="12" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="756" y="90" width="180" height="24" rx="12" fill="#FEF08A"/>
   <text x="846" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#854D0E">4 · DUAL VERIFICATION</text>
 
@@ -212,35 +212,35 @@
   <text x="846" y="295" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#854D0E">Controlled Ablations</text>
 
   <!-- Synergy Bridge -->
-  <line x1="846" y1="318" x2="846" y2="338" stroke="#A16207" stroke-width="1.3" stroke-dasharray="3 2"/>
-  <rect x="788" y="321" width="116" height="16" rx="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.8"/>
-  <text x="846" y="332" text-anchor="middle" class="mono" font-size="7.4" font-weight="700" fill="#854D0E">Content Integrity</text>
+  <line x1="846" y1="318" x2="846" y2="337" stroke="#A16207" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <rect x="788" y="319" width="116" height="16" rx="8" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.8"/>
+  <text x="846" y="330" text-anchor="middle" class="mono" font-size="7.4" font-weight="700" fill="#854D0E">Content Integrity</text>
 
   <!-- Lower Branch: Digital Watermarking Robustness -->
-  <rect x="752" y="341" width="188" height="197" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
-  <rect x="764" y="351" width="164" height="20" rx="4" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="0.9"/>
-  <text x="846" y="364.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#5B21B6">TRACK B · WATERMARKING</text>
-  <text x="846" y="388" text-anchor="middle" class="sans" font-size="10.8" font-weight="700" fill="#0F172A">Robustness Stress Tests</text>
+  <rect x="752" y="337" width="188" height="179" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.4"/>
+  <rect x="764" y="346" width="164" height="20" rx="4" fill="#F3E8FF" stroke="#C4B5FD" stroke-width="0.9"/>
+  <text x="846" y="359.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#5B21B6">TRACK B · WATERMARKING</text>
+  <text x="846" y="381" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Robustness Stress Tests</text>
 
   <!-- Threat Model Mini Pills -->
-  <text x="846" y="406" text-anchor="middle" class="mono" font-size="8" fill="#64748B">Threat Model Perturbations</text>
-  <rect x="764" y="413" width="50" height="22" rx="4" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.8"/>
-  <text x="789" y="427" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#991B1B">Crop</text>
-  <rect x="821" y="413" width="50" height="22" rx="4" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.8"/>
-  <text x="846" y="427" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#9A3412">Codec</text>
-  <rect x="878" y="413" width="50" height="22" rx="4" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="0.8"/>
-  <text x="903" y="427" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#3730A3">Geom</text>
+  <text x="846" y="397" text-anchor="middle" class="mono" font-size="7.9" fill="#64748B">Threat Model Perturbations</text>
+  <rect x="764" y="404" width="50" height="20" rx="4" fill="#FEE2E2" stroke="#FCA5A5" stroke-width="0.8"/>
+  <text x="789" y="417" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#991B1B">Crop</text>
+  <rect x="821" y="404" width="50" height="20" rx="4" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.8"/>
+  <text x="846" y="417" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#9A3412">Codec</text>
+  <rect x="878" y="404" width="50" height="20" rx="4" fill="#E0E7FF" stroke="#A5B4FC" stroke-width="0.8"/>
+  <text x="903" y="417" text-anchor="middle" class="mono" font-size="8" font-weight="700" fill="#3730A3">Geom</text>
 
   <!-- Embed -> Perturb -> Extract Flow -->
-  <rect x="764" y="446" width="164" height="26" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
-  <text x="846" y="462.5" text-anchor="middle" class="mono" font-size="8.4" fill="#0F172A">Embed → Attack → Extract</text>
+  <rect x="764" y="432" width="164" height="24" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="846" y="447.5" text-anchor="middle" class="mono" font-size="8.3" fill="#0F172A">Embed → Attack → Extract</text>
 
-  <rect x="764" y="480" width="164" height="46" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="0.9"/>
-  <text x="846" y="498" text-anchor="middle" class="mono" font-size="8.3" font-weight="700" fill="#15803D">Bit Recovery &amp; Distortion</text>
-  <text x="846" y="514" text-anchor="middle" class="mono" font-size="8" fill="#475569">Logged vs. Severity Level</text>
+  <rect x="764" y="464" width="164" height="42" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="0.9"/>
+  <text x="846" y="481" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#15803D">Bit Recovery &amp; Distortion</text>
+  <text x="846" y="496" text-anchor="middle" class="mono" font-size="7.9" fill="#475569">Logged vs. Severity Level</text>
 
   <!-- ================= STAGE 5: OUTPUTS (x=978, w=198) ================= -->
-  <rect x="978" y="78" width="198" height="476" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="978" y="78" width="198" height="448" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
   <rect x="996" y="90" width="162" height="24" rx="12" fill="#BBF7D0"/>
   <text x="1077" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#166534">5 · OUTPUTS</text>
 
@@ -272,13 +272,13 @@
   <text x="1077" y="388" text-anchor="middle" class="mono" font-size="7.8" fill="#475569">Zero cherry-picked metrics</text>
 
   <!-- Sub-card 5C: Manuscript -->
-  <rect x="992" y="418" width="170" height="120" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
-  <rect x="1004" y="429" width="146" height="22" rx="4" fill="#16A34A"/>
-  <text x="1077" y="443.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#FFFFFF">MANUSCRIPT IN PREP</text>
-  <text x="1077" y="468" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">Research Draft &amp; Code</text>
-  <text x="1077" y="486" text-anchor="middle" class="mono" font-size="8.4" fill="#334155">CityU Dept. of</text>
-  <text x="1077" y="499" text-anchor="middle" class="mono" font-size="8.4" fill="#334155">Data Science</text>
-  <text x="1077" y="519" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#15803D">May 2025 – Present</text>
+  <rect x="992" y="414" width="170" height="102" rx="8" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="1004" y="423" width="146" height="20" rx="4" fill="#16A34A"/>
+  <text x="1077" y="436.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#FFFFFF">MANUSCRIPT IN PREP</text>
+  <text x="1077" y="459" text-anchor="middle" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">Research Draft &amp; Code</text>
+  <text x="1077" y="475" text-anchor="middle" class="mono" font-size="8.3" fill="#334155">CityU Dept. of</text>
+  <text x="1077" y="488" text-anchor="middle" class="mono" font-size="8.3" fill="#334155">Data Science</text>
+  <text x="1077" y="504" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#15803D">May 2025 – Present</text>
 
   <!-- ================= INTER-STAGE ARROWS ================= -->
   <!-- Stage 1 -> Stage 2 -->
@@ -287,9 +287,10 @@
   <line x1="458" y1="298" x2="480" y2="298" stroke="#1D4ED8" stroke-width="2" marker-end="url(#arrowBlue)"/>
   <!-- Stage 3 -> Stage 4 Track A (upper) -->
   <path d="M 714 295 L 726 295 L 726 225 L 736 225" stroke="#A16207" stroke-width="2" fill="none" marker-end="url(#arrowGold)"/>
-  <!-- Stage 1 -> Stage 4 Track B (watermark asset lower conduit) -->
-  <path d="M 210 516 L 236 516 L 236 544 L 726 544 L 726 445 L 736 445" stroke="#7C3AED" stroke-width="1.6" stroke-dasharray="4 3" fill="none" marker-end="url(#arrow)"/>
-  <text x="480" y="551" text-anchor="middle" class="mono" font-size="7.5" font-weight="600" fill="#5B21B6">Protected Clip Stream → Watermark Threat Evaluation</text>
+  <!-- Stage 1 -> Stage 4 Track B (dedicated lower bypass corridor below all stage boxes) -->
+  <path d="M 124 526 L 124 546 L 846 546 L 846 528" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="315" y="536" width="340" height="20" rx="10" fill="#FFFFFF" stroke="#C4B5FD" stroke-width="1"/>
+  <text x="485" y="549.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#5B21B6">Protected Clip Stream → Watermark Threat Eval</text>
   <!-- Stage 4 -> Stage 5 -->
   <path d="M 954 225 L 966 225 L 966 210 L 976 210" stroke="#15803D" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>
   <path d="M 954 445 L 966 445 L 966 355 L 976 355" stroke="#15803D" stroke-width="2" fill="none" marker-end="url(#arrowGreen)"/>

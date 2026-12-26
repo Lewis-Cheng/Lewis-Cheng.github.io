@@ -42,7 +42,7 @@
   <line x1="24" y1="66" x2="1176" y2="66" stroke="#E2E8F0" stroke-width="1.2"/>
 
   <!-- ================= STAGE 1: INPUT & SPLIT GATE (x=24, w=200) ================= -->
-  <rect x="24" y="78" width="200" height="476" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="24" y="78" width="200" height="448" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="40" y="90" width="168" height="24" rx="12" fill="#E2E8F0"/>
   <text x="124" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E293B">1 · INPUT &amp; SPLIT GATE</text>
 
@@ -71,14 +71,14 @@
   <rect x="52" y="411" width="144" height="18" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.8"/>
   <text x="124" y="423" text-anchor="middle" class="mono" font-size="7.9" font-weight="700" fill="#166534">Zero Train-Val Leakage</text>
 
-  <rect x="38" y="452" width="172" height="86" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
-  <text x="124" y="472" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Held-Out Expert Set</text>
-  <text x="124" y="490" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#1D4ED8">MultExpData (n = 35)</text>
-  <text x="124" y="507" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Excluded from U-Net fit</text>
-  <text x="124" y="522" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Reserved for LOOCV only</text>
+  <rect x="38" y="446" width="172" height="70" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="124" y="463" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Held-Out Expert Set</text>
+  <text x="124" y="479" text-anchor="middle" class="mono" font-size="8.9" font-weight="700" fill="#1D4ED8">MultExpData (n = 35)</text>
+  <text x="124" y="493" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Excluded from U-Net fit</text>
+  <text x="124" y="506" text-anchor="middle" class="mono" font-size="8.1" fill="#475569">Reserved for LOOCV only</text>
 
   <!-- ================= STAGE 2: DUAL U-NET SEG (x=248, w=210) ================= -->
-  <rect x="248" y="78" width="210" height="476" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="248" y="78" width="210" height="448" rx="12" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="266" y="90" width="174" height="24" rx="12" fill="#DDD6FE"/>
   <text x="353" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#5B21B6">2 · DUAL U-NET SEG</text>
 
@@ -116,17 +116,17 @@
   <path d="M284 409 Q353 405 422 408" stroke="#38BDF8" stroke-width="3" fill="none" stroke-linecap="round"/>
   <text x="353" y="430" text-anchor="middle" class="mono" font-size="7.9" fill="#0369A1">Superficial &amp; Deep Boundaries</text>
 
-  <rect x="262" y="448" width="182" height="90" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
-  <text x="353" y="467" text-anchor="middle" class="sans" font-size="10.6" font-weight="700" fill="#0F172A">Fascicle Map (fasc)</text>
-  <rect x="278" y="477" width="150" height="44" rx="4" fill="#0F172A"/>
-  <line x1="296" y1="517" x2="328" y2="481" stroke="#FACC15" stroke-width="2"/>
-  <line x1="330" y1="517" x2="364" y2="481" stroke="#FACC15" stroke-width="2.2"/>
-  <line x1="364" y1="517" x2="398" y2="482" stroke="#FACC15" stroke-width="2"/>
-  <line x1="392" y1="517" x2="418" y2="489" stroke="#FACC15" stroke-width="1.8"/>
-  <text x="353" y="532" text-anchor="middle" class="mono" font-size="7.9" fill="#854D0E">Oriented Muscle Fibers</text>
+  <rect x="262" y="442" width="182" height="74" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <text x="353" y="458" text-anchor="middle" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Fascicle Map (fasc)</text>
+  <rect x="278" y="465" width="150" height="34" rx="4" fill="#0F172A"/>
+  <line x1="296" y1="496" x2="324" y2="469" stroke="#FACC15" stroke-width="2"/>
+  <line x1="330" y1="496" x2="360" y2="469" stroke="#FACC15" stroke-width="2.2"/>
+  <line x1="364" y1="496" x2="394" y2="469" stroke="#FACC15" stroke-width="2"/>
+  <line x1="394" y1="496" x2="418" y2="473" stroke="#FACC15" stroke-width="1.8"/>
+  <text x="353" y="509" text-anchor="middle" class="mono" font-size="7.9" fill="#854D0E">Oriented Muscle Fibers</text>
 
   <!-- ================= STAGE 3: CLASSICAL GEOMETRY (x=482, w=232) ================= -->
-  <rect x="482" y="78" width="232" height="476" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="482" y="78" width="232" height="448" rx="12" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
   <rect x="502" y="90" width="192" height="24" rx="12" fill="#BFDBFE"/>
   <text x="598" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#1E40AF">3 · CLASSICAL GEOMETRY</text>
 
@@ -167,15 +167,15 @@
   <text x="558" y="430" class="mono" font-size="8.1" fill="#475569">Dominant fiber orientation</text>
   <text x="598" y="447" text-anchor="middle" class="mono" font-size="8.2" fill="#991B1B">pa_deg = ∠ (fasc, apo_deep)</text>
 
-  <rect x="496" y="470" width="204" height="68" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
-  <rect x="506" y="480" width="44" height="20" rx="4" fill="#FEF9C3"/>
-  <text x="528" y="493.5" text-anchor="middle" class="mono" font-size="8.8" font-weight="700" fill="#854D0E">FL</text>
-  <text x="558" y="492" class="sans" font-size="10.4" font-weight="700" fill="#0F172A">Sin-Weighted Proj.</text>
-  <text x="558" y="508" class="mono" font-size="8.1" fill="#475569">Host-faithful trig estimate</text>
-  <text x="598" y="526" text-anchor="middle" class="mono" font-size="8.2" fill="#854D0E">fl_mm ≈ MT / sin(PA) [sin_w]</text>
+  <rect x="496" y="462" width="204" height="54" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.2"/>
+  <rect x="506" y="469" width="44" height="18" rx="4" fill="#FEF9C3"/>
+  <text x="528" y="481" text-anchor="middle" class="mono" font-size="8.6" font-weight="700" fill="#854D0E">FL</text>
+  <text x="558" y="481" class="sans" font-size="10.2" font-weight="700" fill="#0F172A">Sin-Weighted Proj.</text>
+  <text x="558" y="494" class="mono" font-size="7.9" fill="#475569">Host-faithful trig estimate</text>
+  <text x="598" y="509" text-anchor="middle" class="mono" font-size="8.1" fill="#854D0E">fl_mm ≈ MT / sin(PA) [sin_w]</text>
 
   <!-- ================= STAGE 4: LOOCV CALIBRATION (x=738, w=216) ================= -->
-  <rect x="738" y="78" width="216" height="476" rx="12" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <rect x="738" y="78" width="216" height="448" rx="12" fill="#FEFCE8" stroke="#CA8A04" stroke-width="1.5" stroke-dasharray="5 3"/>
   <rect x="756" y="90" width="180" height="24" rx="12" fill="#FEF08A"/>
   <text x="846" y="106" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#854D0E">4 · LOOCV CALIBRATION</text>
 
@@ -206,15 +206,15 @@
   <text x="846" y="407" text-anchor="middle" class="mono" font-size="7.4" fill="#64748B">Prevents small-n overfit</text>
 
   <!-- Honest Negative Finding -->
-  <rect x="752" y="440" width="188" height="98" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
-  <text x="846" y="460" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#9F1239">HONEST NEGATIVE FINDING</text>
-  <text x="846" y="481" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#881337">Offline Dice  ↛  LB</text>
-  <text x="846" y="500" text-anchor="middle" class="sans" font-size="9.4" fill="#4C0519">Higher mask Dice did not</text>
-  <text x="846" y="514" text-anchor="middle" class="sans" font-size="9.4" fill="#4C0519">guarantee hidden LB gains;</text>
-  <text x="846" y="528" text-anchor="middle" class="sans" font-size="9.4" fill="#4C0519">texture_rl transferred best.</text>
+  <rect x="752" y="432" width="188" height="84" rx="8" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.2"/>
+  <text x="846" y="449" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#9F1239">HONEST NEGATIVE FINDING</text>
+  <text x="846" y="468" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#881337">Offline Dice  ↛  LB</text>
+  <text x="846" y="484" text-anchor="middle" class="sans" font-size="9" fill="#4C0519">Higher mask Dice did not</text>
+  <text x="846" y="496" text-anchor="middle" class="sans" font-size="9" fill="#4C0519">guarantee hidden LB gains;</text>
+  <text x="846" y="508" text-anchor="middle" class="sans" font-size="9" fill="#4C0519">texture_rl transferred best.</text>
 
   <!-- ================= STAGE 5: METRIC & RESULTS (x=978, w=198) ================= -->
-  <rect x="978" y="78" width="198" height="476" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="978" y="78" width="198" height="448" rx="12" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
   <rect x="994" y="90" width="166" height="24" rx="12" fill="#BBF7D0"/>
   <text x="1077" y="106" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#166534">5 · METRIC &amp; RESULTS</text>
 
@@ -237,12 +237,12 @@
   <text x="1077" y="390" text-anchor="middle" class="mono" font-size="18.5" font-weight="700" fill="#334155">~0.1329</text>
   <text x="1077" y="406" text-anchor="middle" class="mono" font-size="7.8" fill="#64748B">Reference upper bound</text>
 
-  <rect x="992" y="430" width="170" height="108" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
-  <rect x="1004" y="441" width="146" height="20" rx="4" fill="#2563EB"/>
-  <text x="1077" y="454.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#FFFFFF">BEST PUBLIC LB</text>
-  <text x="1077" y="486" text-anchor="middle" class="mono" font-size="21" font-weight="700" fill="#1E3A8A">0.29895</text>
-  <text x="1077" y="505" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#1D4ED8">model: texture_rl</text>
-  <text x="1077" y="523" text-anchor="middle" class="mono" font-size="7.8" fill="#475569">Verified Kaggle Submission</text>
+  <rect x="992" y="424" width="170" height="92" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="1004" y="432" width="146" height="18" rx="4" fill="#2563EB"/>
+  <text x="1077" y="444.5" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#FFFFFF">BEST PUBLIC LB</text>
+  <text x="1077" y="471" text-anchor="middle" class="mono" font-size="20.5" font-weight="700" fill="#1E3A8A">0.29895</text>
+  <text x="1077" y="488" text-anchor="middle" class="mono" font-size="8.1" font-weight="700" fill="#1D4ED8">model: texture_rl</text>
+  <text x="1077" y="505" text-anchor="middle" class="mono" font-size="7.8" fill="#475569">Verified Kaggle Submission</text>
 
   <!-- ================= ARROWS ================= -->
   <line x1="224" y1="210" x2="246" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
@@ -250,9 +250,10 @@
   <path d="M 458 493 L 470 493 L 470 425 L 480 425" stroke="#1D4ED8" stroke-width="2" fill="none" marker-end="url(#arrowBlue)"/>
   <line x1="714" y1="348" x2="736" y2="348" stroke="#A16207" stroke-width="2" marker-end="url(#arrowGold)"/>
   <line x1="954" y1="290" x2="976" y2="290" stroke="#15803D" stroke-width="2" marker-end="url(#arrowGreen)"/>
-  <!-- Held-out MultExpData direct dotted route to LOOCV -->
-  <path d="M 210 520 L 236 520 L 236 546 L 726 546 L 726 218 L 736 218" stroke="#2563EB" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#arrowBlue)"/>
-  <text x="480" y="551" text-anchor="middle" class="mono" font-size="7.5" font-weight="600" fill="#1D4ED8">Held-Out MultExpData (n=35) bypasses U-Net training → LOOCV Calibration Only</text>
+  <!-- Held-out MultExpData dedicated lower bypass corridor below all stage boxes -->
+  <path d="M 124 526 L 124 546 L 846 546 L 846 528" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5 3" fill="none" marker-end="url(#arrowBlue)"/>
+  <rect x="265" y="536" width="440" height="20" rx="10" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="485" y="549.5" text-anchor="middle" class="mono" font-size="8.2" font-weight="700" fill="#1D4ED8">Held-Out MultExpData (n=35) bypasses U-Net → LOOCV Only</text>
 
   <!-- Footer -->
   <rect x="24" y="566" width="1152" height="38" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.1"/>
