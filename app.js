@@ -1044,8 +1044,8 @@ function initPortraitEyeTracking() {
     { passive: true }
   );
 
-  document.addEventListener("pointerleave", () => {
-    hasPointer = false;
+  document.documentElement.addEventListener("pointerleave", (e) => {
+    if (e.relatedTarget === null) hasPointer = false;
   });
 
   function updateEyes() {

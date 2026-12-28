@@ -1414,6 +1414,7 @@ button { cursor: pointer; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  min-width: 44px;
   font-family: var(--font-display);
   font-size: 14px;
   color: var(--text-muted);
