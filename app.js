@@ -1001,120 +1001,6 @@ function initHeroCanvas() {
   frame();
 }
 
-// ---------- Mouse-Tracking Portrait Eyes & Subtle Micro-Parallax ----------
-function initPortraitEyeTracking() {
-  const svg = qs("#hero-portrait-svg");
-  const irisLeft = qs("#iris-left");
-  const irisRight = qs("#iris-right");
-  const blinkLeft = qs("#blink-left");
-  const blinkRight = qs("#blink-right");
-  if (!svg || !irisLeft || !irisRight) return;
-
-  const VB_W = 660;
-  const VB_H = 700;
-  let pointerX = window.innerWidth * 0.5;
-  let pointerY = window.innerHeight * 0.35;
-  let hasPointer = false;
-
-  let curLX = 0, curLY = 0;
-  let curRX = 0, curRY = 0;
-  let curPX = 0, curPY = 0;
-
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      if (e.pointerType === "touch") return;
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      hasPointer = true;
-    },
-    { passive: true }
-  );
-
-  // Also gently follow viewport touch drag on mobile
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      const t = e.touches?.[0];
-      if (!t) return;
-      pointerX = t.clientX;
-      pointerY = t.clientY;
-      hasPointer = true;
-    },
-    { passive: true }
-  );
-
-  document.documentElement.addEventListener("pointerleave", (e) => {
-    if (e.relatedTarget === null) hasPointer = false;
-  });
-
-  function updateEyes() {
-    let tgtLX = 0, tgtLY = 0, tgtRX = 0, tgtRY = 0, tgtPX = 0, tgtPY = 0;
-
-    if (state.motionEnabled && hasPointer) {
-      const rect = svg.getBoundingClientRect();
-      if (rect.width > 0 && rect.height > 0) {
-        // Exact mapping for preserveAspectRatio="xMidYMin slice" on viewBox 0 0 660 700
-        const scale = Math.max(rect.width / VB_W, rect.height / VB_H);
-        const ox = rect.left + (rect.width - VB_W * scale) / 2;
-        const oy = rect.top;
-        const eyeScreenX = ox + 336 * scale;
-        const eyeScreenY = oy + 212 * scale;
-
-        const dx = pointerX - eyeScreenX;
-        const dy = pointerY - eyeScreenY;
-        const dist = Math.hypot(dx, dy) || 1;
-        const normX = Math.max(-1, Math.min(1, dx / Math.max(220, window.innerWidth * 0.34)));
-        const normY = Math.max(-1, Math.min(1, dy / Math.max(200, window.innerHeight * 0.42)));
-        const strength = Math.min(1, dist / 26);
-
-        tgtLX = normX * 3.1 * strength;
-        tgtLY = normY * 1.15 * strength;
-        tgtRX = normX * 4.4 * strength;
-        tgtRY = normY * 1.65 * strength;
-
-        // Subtle portrait micro-parallax only on wider desktop frames
-        if (window.innerWidth > 860) {
-          tgtPX = normX * 4.2;
-          tgtPY = normY * 2.2;
-        }
-      }
-    }
-
-    const lerp = state.motionEnabled ? 0.16 : 0.22;
-    curLX += (tgtLX - curLX) * lerp;
-    curLY += (tgtLY - curLY) * lerp;
-    curRX += (tgtRX - curRX) * lerp;
-    curRY += (tgtRY - curRY) * lerp;
-    curPX += (tgtPX - curPX) * 0.08;
-    curPY += (tgtPY - curPY) * 0.08;
-
-    irisLeft.setAttribute("transform", `translate(${curLX.toFixed(2)} ${curLY.toFixed(2)})`);
-    irisRight.setAttribute("transform", `translate(${curRX.toFixed(2)} ${curRY.toFixed(2)})`);
-    svg.style.transform = `translate3d(${curPX.toFixed(2)}px, ${curPY.toFixed(2)}px, 0)`;
-
-    requestAnimationFrame(updateEyes);
-  }
-  requestAnimationFrame(updateEyes);
-
-  // Natural periodic eye blink (3.8s - 6.2s interval, 150ms blink)
-  function scheduleBlink() {
-    const delay = 3800 + Math.random() * 2400;
-    setTimeout(() => {
-      if (state.motionEnabled && blinkLeft && blinkRight) {
-        blinkLeft.setAttribute("height", "8");
-        blinkRight.setAttribute("height", "10");
-        setTimeout(() => {
-          blinkLeft.setAttribute("height", "0");
-          blinkRight.setAttribute("height", "0");
-        }, 150);
-      }
-      scheduleBlink();
-    }, delay);
-  }
-  scheduleBlink();
-}
-
 // ---------- Kinetic Motion Buttons (Magnetic Pull, Spring Press, Filters, Back-to-Top) ----------
 function initMotionButtons() {
   const isFinePointer = window.matchMedia("(pointer: fine)").matches;
@@ -1146,24 +1032,6 @@ function initMotionButtons() {
     btn.addEventListener("pointercancel", () => {
       safeAnimate(btn, { scale: 1 }, { duration: 0.18 });
     });
-  });
-
-  // Hero Gaze & Motion toggle button
-  const toggleBtn = qs("#motion-toggle-btn");
-  const toggleLabel = qs(".motion-toggle-label", toggleBtn || document);
-  function syncToggleUI() {
-    if (!toggleBtn) return;
-    toggleBtn.setAttribute("aria-pressed", String(state.motionEnabled));
-    if (toggleLabel) toggleLabel.textContent = state.motionEnabled ? "Gaze & Motion: On" : "Gaze & Motion: Off";
-  }
-  syncToggleUI();
-  toggleBtn?.addEventListener("click", () => {
-    state.motionEnabled = !state.motionEnabled;
-    syncToggleUI();
-    if (!state.motionEnabled) {
-      interactiveBtns.forEach((b) => { b.style.transform = ""; });
-    }
-    showToast(state.motionEnabled ? "Eye tracking & motion enabled" : "Motion paused (static view)");
   });
 
   // Project domain filter buttons
@@ -1220,7 +1088,6 @@ initLightbox();
 initMotionAndNav();
 initProjectsPipelineBackdrop();
 initHeroCanvas();
-initPortraitEyeTracking();
 initMotionButtons();
 
 const yearEl = qs("#footer-year");
