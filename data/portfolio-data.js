@@ -161,64 +161,65 @@ Protocol : LOOCV · dHash Duplicate Groups · Honest Negative Results`,
       stack: ["PyTorch", "SMP ResNet34 U-Net", "OpenCV", "Classical Geometry", "LOOCV", "Biomedical Imaging"],
     },
     {
-      id: "hk-border-traffic-analytics",
+      id: "meme-caption-ai",
       index: "03",
-      badge: "Public-Sector HK Data",
+      badge: "Multimodal VLM",
       badgeTone: "chip-emerald",
-      title: "Hong Kong Cross-Border Mobility Analytics",
-      year: "2024",
-      category: "Public-Sector Analytics",
-      pipelineSrc: "assets/pipelines/pipeline-03-hk-border.svg",
-      pipelineAlt: "FIG. 3: Hong Kong cross-border mobility ETL, regime filtering, linear regression, and decision-tree pipeline",
-      pipelineCaption: "FIG. 3 · Official HK passenger ETL, pandemic closure filtering & dual modeling pipeline",
-      empiricalSrc: "assets/figures/hk-border-regression.png",
-      empiricalAlt: "Linear regression trend chart of daily passenger departures at Lo Wu border control point",
-      empiricalCaption: "Empirical output figure: Lo Wu active-regime departure trend (+76.12 pax/day)",
-      url: "https://github.com/Lewis-Cheng/hk-border-traffic-analytics",
+      title: "Humor-Aware Meme Caption AI (Qwen2-VL-7B)",
+      year: "2026",
+      category: "Vision-Language & PEFT",
+      pipelineSrc: "assets/pipelines/pipeline-03-meme-caption-ai.svg",
+      pipelineAlt: "FIG. 3: Humor-aware Qwen2-VL-7B 4-bit QLoRA, CLIP template splitting, HumorScorer SFT, and Gradio HF Spaces pipeline",
+      pipelineCaption: "FIG. 3 · CLIP template-aware splitting, 4-bit NF4 QLoRA (7 projections), HumorScorer SFT & 6-style decoding",
+      url: "https://github.com/Lewis-Cheng/meme-caption-ai",
       urlLabel: "View on GitHub →",
       kpis: [
-        { val: "11,210", lbl: "Daily Records" },
-        { val: "5 Ports", lbl: "Land Borders" },
-        { val: "+76.1/d", lbl: "Lo Wu Slope" },
+        { val: "7B · NF4", lbl: "4-bit QLoRA" },
+        { val: "7 Proj", lbl: "LoRA r=16" },
+        { val: "6 Styles", lbl: "Humor SFT" },
       ],
       oneLiner:
-        "Analyzed 11,210 official daily passenger records (2021–2024) across 5 Hong Kong land border checkpoints for post-reopening demand modeling and decision-tree reporting.",
+        "End-to-end multimodal fine-tuning of Qwen2-VL-7B-Instruct combining 4-bit NF4 QLoRA, CLIP K-Means template splitting, a multi-signal HumorScorer, and a Gradio HF Spaces trainer.",
       abstract:
-        "Relevant to Hong Kong public-sector surveillance & capacity planning: tracks daily arrivals and departures by population group (HK Residents, Mainland Visitors, Other Visitors) across Lo Wu, Heung Yuen Wai, Lok Ma Chau, Man Kam To, and Shenzhen Bay.",
+        "Fine-tunes Qwen/Qwen2-VL-7B-Instruct to generate witty, style-controlled meme captions rather than literal image descriptions. Prevents meme-template leakage via CLIP (ViT-B/32) + K-Means (k=30) stratified splits, integrates a 4-signal HumorScorer into SFT, evaluates across 5 automatic pillars, and ships profiles for L40, RTX 4060 8 GB, and Hugging Face Spaces.",
       tabs: [
         {
-          label: "Findings",
-          code: `Dataset      : 11,210 daily records (2021-01-01 to 2024-01-12)
-Checkpoints  : Lo Wu · Heung Yuen Wai · Lok Ma Chau · Man Kam To · SZ Bay
-Segments     : HK Residents · Mainland Visitors · Other Visitors
-Active Fit   : Total > 5,090 (filters pandemic closure zeros)
-Lo Wu Trend  : +76.12 passengers/day departure slope`,
+          label: "QLoRA",
+          code: `Base Model   : Qwen/Qwen2-VL-7B-Instruct (NF4 4-bit + double quant)
+Compute      : bf16 · paged_adamw_8bit · gradient checkpointing
+LoRA Config  : r=16 · alpha=32 · dropout=0.05
+Projections  : q/k/v/o_proj + gate/up/down_proj (all 7 linear layers)
+Vision Bound : min_pixels=256 · max_pixels=1280 (VRAM-controllable)`,
         },
         {
-          label: "Method",
-          code: `1. Consolidate per-checkpoint CSVs into master Excel & long-form CSV
-2. Separate zero-traffic pandemic closures from post-reopening regime
-3. Fit scikit-learn LinearRegression trends on active daily totals
-4. Summarize checkpoint behavior via Decision Tree PDF reports`,
+          label: "Humor SFT",
+          code: `Split Gate   : CLIP ViT-B/32 -> K-Means (k=30) -> 70/15/15 split
+HumorScorer  : SST-2 contrast + incongruity + meme formats + length
+Objective    : L = Standard SFT Loss + Humor Penalty
+Best Model   : metric_for_best_model = "humor_score"
+Styles (6)   : default · sarcastic · absurd · relatable · narrator · deadpan`,
         },
         {
-          label: "Stack",
-          code: `Tools : Python · pandas · NumPy · scikit-learn · matplotlib · Excel`,
+          label: "Profiles",
+          code: `L40 Server   : 5 epochs · bs=2 x grad_accum=8 (eff. 16) · bf16/tf32
+Local 8 GB   : 4 epochs · bs=1 x grad_accum=8 (eff. 8) · RTX 4060
+HF Spaces    : Gradio app + TimeLimitedTrainer + 20-step ckpt saves
+Eval Suite   : CLIP Sim · BLEU/ROUGE/METEOR · Distinct · GPT-2 PPL`,
         },
       ],
       methodology: [
-        "Cleaned and merged 11,210 official daily records across 5 Hong Kong land boundary control points.",
-        "Segmented population flows into HK Residents, Mainland Visitors, and Other Visitors.",
-        "Isolated active post-reopening regimes (Total > 5,090) so closure zeros would not distort trend slopes.",
-        "Delivered reproducible Jupyter notebook, master workbook, and decision-tree reports.",
+        "Clustered CLIP ViT-B/32 image embeddings via K-Means (k=30) into stratified 70/15/15 splits to prevent meme-template leakage across train, validation, and test sets.",
+        "Applied 4-bit NF4 QLoRA (r=16, alpha=32) across all 7 attention and SwiGLU MLP projections with bf16 compute, paged_adamw_8bit, and bounded vision resolution (256–1280 px).",
+        "Integrated a 4-signal HumorScorer (DistilBERT SST-2 sentiment contrast, image-text incongruity, meme-format regex, and length heuristics) into SFT loss and checkpoint selection.",
+        "Built 6-style creative decoding (T=0.9, top_p=0.9, top_k=50), a 5-pillar evaluation + grid-sweep suite, and a Gradio HF Spaces TimeLimitedTrainer with 20-step checkpointing.",
       ],
       metrics: [
-        { label: "Total Records", value: "11,210 Rows" },
-        { label: "Coverage", value: "2021-01 to 2024-01" },
-        { label: "Checkpoints", value: "5 HK Land Borders" },
-        { label: "Lo Wu Dep. Slope", value: "+76.12 pax/day" },
+        { label: "Backbone", value: "Qwen2-VL-7B (NF4)" },
+        { label: "LoRA Coverage", value: "7 Projections (r=16)" },
+        { label: "Split Strategy", value: "CLIP K-Means (k=30)" },
+        { label: "Deployment", value: "L40 · 8 GB · HF Spaces" },
       ],
-      stack: ["Python", "pandas", "scikit-learn", "Linear Regression", "Decision Trees", "Excel"],
+      stack: ["PyTorch", "Qwen2-VL-7B", "4-Bit QLoRA", "CLIP ViT-B/32", "PEFT", "Gradio", "HF Spaces", "TensorBoard"],
     },
     {
       id: "imbalanced-tabular-classification-pytorch",
@@ -346,6 +347,13 @@ Ops  : Flask REST · Docker Compose · pytest · GitHub Actions CI`,
   // Compact Additional Open-Source Repositories (keeps focus on top 5 while crediting breadth)
   moreRepos: [
     {
+      name: "hk-border-traffic-analytics",
+      title: "Hong Kong Cross-Border Mobility Analytics",
+      tag: "Public Data",
+      note: "11,210 official daily passenger records (2021–2024) across 5 HK land borders; regression & decision trees.",
+      url: "https://github.com/Lewis-Cheng/hk-border-traffic-analytics",
+    },
+    {
       name: "speaker-recognition-conformer-voxceleb",
       title: "600-Speaker Custom Conformer (VoxCeleb1)",
       tag: "Speech & DL",
@@ -424,10 +432,10 @@ Ops  : Flask REST · Docker Compose · pytest · GitHub Actions CI`,
       { label: "Frozen Base BERT", value: 107.12, pct: 97.85, color: "#CBD5E1" },
     ],
     domainMix: [
-      { label: "NLP & LLMs", value: 4, pct: 36.4, color: "#CA8A04" },
-      { label: "CV & 3D Vision", value: 3, pct: 27.3, color: "#6D28D9" },
-      { label: "ML & Quant", value: 3, pct: 27.3, color: "#2563EB" },
-      { label: "Speech & DL", value: 1, pct: 9.0, color: "#16A34A" },
+      { label: "NLP & LLMs", value: 4, pct: 33.3, color: "#CA8A04" },
+      { label: "CV, VLM & 3D", value: 4, pct: 33.3, color: "#6D28D9" },
+      { label: "ML & Quant", value: 3, pct: 25.0, color: "#2563EB" },
+      { label: "Speech & DL", value: 1, pct: 8.4, color: "#16A34A" },
     ],
   },
 

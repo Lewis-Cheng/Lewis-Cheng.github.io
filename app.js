@@ -564,7 +564,7 @@ function renderDonutCharts() {
   if (!wrap) return;
   const loraSegs = DATA.charts.loraParams.map((s) => ({ ...s, displayVal: `${s.value}M (${s.pct}%)` }));
   const domSegs = DATA.charts.domainMix.map((s) => ({ ...s, displayVal: `${s.value} ${s.value === 1 ? "repo" : "repos"} (${Math.round(s.pct)}%)` }));
-  wrap.innerHTML = buildDonutSvg(loraSegs, "2.15%", "LoRA Trainable") + buildDonutSvg(domSegs, "11", "Public ML Repos");
+  wrap.innerHTML = buildDonutSvg(loraSegs, "2.15%", "LoRA Trainable") + buildDonutSvg(domSegs, "12", "Public ML Repos");
 }
 
 // ---------- Hub-and-Spoke Architecture ----------
