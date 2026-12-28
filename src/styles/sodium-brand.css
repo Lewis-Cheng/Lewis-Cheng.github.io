@@ -9,8 +9,8 @@
 :root:not([data-theme="light"]) {
   color-scheme: dark;
 
-  --sd-font-display: "Archivo", "Inter", system-ui, sans-serif;
-  --sd-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sd-font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sd-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --sd-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --sd-bg: #141311;
@@ -51,8 +51,8 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --sd-font-display: "Archivo", "Inter", system-ui, sans-serif;
-  --sd-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sd-font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sd-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --sd-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --sd-bg: #F7F6F2;
@@ -151,33 +151,18 @@ a { color: inherit; }
 }
 .skip-link:focus { top: 14px; }
 
-/* Translucent Decorative Source-Code AST Graph Backdrop */
-.sd-code-bg {
+/* Full-Viewport Morphia-Inspired ASCII & Dithered Pixel-Matrix Backdrop */
+.sd-ascii-bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  color: var(--sd-muted-fg);
-  opacity: 0.19;
-  -webkit-mask-image: radial-gradient(ellipse 68% 76% at 50% 45%, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.72) 54%, #000 100%);
-  mask-image: radial-gradient(ellipse 68% 76% at 50% 45%, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.72) 54%, #000 100%);
 }
-:root[data-theme="light"] .sd-code-bg {
-  opacity: 0.14;
-}
-.sd-code-bg-svg {
-  width: 100%;
-  height: calc(100vh + 96px);
+.sd-ascii-bg-canvas {
   display: block;
-  will-change: transform;
-}
-@keyframes codePulse {
-  to { stroke-dashoffset: -48; }
-}
-.sd-code-pulse {
-  stroke-dasharray: 8 16;
-  animation: codePulse 3.6s linear infinite;
+  width: 100%;
+  height: 100%;
 }
 
 .sd-app-shell {
@@ -261,9 +246,11 @@ a { color: inherit; }
   color: var(--sd-muted-fg);
 }
 
-/* Override Sodium Navbar to sit flat with 1px Seam hairline */
+/* Override Sodium Navbar to sit flat with translucent blur + 1px Seam hairline */
 [data-slot="navbar"] {
-  background: var(--sd-bg);
+  background: color-mix(in srgb, var(--sd-bg) 86%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--sd-border);
 }
 [data-slot="navbar-name"] {
@@ -291,17 +278,16 @@ a { color: inherit; }
 }
 
 /* ==========================================================================
-   HERO (Asymmetric 2-Column Sodium Portfolio + Optical Drafting Stage)
+   HERO (Open Swiss-Helvetica Editorial Intro Over Full-Bleed ASCII Backdrop)
    ========================================================================== */
 .sd-hero {
-  padding-block: clamp(2.75rem, 5.5vw, 4.75rem) clamp(2.5rem, 4.5vw, 3.75rem);
+  position: relative;
+  padding-block: clamp(3.5rem, 7vw, 6rem) 0;
 }
 
-.sd-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 4vw, 4rem);
+.sd-hero-intro {
+  max-width: 640px;
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
 }
 
 .sd-identity-row {
@@ -331,28 +317,28 @@ a { color: inherit; }
 
 .sd-hero-title {
   margin: 0;
-  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-size: clamp(2.5rem, 4.8vw, 3.85rem);
   font-weight: 700;
-  line-height: 1.03;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.036em;
   color: var(--sd-fg);
 }
 
 .sd-hero-role {
-  margin: 0.35rem 0 0;
+  margin: 0.4rem 0 0;
   font-family: var(--sd-font-display);
-  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
-  font-weight: 500;
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  font-weight: 400;
   color: var(--sd-muted-fg);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
 }
 
 .sd-hero-lead-short {
-  margin: 1.25rem 0 0;
-  max-width: 50ch;
+  margin: 1.4rem 0 0;
+  max-width: 52ch;
   color: var(--sd-muted-fg);
-  font-size: 0.96rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.62;
 }
 
 .sd-disciplines {
@@ -376,7 +362,7 @@ a { color: inherit; }
 }
 
 .sd-hero-actions {
-  margin-top: 1.75rem;
+  margin-top: 1.85rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -414,158 +400,6 @@ a { color: inherit; }
 .sd-email-inline a:hover {
   text-decoration: underline;
   text-underline-offset: 0.22em;
-}
-
-/* Signature Sodium Optical Drafting Stage (FIG. 01 + Crosshairs + Stepper) */
-.sd-stage {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  aspect-ratio: 3 / 2;
-  width: 100%;
-  min-height: 290px;
-  padding: 1.15rem 1.25rem;
-  border-radius: 14px;
-  background: var(--sd-surface);
-  border: 1px solid var(--sd-border);
-  overflow: hidden;
-  transition: transform 220ms cubic-bezier(0.32, 0.72, 0, 1);
-  transform-style: preserve-3d;
-}
-.sd-stage-top {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--sd-font-mono);
-  font-size: 0.78125rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--sd-muted-fg);
-}
-
-.sd-crosshair {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  font-family: var(--sd-font-mono);
-  font-size: 14px;
-  line-height: 1;
-  color: var(--sd-border-control);
-  pointer-events: none;
-  user-select: none;
-}
-.sd-crosshair-left { left: 0.85rem; }
-.sd-crosshair-right { right: 0.85rem; }
-
-/* Cooler Interactive Optical Source-Code Stage in Hero */
-.sd-code-stage {
-  background:
-    radial-gradient(ellipse 85% 65% at 85% 12%, color-mix(in srgb, var(--sd-amber) 11%, transparent), transparent 62%),
-    var(--sd-surface);
-}
-.sd-code-body {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 0.75rem 1.45rem;
-  font-family: var(--sd-font-mono);
-  font-size: clamp(0.78125rem, 1vw, 0.85rem);
-  line-height: 1.55;
-  overflow-x: auto;
-}
-.sd-code-line {
-  display: flex;
-  align-items: baseline;
-  gap: 0.85rem;
-  white-space: nowrap;
-  color: var(--sd-muted-fg);
-}
-.sd-code-line.is-accent {
-  color: var(--sd-fg);
-}
-.sd-code-line.is-accent code {
-  color: var(--sd-amber);
-}
-.sd-code-ln {
-  color: var(--sd-border-control);
-  user-select: none;
-  flex-shrink: 0;
-}
-@keyframes codeCaret {
-  0%, 49% { opacity: 0.9; }
-  50%, 100% { opacity: 0; }
-}
-.sd-code-cursor {
-  display: inline-block;
-  width: 7px;
-  height: 1.05em;
-  margin-left: 5px;
-  vertical-align: -2px;
-  background: var(--sd-amber);
-  animation: codeCaret 1.15s steps(1) infinite;
-}
-
-.sd-stage-bottom {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 0.35rem;
-}
-
-.sd-stage-inspect {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font-family: var(--sd-font);
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-  min-height: 44px;
-  text-decoration: none;
-}
-.sd-stage-inspect:hover {
-  color: var(--sd-amber);
-}
-
-.sd-stage-stepper {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-.sd-step-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--sd-muted-fg);
-  font-family: var(--sd-font-mono);
-  font-size: 0.78125rem;
-  font-weight: 500;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
-}
-.sd-step-btn:hover { color: var(--sd-fg); }
-.sd-step-btn.active {
-  border-color: var(--sd-fg);
-  color: var(--sd-fg);
-  background: color-mix(in srgb, var(--sd-fg) 8%, transparent);
 }
 
 /* 4-Column AnimatedNumber Metric Strip */
@@ -1257,8 +1091,6 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sd-code-pulse,
-  .sd-code-cursor,
   .mascot-companion.is-walking .mascot-img,
   .mascot-companion.facing-left.is-walking .mascot-img,
   .mascot-companion.is-idle .mascot-img,
@@ -1270,7 +1102,6 @@ a { color: inherit; }
    RESPONSIVE
    ========================================================================== */
 @media (max-width: 1024px) {
-  .sd-hero-grid,
   .sd-two-col,
   .sd-pinned-grid { grid-template-columns: 1fr; }
   .sd-spline-rail { display: none; }

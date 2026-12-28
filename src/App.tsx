@@ -9,7 +9,7 @@ import { MascotGuide } from "@/components/MascotGuide";
 import { ProjectDialog } from "@/components/ProjectDialog";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SceneSection } from "@/components/SceneSection";
-import { SourceCodeGraphBg } from "@/components/SourceCodeGraphBg";
+import { AsciiMatrixBackdrop } from "@/components/AsciiMatrixBackdrop";
 import { StackSection } from "@/components/StackSection";
 import { type PinnedProject } from "@/data/portfolioData";
 import { scrollSpy, scrollToSection } from "@/lib/sodium-scroll-spy";
@@ -62,8 +62,8 @@ export default function App() {
         Skip to main content
       </a>
 
-      {/* Translucent Decorative Source-Code AST Graph Backdrop */}
-      <SourceCodeGraphBg />
+      {/* Large Morphia-Inspired ASCII & Pixel-Matrix Generative Backdrop */}
+      <AsciiMatrixBackdrop />
 
       {/* Signature Sodium D-Line Scroll Spline */}
       <div className="sd-spline-rail" aria-hidden="true">
@@ -91,7 +91,7 @@ export default function App() {
         />
 
         <main id="main-content" tabIndex={-1}>
-          <HeroSection onOpenProject={setActiveProject} />
+          <HeroSection />
           <ProjectsSection onOpenProject={setActiveProject} />
           <SceneSection />
           <AboutSection />
