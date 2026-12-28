@@ -5,25 +5,22 @@ export function StackSection() {
   const { leftPillars, rightPillars, centerLayers } = PORTFOLIO_DATA.architecture;
 
   return (
-    <section className="section" id="architecture">
-      <div className="container">
-        <div className="section-header-split">
+    <section id="architecture" className="sd-section" aria-label="Technical stack">
+      <div className="sd-wrap">
+        <div className="sd-section-head">
           <div>
-            <span className="section-kicker">04 · Capabilities</span>
-            <h2 className="section-title">The stack.</h2>
+            <h2 className="sd-h2">Capabilities &amp; stack</h2>
+            <p className="sd-sub">Expand any technical pillar to inspect methods, validation protocols, and tooling.</p>
           </div>
-          <p className="section-subtitle">
-            Expand any domain pillar around the core stack to browse validation protocols, frameworks, and research methods.
-          </p>
         </div>
 
-        <div className="hub-grid">
+        <div className="sd-two-col">
           <Accordion defaultValue={[leftPillars[0].title]}>
             {leftPillars.map((p) => (
               <AccordionItem key={p.title} value={p.title}>
                 <AccordionTrigger>{p.title}</AccordionTrigger>
                 <AccordionPanel>
-                  <ul className="hub-list">
+                  <ul className="sd-stack-list">
                     {p.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -32,24 +29,13 @@ export function StackSection() {
               </AccordionItem>
             ))}
           </Accordion>
-
-          <div className="hub-center">
-            <div className="hub-emblem">Lewis Cheng · Core Stack</div>
-            <div className="hub-layers">
-              {centerLayers.map((layer) => (
-                <div key={layer.label} className={`hub-layer ${layer.tone}`}>
-                  {layer.label}
-                </div>
-              ))}
-            </div>
-          </div>
 
           <Accordion defaultValue={[rightPillars[0].title]}>
             {rightPillars.map((p) => (
               <AccordionItem key={p.title} value={p.title}>
                 <AccordionTrigger>{p.title}</AccordionTrigger>
                 <AccordionPanel>
-                  <ul className="hub-list">
+                  <ul className="sd-stack-list">
                     {p.items.map((item) => (
                       <li key={item}>{item}</li>
                     ))}
@@ -58,6 +44,18 @@ export function StackSection() {
               </AccordionItem>
             ))}
           </Accordion>
+        </div>
+
+        <div className="sd-cap-ledger">
+          <span className="sd-mono-label" style={{ display: "block", marginBottom: "0.75rem" }}>
+            Architecture layers
+          </span>
+          {centerLayers.map((layer, idx) => (
+            <div key={layer.label} className="sd-cap-row">
+              <strong>0{idx + 1} · {layer.label}</strong>
+              <span className="sd-mono-label">{idx === 0 ? "Applied" : idx === 4 ? "Foundation" : "Core"}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>

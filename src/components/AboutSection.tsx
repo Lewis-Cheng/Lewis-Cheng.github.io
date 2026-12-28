@@ -5,55 +5,45 @@ export function AboutSection() {
   const sd = PORTFOLIO_DATA.profile.selfDescription;
 
   return (
-    <section className="section section-ruled" id="about-profile">
-      <div className="container">
-        <div className="section-header-split">
+    <section id="about-profile" className="sd-section" aria-label="About and certifications">
+      <div className="sd-wrap">
+        <div className="sd-two-col">
           <div>
-            <span className="section-kicker">02 · Profile &amp; Credentials</span>
-            <h2 className="section-title">About &amp; certs.</h2>
-          </div>
-          <p className="section-subtitle">
-            Research philosophy grounded in honest validation, transparent failure diagnosis, and continuous technical upskilling.
-          </p>
-        </div>
-
-        <div className="about-spread">
-          <article className="about-prose">
-            <p className="self-desc-lead">{sd.lead}</p>
+            <h2 className="sd-h2" style={{ marginBottom: "1.25rem" }}>
+              About
+            </h2>
+            <p className="sd-bio-lead">{sd.lead}</p>
             {sd.paragraphs.map((p) => (
-              <p key={p} className="self-desc-p">
+              <p key={p} className="sd-bio-p">
                 {p}
               </p>
             ))}
-            <div className="self-desc-chips">
-              {sd.chips.map((c, idx) => (
-                <span
-                  key={c}
-                  className={`chip ${idx === 0 ? "chip-gold" : idx === 2 ? "chip-purple" : "chip-emerald"}`}
-                >
-                  {c}
-                </span>
+            <div className="sd-tag-line">
+              {sd.chips.map((c) => (
+                <span key={c}>{c}</span>
               ))}
             </div>
-          </article>
+          </div>
 
-          <article className="certs-ledger">
-            <div className="certs-heading-row">
-              <span className="certs-label">Verified Credentials</span>
-              <span className="chip chip-emerald">{PORTFOLIO_DATA.certifications.length} IBM Certs</span>
+          <div>
+            <div className="sd-ledger-head" style={{ marginBottom: "0.25rem" }}>
+              <h2 className="sd-h2" style={{ fontSize: "1.25rem" }}>
+                Certifications
+              </h2>
+              <span className="sd-mono-label">{PORTFOLIO_DATA.certifications.length} IBM / Coursera</span>
             </div>
-            <div className="hero-cert-list">
+            <div>
               {PORTFOLIO_DATA.certifications.map((c) => (
-                <div key={c.credentialId} className="hero-cert-item">
-                  <div className="hero-cert-main">
-                    <div className="hero-cert-name">{c.title}</div>
-                    <div className="hero-cert-meta">
-                      {c.issuer} · {c.date} · ID: {c.credentialId}
+                <div key={c.credentialId} className="sd-cert-item">
+                  <div style={{ minWidth: 0 }}>
+                    <div className="sd-cert-title">{c.title}</div>
+                    <div className="sd-cert-meta">
+                      {c.issuer} · {c.date} · {c.credentialId}
                     </div>
                   </div>
                   <CopyButton
                     text={c.credentialId}
-                    label="Copy ID"
+                    label="Copy"
                     copiedLabel="Copied"
                     aria-label={`Copy credential ID ${c.credentialId}`}
                     variant="outline"
@@ -62,7 +52,7 @@ export function AboutSection() {
                 </div>
               ))}
             </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>

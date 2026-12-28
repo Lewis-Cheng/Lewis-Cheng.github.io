@@ -22,14 +22,14 @@ interface DiagramLightboxProps {
 export function DiagramLightbox({ image, onClose }: DiagramLightboxProps) {
   return (
     <Dialog open={Boolean(image)} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent className="lightbox-dialog-shell">
+      <DialogContent className="sd-lightbox-dialog">
         {image && (
           <>
             <DialogHeader>
               <DialogTitle>Architecture Diagram</DialogTitle>
               <DialogDescription>{image.caption}</DialogDescription>
             </DialogHeader>
-            <div className="lightbox-stage">
+            <div className="sd-lightbox-stage">
               <img src={image.src} alt={image.alt} />
             </div>
             <DialogFooter>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Navbar } from "@/components/ui/navbar";
 import { AboutSection } from "@/components/AboutSection";
 import { BenchmarksSection } from "@/components/BenchmarksSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -7,27 +8,38 @@ import { DiagramLightbox, type LightboxImage } from "@/components/DiagramLightbo
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HeroSection } from "@/components/HeroSection";
 import { MascotGuide } from "@/components/MascotGuide";
-import { Navbar, type ThemeMode } from "@/components/Navbar";
 import { ProjectDialog } from "@/components/ProjectDialog";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { StackSection } from "@/components/StackSection";
-import { PORTFOLIO_DATA, type FlagshipProject } from "@/data/portfolioData";
+import { type FlagshipProject } from "@/data/portfolioData";
+import { scrollSpy, scrollToSection } from "@/lib/sodium-scroll-spy";
+
+const NAV_ITEMS = [
+  { id: "projects", label: "Work", href: "#projects" },
+  { id: "benchmarks", label: "Benchmarks", href: "#benchmarks" },
+  { id: "architecture", label: "Stack", href: "#architecture" },
+  { id: "experience", label: "Experience", href: "#experience" },
+  { id: "contact", label: "Contact", href: "#contact" },
+];
 
 export default function App() {
-  const [theme, setTheme] = useState<ThemeMode>("dark");
+  const [activeSection, setActiveSection] = useState("top");
   const [activeProject, setActiveProject] = useState<FlagshipProject | null>(null);
   const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
-  const [progress, setProgress] = useState(0);
+  const [scrollPct, setScrollPct] = useState(0);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-  }, [theme]);
+    return scrollSpy(
+      ["top", "projects", "about-profile", "benchmarks", "architecture", "experience", "contact"],
+      setActiveSection
+    );
+  }, []);
 
   useEffect(() => {
     function onScroll() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+      setScrollPct(max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0);
       setShowTop(window.scrollY > 520);
     }
     onScroll();
@@ -44,20 +56,34 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <div
-        className="scroll-progress"
-        style={{ transform: `scaleX(${progress.toFixed(4)})` }}
-        aria-hidden="true"
-      />
+
+      {/* Signature Sodium D-Line Scroll Spline */}
+      <div className="sd-spline-rail" aria-hidden="true">
+        <div className="sd-spline-fill" style={{ height: `${scrollPct.toFixed(1)}%` }}>
+          <span className="sd-spline-dot" />
+        </div>
+      </div>
 
       <div data-sd-shell="">
         <Navbar
-          theme={theme}
-          onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+          name="Lewis Cheng"
+          href="#top"
+          avatar={{ src: "assets/images/lewis-portrait.jpg", alt: "" }}
+          items={NAV_ITEMS}
+          current={activeSection}
+          onNavigate={(id) => {
+            setActiveSection(id);
+            scrollToSection(id);
+          }}
+          actions={[{ id: "cv", label: "CV ↗", href: "cv.html", variant: "outline" }]}
+          status={{ label: "Available for work", status: "success" }}
+          time={{ timeZone: "Asia/Hong_Kong", city: "Hong Kong" }}
+          theme={{ storageKey: "lewis-sodium-theme" }}
+          motion="pill"
         />
 
         <main id="main-content" tabIndex={-1}>
-          <HeroSection />
+          <HeroSection onOpenProject={setActiveProject} />
           <ProjectsSection
             onOpenProject={setActiveProject}
             onZoomDiagram={(src, alt, caption) => setLightboxImage({ src, alt, caption })}
@@ -68,101 +94,6 @@ export default function App() {
           <ExperienceSection />
           <ContactSection />
         </main>
-
-        <footer className="footer">
-          <div className="container">
-            <div className="footer-grid">
-              <div className="footer-col">
-                <h4 className="footer-col-title">Selected Work</h4>
-                <ul>
-                  <li>
-                    <a href="#projects">CityU 3D/4D Motion &amp; Watermarking</a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/Lewis-Cheng/kaggle_UMUD" target="_blank" rel="noopener noreferrer">
-                      Kaggle UMUD Ultrasound
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/Lewis-Cheng/meme-caption-ai" target="_blank" rel="noopener noreferrer">
-                      Meme Caption AI (Qwen2-VL)
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://github.com/Lewis-Cheng/imbalanced-tabular-classification-pytorch"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Rare-Event Tabular ML
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/Lewis-Cheng/finbert-lora-rag-sentiment" target="_blank" rel="noopener noreferrer">
-                      FinBERT LoRA &amp; RAG
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div className="footer-col">
-                <h4 className="footer-col-title">Navigate</h4>
-                <ul>
-                  <li>
-                    <a href="#projects">Work</a>
-                  </li>
-                  <li>
-                    <a href="#about-profile">About &amp; Certs</a>
-                  </li>
-                  <li>
-                    <a href="#benchmarks">Benchmarks</a>
-                  </li>
-                  <li>
-                    <a href="#experience">Experience</a>
-                  </li>
-                </ul>
-              </div>
-              <div className="footer-col">
-                <h4 className="footer-col-title">Credentials</h4>
-                <ul>
-                  <li>
-                    <a href="cv.html">Printable CV / PDF ↗</a>
-                  </li>
-                  <li>
-                    <a href="#about-profile">IBM AI Certifications (5)</a>
-                  </li>
-                  <li>
-                    <a href="#experience">BSc Data Science · CityU</a>
-                  </li>
-                </ul>
-              </div>
-              <div className="footer-col">
-                <h4 className="footer-col-title">Links</h4>
-                <ul>
-                  <li>
-                    <a href={PORTFOLIO_DATA.profile.github} target="_blank" rel="noopener noreferrer">
-                      GitHub ↗
-                    </a>
-                  </li>
-                  <li>
-                    <a href={PORTFOLIO_DATA.profile.linkedin} target="_blank" rel="noopener noreferrer">
-                      LinkedIn ↗
-                    </a>
-                  </li>
-                  <li>
-                    <a href={`mailto:${PORTFOLIO_DATA.profile.email}`}>{PORTFOLIO_DATA.profile.email}</a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="footer-bottom">
-              <span>&copy; {new Date().getFullYear()} Lewis Cheng (Cheng Cho Yu) · Built with React &amp; Sodium UI</span>
-              <a className="editorial-link" href="#top">
-                Back to top ↑
-              </a>
-            </div>
-          </div>
-        </footer>
       </div>
 
       <MascotGuide modalOpen={Boolean(activeProject || lightboxImage)} />

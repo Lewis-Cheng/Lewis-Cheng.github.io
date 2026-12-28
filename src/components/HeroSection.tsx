@@ -1,179 +1,189 @@
-import { useEffect, useRef } from "react";
-import { buttonAttrs } from "@/components/ui/button";
-import { PORTFOLIO_DATA } from "@/data/portfolioData";
+import { useState } from "react";
+import { AnimatedNumber } from "@/components/ui/animated-number";
+import { CopyButton } from "@/components/ui/copy-button";
+import { PORTFOLIO_DATA, type FlagshipProject } from "@/data/portfolioData";
+import { resetMediaTilt, tiltMedia } from "@/lib/sodium-media-link";
 
-export function HeroSection() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+interface HeroSectionProps {
+  onOpenProject: (project: FlagshipProject) => void;
+}
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+interface StageSlide {
+  id: string;
+  fig: string;
+  meta: string;
+  title: string;
+  src: string;
+  alt: string;
+  isLight: boolean;
+  isPortrait?: boolean;
+  projectId?: string;
+}
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const N = 100;
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    const pts = Array.from({ length: N }, (_, i) => {
-      const y = 1 - (i / (N - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const theta = golden * i;
-      const j = 0.9 + Math.sin(i * 9.31) * 0.12;
-      return {
-        x: Math.cos(theta) * r * j,
-        y: y * j,
-        z: Math.sin(theta) * r * j,
-        s: 1.6 + (i % 4) * 0.5,
-        tone: i % 4 === 0 ? "gold" : i % 3 === 0 ? "purple" : "amber",
-      };
-    });
+const STAGE_SLIDES: StageSlide[] = [
+  {
+    id: "portrait",
+    fig: "Fig. 01",
+    meta: "Portrait / Hong Kong",
+    title: "About Lewis",
+    src: "assets/images/lewis-portrait.jpg",
+    alt: "Portrait of Lewis Cheng by the riverside",
+    isLight: false,
+    isPortrait: true,
+  },
+  {
+    id: "motion",
+    fig: "Fig. 02",
+    meta: "3D Vision / 2025",
+    title: "3D/4D Motion & Watermarking",
+    src: "assets/pipelines/pipeline-01-cityu-3d-motion.svg",
+    alt: "3D/4D human motion recovery and digital watermarking pipeline",
+    isLight: true,
+    projectId: "cityu-3d-motion-watermarking",
+  },
+  {
+    id: "umud",
+    fig: "Fig. 03",
+    meta: "Biomedical CV / 2026",
+    title: "Ultrasound Muscle Architecture",
+    src: "assets/pipelines/pipeline-02-kaggle-umud.svg",
+    alt: "Biomedical ultrasound muscle architecture pipeline",
+    isLight: true,
+    projectId: "kaggle-umud",
+  },
+  {
+    id: "meme",
+    fig: "Fig. 04",
+    meta: "Multimodal VLM / 2026",
+    title: "Meme Caption AI (Qwen2-VL)",
+    src: "assets/pipelines/pipeline-03-meme-caption-ai.svg",
+    alt: "Humor-aware Qwen2-VL-7B 4-bit QLoRA pipeline",
+    isLight: true,
+    projectId: "meme-caption-ai",
+  },
+];
 
-    let w = 0;
-    let h = 0;
-    let angle = 0;
-    let mx = 0;
-    let my = 0;
-    let raf = 0;
+const METRICS = [
+  { value: 12, label: "Public ML repositories", suffix: "" },
+  { value: 5, label: "Verified IBM AI certs", suffix: "" },
+  { value: 98, label: "LoRA param reduction", suffix: "%" },
+  { value: 5, label: "Flagship case studies", suffix: "" },
+];
 
-    function resize() {
-      if (!canvas?.parentElement) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      w = Math.max(320, rect.width);
-      h = Math.max(420, rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx?.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
+export function HeroSection({ onOpenProject }: HeroSectionProps) {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const current = STAGE_SLIDES[activeIdx];
 
-    function onMove(e: PointerEvent) {
-      mx = (e.clientX / window.innerWidth - 0.5) * 0.42;
-      my = (e.clientY / window.innerHeight - 0.5) * 0.28;
-    }
-
-    resize();
-    window.addEventListener("resize", resize);
-    window.addEventListener("pointermove", onMove, { passive: true });
-
-    function frame() {
-      if (!ctx) return;
-      ctx.clearRect(0, 0, w, h);
-      const cosY = Math.cos(angle + mx);
-      const sinY = Math.sin(angle + mx);
-      const cosX = Math.cos(0.24 + my);
-      const sinX = Math.sin(0.24 + my);
-      const cx = w * 0.76;
-      const cy = h * 0.5;
-      const scale = Math.min(w, h) * 0.54;
-      const fov = 3.2;
-
-      const proj = pts.map((p) => {
-        const x1 = p.x * cosY - p.z * sinY;
-        const z1 = p.x * sinY + p.z * cosY;
-        const y2 = p.y * cosX - z1 * sinX;
-        const z2 = p.y * sinX + z1 * cosX;
-        const persp = fov / (fov + z2 + 1.1);
-        return { sx: cx + x1 * scale * persp, sy: cy + y2 * scale * persp, z: z2, s: p.s * persp, tone: p.tone };
-      });
-
-      ctx.lineWidth = 0.75;
-      for (let i = 0; i < proj.length; i += 3) {
-        const a = proj[i];
-        for (let j = i + 1; j < Math.min(i + 8, proj.length); j++) {
-          const b = proj[j];
-          const d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-          if (d < 98) {
-            ctx.strokeStyle = `rgba(202, 138, 4, ${((1 - d / 98) * 0.24).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.sx, a.sy);
-            ctx.lineTo(b.sx, b.sy);
-            ctx.stroke();
-          }
-        }
-      }
-
-      for (const p of proj) {
-        const alpha = Math.max(0.22, Math.min(0.68, (1.4 - p.z) * 0.36));
-        const rgb = p.tone === "gold" ? "218, 165, 32" : p.tone === "purple" ? "168, 85, 247" : "202, 138, 4";
-        ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(p.sx, p.sy, p.s * 1.2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      if (!reducedMotion) {
-        angle += 0.0016;
-        raf = requestAnimationFrame(frame);
+  function handleInspect() {
+    if (current.projectId) {
+      const found = PORTFOLIO_DATA.flagshipProjects.find((p) => p.id === current.projectId);
+      if (found) {
+        onOpenProject(found);
+        return;
       }
     }
-
-    frame();
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, []);
+    document.getElementById("about-profile")?.scrollIntoView({ behavior: "smooth" });
+  }
 
   return (
-    <section className="hero" id="top">
-      <div className="hero-stage">
-        <img
-          className="hero-env-bg"
-          src="assets/images/hero-environment.jpg"
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          decoding="async"
-        />
-        <canvas ref={canvasRef} className="hero-canvas" aria-hidden="true" />
+    <section id="top" className="sd-hero" aria-label="Introduction">
+      <div className="sd-wrap">
+        <div className="sd-hero-grid">
+          <div>
+            <h1 className="sd-hero-title">Lewis Cheng</h1>
+            <p className="sd-hero-role">Data Science &amp; 3D AI Engineer in Hong Kong</p>
 
-        <div className="hero-portrait-wrap">
-          <img
-            className="hero-portrait-img"
-            src="assets/images/lewis-portrait.jpg"
-            alt="Portrait of Lewis Cheng by the riverside"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-
-        <div className="hero-vignette" aria-hidden="true" />
-
-        <div className="container hero-container">
-          <div className="hero-copy">
-            <div className="hero-eyebrow">
-              <span className="hero-rule" aria-hidden="true" />
-              <span>Lewis Cheng — Applied AI &amp; Data Science Portfolio</span>
+            <div className="sd-hero-bio">
+              <p>
+                CityU Data Science graduate (Top 10% Capstone) and Undergraduate Research Assistant building reproducible pipelines for medical imaging, 3D/4D motion recovery, and applied language models.
+              </p>
+              <p>
+                Every system prioritizes leak-free validation, honest baselines, and clear failure diagnosis over headline metrics.
+              </p>
             </div>
 
-            <h1 className="hero-display">
-              <span className="hero-line">Data Science</span>
-              <span className="hero-plus" aria-hidden="true">+</span>
-              <span className="hero-line hero-line-gold">3D &amp; AI Systems</span>
-            </h1>
+            <ul className="sd-disciplines" aria-label="Core disciplines">
+              <li>3D &amp; 4D Vision</li>
+              <li>Biomedical CV</li>
+              <li>Multimodal AI</li>
+            </ul>
 
-            <p className="hero-lead">
-              For medical, public-health, and applied-AI engineering teams in Hong Kong. Every system is built with leak-free validation, honest baselines, and reproducible pipelines—from 3D/4D motion recovery and ultrasound geometry to Qwen2-VL QLoRA and Weaviate RAG.
-            </p>
+            <div className="sd-hero-actions">
+              <a href="#projects" className="sd-pill-cta">
+                <span>View work</span>
+                <span aria-hidden="true">↓</span>
+              </a>
 
-            <div className="hero-actions">
-              <a href="#projects" className="hero-cta-link" {...buttonAttrs("primary", "lg")}>
-                Explore Selected Work ↓
-              </a>
-            </div>
-
-            <div className="hero-inline-links" aria-label="Secondary links">
-              <a href="cv.html">Printable CV (PDF) ↗</a>
-              <a href={PORTFOLIO_DATA.profile.github} target="_blank" rel="noopener noreferrer">
-                GitHub ↗
-              </a>
-              <a href={PORTFOLIO_DATA.profile.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn ↗
-              </a>
-              <a href={`mailto:${PORTFOLIO_DATA.profile.email}`}>{PORTFOLIO_DATA.profile.email}</a>
+              <span className="sd-email-inline">
+                <a href={`mailto:${PORTFOLIO_DATA.profile.email}`}>{PORTFOLIO_DATA.profile.email}</a>
+                <CopyButton
+                  text={PORTFOLIO_DATA.profile.email}
+                  aria-label="Copy email address"
+                  variant="ghost"
+                  size="icon"
+                />
+              </span>
             </div>
           </div>
+
+          <div
+            className={`sd-stage${current.isLight ? " sd-stage-light" : ""}`}
+            role="group"
+            aria-label="Featured work preview"
+            onPointerMove={tiltMedia}
+            onPointerLeave={resetMediaTilt}
+            onPointerCancel={resetMediaTilt}
+          >
+            <div className="sd-stage-top">
+              <span>{current.fig}</span>
+              <span>{current.meta}</span>
+            </div>
+
+            <span className="sd-crosshair sd-crosshair-left" aria-hidden="true">+</span>
+            <span className="sd-crosshair sd-crosshair-right" aria-hidden="true">+</span>
+
+            <div className="sd-stage-media">
+              <img
+                src={current.src}
+                alt={current.alt}
+                className={current.isPortrait ? "is-portrait" : undefined}
+              />
+            </div>
+
+            <div className="sd-stage-bottom">
+              <button type="button" className="sd-stage-inspect" onClick={handleInspect}>
+                <span>{current.title}</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+
+              <div className="sd-stage-stepper" role="tablist" aria-label="Select featured plate">
+                {STAGE_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={idx === activeIdx}
+                    aria-label={slide.title}
+                    className={`sd-step-btn${idx === activeIdx ? " active" : ""}`}
+                    onClick={() => setActiveIdx(idx)}
+                  >
+                    0{idx + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="sd-metrics-strip" aria-label="Portfolio summary metrics">
+          {METRICS.map((m) => (
+            <div key={m.label} className="sd-metric-cell">
+              <div className="sd-metric-num">
+                <AnimatedNumber value={m.value} label={m.label} suffix={m.suffix} />
+              </div>
+              <div className="sd-metric-lbl">{m.label}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button, buttonAttrs } from "@/components/ui/button";
 import {
   Dialog,
@@ -18,53 +19,91 @@ interface ProjectDialogProps {
 }
 
 export function ProjectDialog({ project, onClose, onZoomDiagram }: ProjectDialogProps) {
+  const [mediaView, setMediaView] = useState<"pipeline" | "empirical">("pipeline");
+
+  const activeSrc =
+    project && mediaView === "empirical" && project.empiricalSrc
+      ? project.empiricalSrc
+      : project?.pipelineSrc ?? "";
+  const activeAlt =
+    project && mediaView === "empirical" && project.empiricalAlt
+      ? project.empiricalAlt
+      : project?.pipelineAlt ?? "";
+  const activeCaption =
+    project && mediaView === "empirical" && project.empiricalCaption
+      ? project.empiricalCaption
+      : project?.pipelineCaption ?? "";
+
   return (
-    <Dialog open={Boolean(project)} onOpenChange={(open) => { if (!open) onClose(); }}>
-      <DialogContent className="case-dialog">
+    <Dialog
+      open={Boolean(project)}
+      onOpenChange={(open) => {
+        if (!open) {
+          setMediaView("pipeline");
+          onClose();
+        }
+      }}
+    >
+      <DialogContent className="sd-case-dialog">
         {project && (
           <>
             <DialogHeader>
-              <span className={`chip ${project.badgeTone}`}>
-                {project.badge} · {project.year}
+              <span className="sd-mono-label">
+                {project.badge} / {project.year}
               </span>
               <DialogTitle>{project.title}</DialogTitle>
               <DialogDescription>{project.abstract}</DialogDescription>
             </DialogHeader>
 
-            {project.pipelineSrc && (
-              <figure className="modal-diagram">
-                <img
-                  src={project.pipelineSrc}
-                  alt={project.pipelineAlt}
-                  onClick={() => onZoomDiagram(project.pipelineSrc, project.pipelineAlt, project.pipelineCaption)}
-                />
-                <figcaption>
-                  <span>{project.pipelineCaption}</span>
+            <figure className="sd-dialog-figure">
+              <img
+                src={activeSrc}
+                alt={activeAlt}
+                onClick={() => onZoomDiagram(activeSrc, activeAlt, activeCaption)}
+              />
+              <figcaption>
+                <span>{activeCaption}</span>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  {project.empiricalSrc && (
+                    <Tabs
+                      value={mediaView}
+                      onValueChange={(v) => setMediaView(v === "empirical" ? "empirical" : "pipeline")}
+                    >
+                      <TabsList variant="segmented" aria-label="Diagram view">
+                        <TabsTab value="pipeline">Pipeline</TabsTab>
+                        <TabsTab value="empirical">Empirical</TabsTab>
+                      </TabsList>
+                      <TabsPanel value="pipeline" hidden />
+                      <TabsPanel value="empirical" hidden />
+                    </Tabs>
+                  )}
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => onZoomDiagram(project.pipelineSrc, project.pipelineAlt, project.pipelineCaption)}
+                    onClick={() => onZoomDiagram(activeSrc, activeAlt, activeCaption)}
                   >
-                    ⤢ Zoom
+                    Zoom
                   </Button>
-                </figcaption>
-              </figure>
-            )}
+                </div>
+              </figcaption>
+            </figure>
 
-            <div className="modal-metrics">
+            <div className="sd-dialog-metrics">
               {project.metrics.map((m) => (
-                <div key={m.label} className="modal-metric">
-                  <div className="modal-metric-val">{m.value}</div>
-                  <div className="modal-metric-label">{m.label}</div>
+                <div key={m.label} className="sd-dialog-metric">
+                  <div className="sd-dialog-metric-val">{m.value}</div>
+                  <div className="sd-dialog-metric-lbl">{m.label}</div>
                 </div>
               ))}
             </div>
 
             {project.tabs.length > 0 && (
               <>
-                <div className="modal-sub">Technical Specifications</div>
+                <p className="sd-mono-label" style={{ margin: "1.25rem 0 0.5rem" }}>
+                  Specifications
+                </p>
                 <Tabs defaultValue={project.tabs[0].label}>
-                  <TabsList variant="underline" aria-label={`Technical specs for ${project.title}`}>
+                  <TabsList variant="underline" aria-label={`Specifications for ${project.title}`}>
                     {project.tabs.map((t) => (
                       <TabsTab key={t.label} value={t.label}>
                         {t.label}
@@ -73,26 +112,25 @@ export function ProjectDialog({ project, onClose, onZoomDiagram }: ProjectDialog
                   </TabsList>
                   {project.tabs.map((t) => (
                     <TabsPanel key={t.label} value={t.label}>
-                      <pre className="panel-code">{t.code}</pre>
+                      <pre className="sd-pre">{t.code}</pre>
                     </TabsPanel>
                   ))}
                 </Tabs>
               </>
             )}
 
-            <div className="modal-sub">Architecture &amp; Methodology</div>
-            <ul className="modal-list">
+            <p className="sd-mono-label" style={{ margin: "1.25rem 0 0.5rem" }}>
+              Methodology
+            </p>
+            <ul className="sd-stack-list">
               {project.methodology.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ul>
 
-            <div className="modal-sub">Technologies</div>
-            <div className="tag-row">
+            <div className="sd-tag-line">
               {project.stack.map((tech) => (
-                <span key={tech} className="tag-mono">
-                  {tech}
-                </span>
+                <span key={tech}>{tech}</span>
               ))}
             </div>
 

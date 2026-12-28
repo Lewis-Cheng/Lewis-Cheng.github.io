@@ -1,56 +1,76 @@
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineDescription,
+  TimelineItem,
+  TimelineMarker,
+  TimelineTime,
+  TimelineTitle,
+} from "@/components/ui/timeline";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 
 export function ExperienceSection() {
   return (
-    <section className="section section-surface" id="experience">
-      <div className="container">
-        <div className="section-header-split">
+    <section id="experience" className="sd-section" aria-label="Experience and education">
+      <div className="sd-wrap">
+        <div className="sd-two-col">
           <div>
-            <span className="section-kicker">05 · Background</span>
-            <h2 className="section-title">Background &amp; roles.</h2>
+            <h2 className="sd-h2" style={{ marginBottom: "1.75rem" }}>
+              Experience
+            </h2>
+            <Timeline orientation="vertical">
+              {PORTFOLIO_DATA.experience.map((ex, i) => {
+                const isCurrent = i === 0;
+                const isLast = i === PORTFOLIO_DATA.experience.length - 1;
+                return (
+                  <TimelineItem key={ex.role} status={isCurrent ? "current" : "complete"}>
+                    <TimelineMarker />
+                    {!isLast && <TimelineConnector />}
+                    <TimelineTime>{ex.period}</TimelineTime>
+                    <TimelineTitle>{ex.role}</TimelineTitle>
+                    <TimelineDescription>
+                      <div style={{ fontWeight: 500, color: "var(--sd-fg)", marginBottom: "0.35rem" }}>
+                        {ex.organization}
+                        {ex.localName ? ` · ${ex.localName}` : ""} · {ex.location}
+                      </div>
+                      <div>{ex.description}</div>
+                      <div className="sd-tag-line">
+                        {ex.skills.map((s) => (
+                          <span key={s}>{s}</span>
+                        ))}
+                      </div>
+                    </TimelineDescription>
+                  </TimelineItem>
+                );
+              })}
+            </Timeline>
           </div>
-          <p className="section-subtitle">
-            CityU Data Science training paired with supervised AI research and digital analytics experience.
-          </p>
-        </div>
 
-        <div className="cv-grid">
           <div>
-            <h3 className="cv-heading">Education</h3>
+            <h2 className="sd-h2" style={{ marginBottom: "1.75rem" }}>
+              Education
+            </h2>
             {PORTFOLIO_DATA.education.map((e) => (
-              <article key={e.degree} className="edu-item">
-                <div className="cert-top">
-                  <span className="chip chip-gold">{e.period}</span>
-                  <span className="cert-id">{e.location}</span>
+              <article key={e.degree} className="sd-edu-card">
+                <div className="sd-mono-label">
+                  {e.period} · {e.location}
                 </div>
-                <h4 className="edu-degree">{e.degree}</h4>
-                <div className="edu-school">{e.institution}</div>
-                <p className="exp-desc">{e.details}</p>
+                <h3>{e.degree}</h3>
+                <div className="sd-edu-school">{e.institution}</div>
+                <p className="sd-bio-p" style={{ margin: 0 }}>
+                  {e.details}
+                </p>
               </article>
             ))}
-          </div>
 
-          <div>
-            <h3 className="cv-heading">Research &amp; Work Experience</h3>
-            {PORTFOLIO_DATA.experience.map((ex) => (
-              <article key={ex.role} className="exp-row">
-                <div className="exp-row-top">
-                  <h4 className="exp-role">{ex.role}</h4>
-                  <span className="exp-period">{ex.period}</span>
-                </div>
-                <div className="exp-org">
-                  {ex.organization}
-                  {ex.localName ? ` · ${ex.localName}` : ""} · {ex.type} · {ex.location}
-                </div>
-                <p className="exp-desc">{ex.description}</p>
-                <div className="tag-row">
-                  {ex.skills.map((s) => (
-                    <span key={s} className="tag-mono">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </article>
+            <span className="sd-mono-label" style={{ display: "block", marginBottom: "0.6rem" }}>
+              Target focus
+            </span>
+            {PORTFOLIO_DATA.profile.targetRoles.map((r) => (
+              <div key={r} className="sd-cap-row">
+                <strong>{r}</strong>
+                <span className="sd-mono-label">Hong Kong</span>
+              </div>
             ))}
           </div>
         </div>

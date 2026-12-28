@@ -10,7 +10,6 @@ interface CvDataset {
   values: number[];
   mean: number;
   sd: number;
-  color: string;
 }
 
 function CvSubplot({
@@ -18,12 +17,14 @@ function CvSubplot({
   yMin,
   yMax,
   shortName,
+  barColor,
   onSelect,
 }: {
   ds: CvDataset;
   yMin: number;
   yMax: number;
   shortName: string;
+  barColor: string;
   onSelect: (text: string) => void;
 }) {
   const W = 240;
@@ -41,20 +42,20 @@ function CvSubplot({
   const slotW = plotW / ds.folds.length;
 
   return (
-    <div className="cv-subplot">
-      <div className="cv-subplot-head">
-        <span className="cv-subplot-title">{ds.title}</span>
-        <span className="cv-subplot-stat">
+    <div className="sd-cv-card">
+      <div className="sd-cv-head">
+        <span className="sd-cv-title">{ds.title}</span>
+        <span className="sd-cv-stat">
           {ds.mean.toFixed(2)}% ± {ds.sd.toFixed(2)}%
         </span>
       </div>
-      <svg className="svg-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${ds.title} 5-fold bar chart`}>
+      <svg className="sd-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${ds.title} 5-fold bar chart`}>
         {ticks.map((t) => {
           const y = yOf(t);
           return (
             <g key={t}>
-              <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--chart-grid)" strokeDasharray="2 3" />
-              <text x={padL - 5} y={y + 3.5} textAnchor="end" fill="var(--sd-muted-fg)" fontFamily="JetBrains Mono, monospace" fontSize="9">
+              <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--sd-border)" strokeDasharray="2 3" />
+              <text x={padL - 5} y={y + 3.5} textAnchor="end" fill="var(--sd-muted-fg)" fontFamily="IBM Plex Mono, monospace" fontSize="9">
                 {t}%
               </text>
             </g>
@@ -65,10 +66,10 @@ function CvSubplot({
           y={yOf(ds.mean + ds.sd)}
           width={plotW}
           height={Math.max(2, yOf(ds.mean - ds.sd) - yOf(ds.mean + ds.sd))}
-          fill={ds.color}
-          opacity="0.18"
+          fill={barColor}
+          opacity="0.14"
         />
-        <line x1={padL} y1={yOf(ds.mean)} x2={W - padR} y2={yOf(ds.mean)} stroke={ds.color} strokeWidth="1.5" strokeDasharray="4 3" />
+        <line x1={padL} y1={yOf(ds.mean)} x2={W - padR} y2={yOf(ds.mean)} stroke={barColor} strokeWidth="1.5" strokeDasharray="4 3" />
         {ds.values.map((v, i) => {
           const bx = padL + slotW * i + (slotW - 22) / 2;
           const by = yOf(v);
@@ -83,11 +84,11 @@ function CvSubplot({
               onPointerEnter={() => onSelect(msg)}
               onClick={() => onSelect(msg)}
             >
-              <rect x={bx} y={by} width="22" height={bh} rx="3" fill={ds.color} opacity="0.92" />
-              <text x={bx + 11} y={by - 4} textAnchor="middle" fill="var(--chart-text)" fontFamily="JetBrains Mono, monospace" fontSize="8.2" fontWeight="600">
+              <rect x={bx} y={by} width="22" height={bh} rx="2" fill={barColor} opacity="0.9" />
+              <text x={bx + 11} y={by - 4} textAnchor="middle" fill="var(--sd-fg)" fontFamily="IBM Plex Mono, monospace" fontSize="8.2" fontWeight="500">
                 {v.toFixed(1)}
               </text>
-              <text x={bx + 11} y={H - 10} textAnchor="middle" fill="var(--chart-sub)" fontFamily="Inter, sans-serif" fontSize="10" fontWeight="600">
+              <text x={bx + 11} y={H - 10} textAnchor="middle" fill="var(--sd-muted-fg)" fontFamily="IBM Plex Mono, monospace" fontSize="10">
                 {ds.folds[i]}
               </text>
             </g>
@@ -112,10 +113,10 @@ function Donut({
   let offset = 0;
 
   return (
-    <div className="donut-block">
-      <div className="donut-svg-wrap">
+    <div className="sd-donut-card">
+      <div className="sd-donut-wrap">
         <svg viewBox="0 0 168 168" style={{ transform: "rotate(-90deg)" }} role="img" aria-label={`${centerSub} donut chart`}>
-          <circle cx="84" cy="84" r={r} fill="none" stroke="var(--chart-grid)" strokeWidth="20" />
+          <circle cx="84" cy="84" r={r} fill="none" stroke="var(--sd-border)" strokeWidth="18" />
           {segments.map((s) => {
             const len = (s.pct / 100) * circ;
             const dashOffset = -offset;
@@ -128,26 +129,26 @@ function Donut({
                 r={r}
                 fill="none"
                 stroke={s.color}
-                strokeWidth="20"
+                strokeWidth="18"
                 strokeDasharray={`${len.toFixed(2)} ${(circ - len).toFixed(2)}`}
                 strokeDashoffset={dashOffset.toFixed(2)}
               />
             );
           })}
         </svg>
-        <div className="donut-center">
-          <div className="donut-center-big">{centerBig}</div>
-          <div className="donut-center-sub">{centerSub}</div>
+        <div className="sd-donut-center">
+          <div className="sd-donut-big">{centerBig}</div>
+          <div className="sd-donut-sub">{centerSub}</div>
         </div>
       </div>
-      <div className="donut-legend">
+      <div className="sd-donut-legend">
         {segments.map((s) => (
-          <div key={s.label} className="donut-leg-row">
-            <span className="legend-item">
-              <span className="legend-swatch" style={{ background: s.color }} />
+          <div key={s.label} className="sd-donut-row">
+            <span className="sd-legend-item">
+              <span className="sd-swatch" style={{ background: s.color }} />
               {s.label}
             </span>
-            <span className="donut-leg-val">{s.displayVal}</span>
+            <span className="sd-donut-val">{s.displayVal}</span>
           </div>
         ))}
       </div>
@@ -172,95 +173,100 @@ export function BenchmarksSection() {
   const plotH = H - padT - padB;
   const yOf = (v: number) => padT + ((100 - v) / 15) * plotH;
 
-  const loraSegs = PORTFOLIO_DATA.charts.loraParams.map((s) => ({
-    ...s,
-    displayVal: `${s.value}M (${s.pct}%)`,
-  }));
-  const domainSegs = PORTFOLIO_DATA.charts.domainMix.map((s) => ({
-    ...s,
+  // Sodium monochrome + single D-Line amber accent chart palette
+  const loraSegs = [
+    { label: "Trainable LoRA", pct: 2.15, color: "var(--sd-amber)", displayVal: "2.36M (2.15%)" },
+    { label: "Frozen Base BERT", pct: 97.85, color: "var(--sd-muted-fg)", displayVal: "107.12M (97.85%)" },
+  ];
+  const domColors = ["var(--sd-amber)", "var(--sd-fg)", "var(--sd-muted-fg)", "#5C5850"];
+  const domainSegs = PORTFOLIO_DATA.charts.domainMix.map((s, i) => ({
+    label: s.label,
+    pct: s.pct,
+    color: domColors[i % domColors.length],
     displayVal: `${s.value} ${s.value === 1 ? "repo" : "repos"} (${Math.round(s.pct)}%)`,
   }));
 
   return (
-    <section className="section section-surface" id="benchmarks">
-      <div className="container">
-        <div className="section-header-split">
+    <section id="benchmarks" className="sd-section" aria-label="Benchmarks">
+      <div className="sd-wrap">
+        <div className="sd-section-head">
           <div>
-            <span className="section-kicker">03 · Empirical Evidence</span>
-            <h2 className="section-title">Benchmarks.</h2>
+            <h2 className="sd-h2">Benchmarks</h2>
+            <p className="sd-sub">
+              Reported with dataset context, sample standard deviations, and honest baseline references.
+            </p>
           </div>
-          <p className="section-subtitle">
-            Reported transparently with dataset context, sample standard deviations, and baseline references—never mixing unrelated tasks on one curve.
-          </p>
+          <div id="bench-switcher">
+            <SegmentedControl<BenchKey>
+              aria-label="Benchmark dimension"
+              value={benchKey}
+              onValueChange={(v) => { if (v) setBenchKey(v); }}
+              size="sm"
+            >
+              <SegmentedControlItem value="accuracy">Task scores</SegmentedControlItem>
+              <SegmentedControlItem value="efficiency">LoRA footprint</SegmentedControlItem>
+              <SegmentedControlItem value="scale">Corpus scale</SegmentedControlItem>
+            </SegmentedControl>
+          </div>
         </div>
 
-        <div className="graphs-dashboard">
-          <div className="panel graph-card-full">
-            <div className="graph-head">
+        <div className="sd-bench-grid">
+          <div className="sd-panel sd-panel-full">
+            <div className="sd-panel-head">
               <div>
-                <h3 className="graph-title">Benchmark Explorer</h3>
-                <p className="graph-sub">Switch between qualified task scores, LoRA footprint &amp; serving telemetry, and dataset scale.</p>
-              </div>
-              <div id="bench-switcher">
-                <SegmentedControl<BenchKey>
-                  aria-label="Benchmark dimension"
-                  value={benchKey}
-                  onValueChange={(v) => { if (v) setBenchKey(v); }}
-                  size="sm"
-                >
-                  <SegmentedControlItem value="accuracy">Task Scores</SegmentedControlItem>
-                  <SegmentedControlItem value="efficiency">LoRA Footprint</SegmentedControlItem>
-                  <SegmentedControlItem value="scale">Corpus Scale</SegmentedControlItem>
-                </SegmentedControl>
+                <h3 className="sd-panel-title">Evaluation comparison</h3>
+                <p className="sd-panel-sub">Separate benchmarks kept clearly distinct — never mixed on one curve.</p>
               </div>
             </div>
-
-            <div className="bench-bars">
+            <div className="sd-bench-list">
               {ds.items.map((item) => {
-                const pct = Math.max(5, Math.min(100, (item.value / ds.max) * 100));
+                const pct = Math.max(4, Math.min(100, (item.value / ds.max) * 100));
                 return (
-                  <div key={item.label} className="bench-row">
-                    <div className="bench-name">{item.label}</div>
-                    <div className="bench-track">
-                      <div className={`bench-fill${item.highlight ? " highlight" : ""}`} style={{ width: `${pct.toFixed(1)}%` }} />
+                  <div key={item.label} className="sd-bench-row">
+                    <span className="sd-bench-name">{item.label}</span>
+                    <div className="sd-bench-track">
+                      <div
+                        className={`sd-bench-fill${item.highlight ? " is-amber" : ""}`}
+                        style={{ width: `${pct.toFixed(1)}%` }}
+                      />
                     </div>
-                    <div className="bench-val">{item.display}</div>
+                    <span className="sd-bench-val">{item.display}</span>
                   </div>
                 );
               })}
             </div>
-            <p className="graph-note">{ds.note}</p>
+            <p className="sd-bench-note">{ds.note}</p>
           </div>
 
-          <div className="panel">
-            <div className="graph-head">
+          <div className="sd-panel">
+            <div className="sd-panel-head">
               <div>
-                <h3 className="graph-title">FinBERT LoRA Per-Class Scores</h3>
-                <p className="graph-sub">Custom expanded tech-sentiment test split (n = 995; PhraseBank ref: 85.0%). Serving: 16.91 QPS.</p>
+                <h3 className="sd-panel-title">FinBERT LoRA per-class scores</h3>
+                <p className="sd-panel-sub">Custom tech-sentiment test split (n = 995; PhraseBank ref: 85.0%).</p>
               </div>
-              <div className="legend-row">
-                <span className="legend-item">
-                  <span className="legend-swatch" style={{ background: "#CA8A04" }} />
-                  Precision
+              <div className="sd-legend-row">
+                <span className="sd-legend-item">
+                  <span className="sd-swatch" style={{ background: "var(--sd-amber)" }} />
+                  P
                 </span>
-                <span className="legend-item">
-                  <span className="legend-swatch" style={{ background: "#C084FC" }} />
-                  Recall
+                <span className="sd-legend-item">
+                  <span className="sd-swatch" style={{ background: "var(--sd-fg)" }} />
+                  R
                 </span>
-                <span className="legend-item">
-                  <span className="legend-swatch" style={{ background: "#22C55E" }} />
+                <span className="sd-legend-item">
+                  <span className="sd-swatch" style={{ background: "var(--sd-muted-fg)" }} />
                   F1
                 </span>
               </div>
             </div>
 
-            <svg className="svg-chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="FinBERT LoRA per-class metrics chart">
+            <svg className="sd-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="FinBERT LoRA per-class metrics chart">
               {[85, 90, 95, 100].map((t) => {
                 const y = yOf(t);
                 return (
                   <g key={t}>
-                    <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--chart-grid)" strokeDasharray={t === 85 ? undefined : "3 3"} />
-                    <text x={padL - 8} y={y + 4} textAnchor="end" fill="var(--sd-muted-fg)" fontFamily="JetBrains Mono, monospace" fontSize="11">
+                    <line x1={padL} y1={y} x2={W - padR} y2={y} stroke="var(--sd-border)" strokeDasharray={t === 85 ? undefined : "3 3"} />
+                    <text x={padL - 8} y={y + 4} textAnchor="end" fill="var(--sd-muted-fg)" fontFamily="IBM Plex Mono, monospace" fontSize="11">
                       {t}%
                     </text>
                   </g>
@@ -270,9 +276,9 @@ export function BenchmarksSection() {
                 const center = padL + (plotW / finRows.length) * (gi + 0.5);
                 const startX = center - 50;
                 const series = [
-                  { k: "p", v: r.precision, c: "#CA8A04" },
-                  { k: "r", v: r.recall, c: "#C084FC" },
-                  { k: "f", v: r.f1, c: "#22C55E" },
+                  { k: "p", v: r.precision, c: "var(--sd-amber)" },
+                  { k: "r", v: r.recall, c: "var(--sd-fg)" },
+                  { k: "f", v: r.f1, c: "var(--sd-muted-fg)" },
                 ];
                 return (
                   <g key={r.cls}>
@@ -281,14 +287,14 @@ export function BenchmarksSection() {
                       const y = yOf(s.v);
                       return (
                         <g key={s.k}>
-                          <rect x={x} y={y} width="28" height={padT + plotH - y} rx="4" fill={s.c} />
-                          <text x={x + 14} y={y - 5} textAnchor="middle" fill="var(--chart-text)" fontFamily="JetBrains Mono, monospace" fontSize="10.5" fontWeight="600">
+                          <rect x={x} y={y} width="28" height={padT + plotH - y} rx="2" fill={s.c} />
+                          <text x={x + 14} y={y - 5} textAnchor="middle" fill="var(--sd-fg)" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="500">
                             {s.v.toFixed(1)}
                           </text>
                         </g>
                       );
                     })}
-                    <text x={center} y={H - 10} textAnchor="middle" fill="var(--chart-sub)" fontFamily="Inter, sans-serif" fontSize="12" fontWeight="600">
+                    <text x={center} y={H - 10} textAnchor="middle" fill="var(--sd-muted-fg)" fontFamily="IBM Plex Mono, monospace" fontSize="11">
                       {r.cls}
                     </text>
                   </g>
@@ -296,45 +302,57 @@ export function BenchmarksSection() {
               })}
             </svg>
 
-            <div className="latency-strip">
+            <div className="sd-latency-strip">
               {PORTFOLIO_DATA.charts.latencyPercentiles.map((l) => (
-                <div key={l.label} className="lat-box">
-                  <div className="lat-lbl">{l.label}</div>
-                  <div className="lat-ms" style={{ color: l.color }}>
-                    {l.ms.toFixed(1)}ms
-                  </div>
+                <div key={l.label} className="sd-lat-cell">
+                  <div className="sd-lat-lbl">{l.label}</div>
+                  <div className="sd-lat-ms">{l.ms.toFixed(1)}ms</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="panel">
-            <div className="graph-head">
+          <div className="sd-panel">
+            <div className="sd-panel-head">
               <div>
-                <h3 className="graph-title">5-Fold CV Distribution (Mean ± SD)</h3>
-                <p className="graph-sub">Discrete bar plots per unordered fold on independent axes. Hover or tap any bar for exact delta.</p>
+                <h3 className="sd-panel-title">5-fold CV distribution (Mean ± SD)</h3>
+                <p className="sd-panel-sub">Discrete bars per unordered fold on independent axes.</p>
               </div>
-              <span className="cv-readout" aria-live="polite">
+              <span className="sd-cv-readout" aria-live="polite">
                 {cvReadout}
               </span>
             </div>
 
-            <div className="cv-subplots">
-              <CvSubplot ds={PORTFOLIO_DATA.charts.cvTabular} yMin={72} yMax={86} shortName="Tabular AUC" onSelect={setCvReadout} />
-              <CvSubplot ds={PORTFOLIO_DATA.charts.cvSentiment} yMin={86} yMax={94} shortName="Sentiment Acc" onSelect={setCvReadout} />
+            <div className="sd-cv-grid">
+              <CvSubplot
+                ds={PORTFOLIO_DATA.charts.cvTabular}
+                yMin={72}
+                yMax={86}
+                shortName="Tabular AUC"
+                barColor="var(--sd-amber)"
+                onSelect={setCvReadout}
+              />
+              <CvSubplot
+                ds={PORTFOLIO_DATA.charts.cvSentiment}
+                yMin={86}
+                yMax={94}
+                shortName="Sentiment Acc"
+                barColor="var(--sd-fg)"
+                onSelect={setCvReadout}
+              />
             </div>
           </div>
 
-          <div className="panel graph-card-full">
-            <div className="graph-head">
+          <div className="sd-panel sd-panel-full">
+            <div className="sd-panel-head">
               <div>
-                <h3 className="graph-title">Parameter Efficiency &amp; Domain Mix</h3>
-                <p className="graph-sub">LoRA trainable adapter footprint (109.48M base BERT) and domain distribution across 12 public GitHub repositories.</p>
+                <h3 className="sd-panel-title">Parameter efficiency &amp; repository mix</h3>
+                <p className="sd-panel-sub">LoRA adapter footprint (109.48M base BERT) and domain breakdown across 12 public repos.</p>
               </div>
             </div>
-            <div className="donuts-grid">
-              <Donut segments={loraSegs} centerBig="2.15%" centerSub="LoRA Trainable" />
-              <Donut segments={domainSegs} centerBig="12" centerSub="Public ML Repos" />
+            <div className="sd-donuts-grid">
+              <Donut segments={loraSegs} centerBig="2.15%" centerSub="LoRA trainable" />
+              <Donut segments={domainSegs} centerBig="12" centerSub="Public repos" />
             </div>
           </div>
         </div>
