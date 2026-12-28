@@ -4,9 +4,12 @@
    ========================================================================== */
 
 const DATA = window.PORTFOLIO_DATA;
-const state = { benchKey: "accuracy" };
-
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const state = {
+  benchKey: "accuracy",
+  projectFilter: "all",
+  motionEnabled: !reducedMotion,
+};
 const qs = (sel, root = document) => root.querySelector(sel);
 const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const esc = (s) =>
@@ -25,7 +28,7 @@ try {
 }
 
 function safeAnimate(target, keyframes, options = {}) {
-  if (reducedMotion || !motion?.animate) return null;
+  if (!state.motionEnabled || !motion?.animate) return null;
   try {
     return motion.animate(target, keyframes, options);
   } catch {
@@ -235,6 +238,32 @@ function renderProjectMedia(p) {
     </figure>`;
 }
 
+const PROJECT_DOMAIN_MAP = {
+  "cityu-3d-motion-watermarking": "vision",
+  "kaggle-umud": "vision",
+  "meme-caption-ai": "nlp",
+  "finbert-lora-rag-sentiment": "nlp",
+  "imbalanced-tabular-classification-pytorch": "ml",
+};
+
+function applyProjectFilter(filterKey, animateCards = true) {
+  state.projectFilter = filterKey;
+  const spine = qs("#flagship-spine");
+  if (!spine) return;
+  const visible = [];
+  qsa(".work-card", spine).forEach((card) => {
+    const id = card.getAttribute("data-project-id");
+    const match = filterKey === "all" || PROJECT_DOMAIN_MAP[id] === filterKey;
+    card.classList.toggle("is-filtered-out", !match);
+    if (match) visible.push(card);
+  });
+  if (animateCards) {
+    visible.forEach((card, idx) => {
+      safeAnimate(card, { opacity: [0.18, 1], y: [14, 0], scale: [0.985, 1] }, { duration: 0.34, delay: 0.045 * idx, ease: "easeOut" });
+    });
+  }
+}
+
 // ---------- Calm Editorial Case-Study Gallery (1+2x2; specs moved into modal) ----------
 function renderFlagshipSpine() {
   const spine = qs("#flagship-spine");
@@ -248,12 +277,12 @@ function renderFlagshipSpine() {
       const footerHtml = `
         <div class="work-footer">
           <a class="editorial-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel.replace("→", "↗"))}</a>
-          <button class="work-brief-btn" type="button" data-open-project="${esc(p.id)}">Read Case Study →</button>
+          <button class="work-brief-btn" type="button" data-open-project="${esc(p.id)}">Read Case Study <span class="btn-arrow btn-arrow-right" aria-hidden="true">→</span></button>
         </div>`;
 
       if (idx === 0) {
         return `
-        <article class="work-card work-card-featured">
+        <article class="work-card work-card-featured" data-project-id="${esc(p.id)}">
           <div class="work-card-featured-inner">
             <div class="work-card-copy">
               <div class="quest-meta">
@@ -273,7 +302,7 @@ function renderFlagshipSpine() {
       }
 
       return `
-      <article class="work-card">
+      <article class="work-card" data-project-id="${esc(p.id)}">
         <div class="quest-meta">
           <span class="quest-num">#${esc(p.index)} · ${esc(p.year)}</span>
           <span class="chip ${esc(p.badgeTone)}">${esc(p.badge)}</span>
@@ -376,11 +405,19 @@ function renderMoreRepos() {
 function renderBenchmarks() {
   const wrap = qs("#bench-bars");
   const noteEl = qs("#bench-note");
-  const select = qs("#bench-select");
+  const switcher = qs("#bench-switcher");
   if (!wrap || !noteEl) return;
 
   const ds = DATA.benchmarks[state.benchKey] || DATA.benchmarks.accuracy;
   noteEl.textContent = ds.note;
+
+  if (switcher) {
+    qsa("[data-bench]", switcher).forEach((btn) => {
+      const active = btn.getAttribute("data-bench") === state.benchKey;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
 
   wrap.innerHTML = ds.items
     .map(
@@ -397,15 +434,20 @@ function renderBenchmarks() {
 
   qsa(".bench-fill", wrap).forEach((bar, i) => {
     const pct = bar.getAttribute("data-pct");
-    if (reducedMotion || !motion?.animate) bar.style.width = `${pct}%`;
-    else motion.animate(bar, { width: ["0%", `${pct}%`] }, { duration: 0.55, delay: 0.05 * i, ease: "circOut" });
+    if (!state.motionEnabled || !motion?.animate) bar.style.width = `${pct}%`;
+    else motion.animate(bar, { width: ["0%", `${pct}%`] }, { duration: 0.52, delay: 0.045 * i, ease: "circOut" });
   });
 
-  if (select && !select.dataset.bound) {
-    select.dataset.bound = "1";
-    select.addEventListener("change", (e) => {
-      state.benchKey = e.target.value;
-      renderBenchmarks();
+  if (switcher && !switcher.dataset.bound) {
+    switcher.dataset.bound = "1";
+    qsa("[data-bench]", switcher).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextKey = btn.getAttribute("data-bench");
+        if (!nextKey || nextKey === state.benchKey) return;
+        state.benchKey = nextKey;
+        renderBenchmarks();
+        safeAnimate(btn, { scale: [0.94, 1] }, { duration: 0.24, ease: "easeOut" });
+      });
     });
   }
 }
@@ -953,9 +995,213 @@ function initHeroCanvas() {
       ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
       ctx.beginPath(); ctx.arc(p.sx, p.sy, p.s * 1.25, 0, Math.PI * 2); ctx.fill();
     }
-    if (!reducedMotion) { angle += 0.0018; requestAnimationFrame(frame); }
+    if (state.motionEnabled) { angle += 0.0018; }
+    if (!reducedMotion) { requestAnimationFrame(frame); }
   }
   frame();
+}
+
+// ---------- Mouse-Tracking Portrait Eyes & Subtle Micro-Parallax ----------
+function initPortraitEyeTracking() {
+  const svg = qs("#hero-portrait-svg");
+  const irisLeft = qs("#iris-left");
+  const irisRight = qs("#iris-right");
+  const blinkLeft = qs("#blink-left");
+  const blinkRight = qs("#blink-right");
+  if (!svg || !irisLeft || !irisRight) return;
+
+  const VB_W = 660;
+  const VB_H = 700;
+  let pointerX = window.innerWidth * 0.5;
+  let pointerY = window.innerHeight * 0.35;
+  let hasPointer = false;
+
+  let curLX = 0, curLY = 0;
+  let curRX = 0, curRY = 0;
+  let curPX = 0, curPY = 0;
+
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType === "touch") return;
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      hasPointer = true;
+    },
+    { passive: true }
+  );
+
+  // Also gently follow viewport touch drag on mobile
+  window.addEventListener(
+    "touchmove",
+    (e) => {
+      const t = e.touches?.[0];
+      if (!t) return;
+      pointerX = t.clientX;
+      pointerY = t.clientY;
+      hasPointer = true;
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("pointerleave", () => {
+    hasPointer = false;
+  });
+
+  function updateEyes() {
+    let tgtLX = 0, tgtLY = 0, tgtRX = 0, tgtRY = 0, tgtPX = 0, tgtPY = 0;
+
+    if (state.motionEnabled && hasPointer) {
+      const rect = svg.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        // Exact mapping for preserveAspectRatio="xMidYMin slice" on viewBox 0 0 660 700
+        const scale = Math.max(rect.width / VB_W, rect.height / VB_H);
+        const ox = rect.left + (rect.width - VB_W * scale) / 2;
+        const oy = rect.top;
+        const eyeScreenX = ox + 336 * scale;
+        const eyeScreenY = oy + 212 * scale;
+
+        const dx = pointerX - eyeScreenX;
+        const dy = pointerY - eyeScreenY;
+        const dist = Math.hypot(dx, dy) || 1;
+        const normX = Math.max(-1, Math.min(1, dx / Math.max(220, window.innerWidth * 0.34)));
+        const normY = Math.max(-1, Math.min(1, dy / Math.max(200, window.innerHeight * 0.42)));
+        const strength = Math.min(1, dist / 26);
+
+        tgtLX = normX * 3.1 * strength;
+        tgtLY = normY * 1.15 * strength;
+        tgtRX = normX * 4.4 * strength;
+        tgtRY = normY * 1.65 * strength;
+
+        // Subtle portrait micro-parallax only on wider desktop frames
+        if (window.innerWidth > 860) {
+          tgtPX = normX * 4.2;
+          tgtPY = normY * 2.2;
+        }
+      }
+    }
+
+    const lerp = state.motionEnabled ? 0.16 : 0.22;
+    curLX += (tgtLX - curLX) * lerp;
+    curLY += (tgtLY - curLY) * lerp;
+    curRX += (tgtRX - curRX) * lerp;
+    curRY += (tgtRY - curRY) * lerp;
+    curPX += (tgtPX - curPX) * 0.08;
+    curPY += (tgtPY - curPY) * 0.08;
+
+    irisLeft.setAttribute("transform", `translate(${curLX.toFixed(2)} ${curLY.toFixed(2)})`);
+    irisRight.setAttribute("transform", `translate(${curRX.toFixed(2)} ${curRY.toFixed(2)})`);
+    svg.style.transform = `translate3d(${curPX.toFixed(2)}px, ${curPY.toFixed(2)}px, 0)`;
+
+    requestAnimationFrame(updateEyes);
+  }
+  requestAnimationFrame(updateEyes);
+
+  // Natural periodic eye blink (3.8s - 6.2s interval, 150ms blink)
+  function scheduleBlink() {
+    const delay = 3800 + Math.random() * 2400;
+    setTimeout(() => {
+      if (state.motionEnabled && blinkLeft && blinkRight) {
+        blinkLeft.setAttribute("height", "8");
+        blinkRight.setAttribute("height", "10");
+        setTimeout(() => {
+          blinkLeft.setAttribute("height", "0");
+          blinkRight.setAttribute("height", "0");
+        }, 150);
+      }
+      scheduleBlink();
+    }, delay);
+  }
+  scheduleBlink();
+}
+
+// ---------- Kinetic Motion Buttons (Magnetic Pull, Spring Press, Filters, Back-to-Top) ----------
+function initMotionButtons() {
+  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
+  const interactiveBtns = qsa(
+    ".btn-primary-hero, .work-brief-btn, .btn-pill, .btn, .motion-btn, .hero-cert-copy, .nav-cv-badge, .floating-top-btn"
+  );
+
+  interactiveBtns.forEach((btn) => {
+    if (isFinePointer) {
+      btn.addEventListener("pointermove", (e) => {
+        if (!state.motionEnabled) return;
+        const r = btn.getBoundingClientRect();
+        const relX = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        const relY = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        const tx = Math.max(-1, Math.min(1, relX)) * 5;
+        const ty = Math.max(-1, Math.min(1, relY)) * 3;
+        btn.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    }
+    btn.addEventListener("pointerdown", () => {
+      safeAnimate(btn, { scale: 0.95 }, { duration: 0.1, ease: "easeOut" });
+    });
+    btn.addEventListener("pointerup", () => {
+      safeAnimate(btn, { scale: [0.95, 1] }, { duration: 0.28, ease: [0.22, 1.4, 0.36, 1] });
+    });
+    btn.addEventListener("pointercancel", () => {
+      safeAnimate(btn, { scale: 1 }, { duration: 0.18 });
+    });
+  });
+
+  // Hero Gaze & Motion toggle button
+  const toggleBtn = qs("#motion-toggle-btn");
+  const toggleLabel = qs(".motion-toggle-label", toggleBtn || document);
+  function syncToggleUI() {
+    if (!toggleBtn) return;
+    toggleBtn.setAttribute("aria-pressed", String(state.motionEnabled));
+    if (toggleLabel) toggleLabel.textContent = state.motionEnabled ? "Gaze & Motion: On" : "Gaze & Motion: Off";
+  }
+  syncToggleUI();
+  toggleBtn?.addEventListener("click", () => {
+    state.motionEnabled = !state.motionEnabled;
+    syncToggleUI();
+    if (!state.motionEnabled) {
+      interactiveBtns.forEach((b) => { b.style.transform = ""; });
+    }
+    showToast(state.motionEnabled ? "Eye tracking & motion enabled" : "Motion paused (static view)");
+  });
+
+  // Project domain filter buttons
+  const filterBar = qs("#project-filters");
+  if (filterBar) {
+    const filterBtns = qsa("[data-filter]", filterBar);
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-filter") || "all";
+        filterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+        applyProjectFilter(key, true);
+      });
+    });
+  }
+
+  // Floating spring Back-to-Top button revealed via IntersectionObserver on #top
+  const topBtn = qs("#back-to-top-btn");
+  const hero = qs("#top");
+  if (topBtn && hero) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        ([entry]) => {
+          const show = !entry.isIntersecting;
+          topBtn.classList.toggle("is-visible", show);
+          topBtn.setAttribute("aria-hidden", String(!show));
+          topBtn.setAttribute("tabindex", show ? "0" : "-1");
+        },
+        { threshold: 0.15 }
+      ).observe(hero);
+    }
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: state.motionEnabled ? "smooth" : "auto" });
+    });
+  }
 }
 
 // ---------- Boot ----------
@@ -974,6 +1220,8 @@ initLightbox();
 initMotionAndNav();
 initProjectsPipelineBackdrop();
 initHeroCanvas();
+initPortraitEyeTracking();
+initMotionButtons();
 
 const yearEl = qs("#footer-year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
