@@ -1,44 +1,25 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type PointerEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input, InputClear, InputGroup } from "@/components/ui/input";
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control";
-import { PORTFOLIO_DATA, type FlagshipProject } from "@/data/portfolioData";
+import { PORTFOLIO_DATA, type PinnedProject } from "@/data/portfolioData";
 
-type DomainFilter = "all" | "vision" | "nlp" | "ml";
-
-const SHORT_SUMMARIES: Record<string, string> = {
-  "cityu-3d-motion-watermarking": "Sparse 3D/4D motion recovery & watermarking robustness.",
-  "kaggle-umud": "ResNet34 U-Net ultrasound geometry with leak-free LOOCV.",
-  "meme-caption-ai": "Qwen2-VL-7B 4-bit QLoRA with CLIP splits & HumorScorer.",
-  "imbalanced-tabular-classification-pytorch": "17.1:1 rare-event MLP with weighted BCE & F1 tuning.",
-  "finbert-lora-rag-sentiment": "FinBERT LoRA (~9 MB) with Weaviate RAG, pytest & Docker.",
-};
-
-const SHORT_REPO_NOTES: Record<string, string> = {
-  "hk-border-traffic-analytics": "11,210 daily HK border records (2021–2024).",
-  "speaker-recognition-conformer-voxceleb": "Custom 6-layer Conformer on 600 speakers.",
-  "nerf-gan-eg3d-distillation-losses": "Smooth L1 + VGG16 distillation atop EG3D.",
-  "sentiment-analysis-phrased-w2v-bilstm": "100k-text corpus · 90.70% ± 0.60% 5-fold CV.",
-  "flower-classification-moco-resnet50": "MoCo v2 contrastive SSL + 6-fold CV.",
-  "llm-esr-sequential-recommendation-toys": "Sequential RecSys with MiniLM embeddings.",
-  "aapl-arima-lstm-option-pricing": "Hybrid ARIMA-LSTM & Monte Carlo GBM pricing.",
-};
+type DomainFilter = "all" | "quant" | "nlp" | "vision" | "speech";
 
 interface ProjectsSectionProps {
-  onOpenProject: (project: FlagshipProject) => void;
-  onZoomDiagram: (src: string, alt: string, caption: string) => void;
+  onOpenProject: (project: PinnedProject) => void;
 }
 
-export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectionProps) {
+export function ProjectsSection({ onOpenProject }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<DomainFilter>("all");
   const [query, setQuery] = useState("");
   const normalizedQuery = query.trim().toLowerCase();
 
-  const filteredFlagship = useMemo(() => {
-    return PORTFOLIO_DATA.flagshipProjects.filter((p) => {
+  const filteredPinned = useMemo(() => {
+    return PORTFOLIO_DATA.pinnedProjects.filter((p) => {
       if (filter !== "all" && p.domain !== filter) return false;
       if (!normalizedQuery) return true;
-      return `${p.title} ${p.badge} ${p.category} ${p.oneLiner} ${p.stack.join(" ")}`
+      return `${p.title} ${p.repoName} ${p.tag} ${p.oneLineDesc} ${p.stack.join(" ")}`
         .toLowerCase()
         .includes(normalizedQuery);
     });
@@ -51,24 +32,34 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
     );
   }, [normalizedQuery]);
 
+  function onRowPointerMove(e: PointerEvent<HTMLElement>) {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+    el.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+  }
+
   return (
-    <section id="projects" className="sd-section" aria-label="Selected work">
+    <section id="projects" className="sd-section" aria-label="Pinned projects">
       <div className="sd-wrap">
         <div className="sd-section-head">
-          <h2 className="sd-h2">Selected work</h2>
+          <div>
+            <h2 className="sd-h2">Pinned projects</h2>
+          </div>
 
           <div className="sd-work-controls">
             <div id="project-filters">
               <SegmentedControl<DomainFilter>
-                aria-label="Filter work"
+                aria-label="Filter pinned projects"
                 value={filter}
                 onValueChange={(v) => { if (v) setFilter(v); }}
                 size="sm"
               >
                 <SegmentedControlItem value="all">All</SegmentedControlItem>
-                <SegmentedControlItem value="vision">3D &amp; CV</SegmentedControlItem>
-                <SegmentedControlItem value="nlp">VLM &amp; NLP</SegmentedControlItem>
-                <SegmentedControlItem value="ml">Tabular</SegmentedControlItem>
+                <SegmentedControlItem value="nlp">NLP &amp; VLM</SegmentedControlItem>
+                <SegmentedControlItem value="vision">CV</SegmentedControlItem>
+                <SegmentedControlItem value="quant">Quant</SegmentedControlItem>
+                <SegmentedControlItem value="speech">Speech</SegmentedControlItem>
               </SegmentedControl>
             </div>
 
@@ -90,47 +81,33 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
           </div>
         </div>
 
-        {filteredFlagship.length > 0 ? (
-          <ul className="sd-work-grid">
-            {filteredFlagship.map((p, idx) => {
-              const isLightPlate = idx % 2 === 0;
-              return (
-                <li key={p.id} className="sd-work-item" data-project-id={p.id}>
-                  <button
-                    type="button"
-                    className={`sd-work-plate ${isLightPlate ? "is-light" : "is-dark"}`}
-                    onClick={() => onOpenProject(p)}
-                    aria-label={`Open case study for ${p.title}`}
-                  >
-                    <img src={p.pipelineSrc} alt={p.pipelineAlt} loading="lazy" />
-                  </button>
-
-                  <div className="sd-work-head">
-                    <h3 className="sd-work-title">{p.title}</h3>
-                    <span className="sd-work-meta">{p.year.slice(-4)}</span>
+        {/* Exact GitHub pinned order (01..06): wording only — 1-line topic + 1-line description */}
+        {filteredPinned.length > 0 ? (
+          <ol className="sd-pinned-grid">
+            {filteredPinned.map((p) => (
+              <li
+                key={p.id}
+                className="sd-pinned-card"
+                data-project-id={p.id}
+                onPointerMove={onRowPointerMove}
+              >
+                <button
+                  type="button"
+                  className="sd-pinned-trigger"
+                  onClick={() => onOpenProject(p)}
+                  aria-label={`${p.title} — open details`}
+                >
+                  <div className="sd-pinned-topic-row">
+                    <span className="sd-pinned-idx">{p.index}</span>
+                    <h3 className="sd-pinned-topic">{p.title}</h3>
+                    <span className="sd-pinned-meta">{p.tag}</span>
+                    <span className="sd-pinned-arrow" aria-hidden="true">↗</span>
                   </div>
-
-                  <p className="sd-work-desc">{SHORT_SUMMARIES[p.id] ?? p.oneLiner}</p>
-
-                  <div className="sd-work-actions">
-                    <button type="button" className="sd-text-link" onClick={() => onOpenProject(p)}>
-                      Case study ↗
-                    </button>
-                    <button
-                      type="button"
-                      className="sd-text-link"
-                      onClick={() => onZoomDiagram(p.pipelineSrc, p.pipelineAlt, p.pipelineCaption)}
-                    >
-                      Zoom
-                    </button>
-                    <a className="sd-text-link" href={p.url} target="_blank" rel="noopener noreferrer">
-                      GitHub ↗
-                    </a>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                  <p className="sd-pinned-desc">{p.oneLineDesc}</p>
+                </button>
+              </li>
+            ))}
+          </ol>
         ) : (
           <div className="sd-empty">
             <p>No matches for &ldquo;{query}&rdquo;.</p>
@@ -150,7 +127,7 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
         <div className="sd-ledger-block">
           <div className="sd-ledger-head">
             <h3 className="sd-mono-label" style={{ margin: 0 }}>
-              More repositories
+              More work &amp; research
             </h3>
             <a
               className="sd-text-link"
@@ -166,7 +143,7 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
               <li key={r.name}>
                 <a className="sd-ledger-row" href={r.url} target="_blank" rel="noopener noreferrer">
                   <span className="sd-ledger-title">{r.title} ↗</span>
-                  <span className="sd-ledger-detail">{SHORT_REPO_NOTES[r.name] ?? r.note}</span>
+                  <span className="sd-ledger-detail">{r.note}</span>
                   <span className="sd-ledger-tag">{r.tag}</span>
                 </a>
               </li>

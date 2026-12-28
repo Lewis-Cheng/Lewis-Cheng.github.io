@@ -1,66 +1,84 @@
 import { useState } from "react";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 import { CopyButton } from "@/components/ui/copy-button";
-import { PORTFOLIO_DATA, type FlagshipProject } from "@/data/portfolioData";
+import { PORTFOLIO_DATA, type PinnedProject } from "@/data/portfolioData";
 import { resetMediaTilt, tiltMedia } from "@/lib/sodium-media-link";
 
 interface HeroSectionProps {
-  onOpenProject: (project: FlagshipProject) => void;
+  onOpenProject: (project: PinnedProject) => void;
 }
 
-interface StageSlide {
+interface CodePlate {
   id: string;
   fig: string;
+  file: string;
   meta: string;
-  title: string;
-  src: string;
-  alt: string;
   projectId: string;
+  title: string;
+  lines: { num: string; text: string; accent?: boolean }[];
 }
 
-const STAGE_SLIDES: StageSlide[] = [
+const CODE_PLATES: CodePlate[] = [
   {
-    id: "motion",
+    id: "finbert",
     fig: "Fig. 01",
-    meta: "3D Vision / 2025",
-    title: "3D/4D Motion & Watermarking",
-    src: "assets/pipelines/pipeline-01-cityu-3d-motion.svg",
-    alt: "3D/4D human motion recovery and digital watermarking pipeline",
-    projectId: "cityu-3d-motion-watermarking",
+    file: "train_lora_optuna.py",
+    meta: "NLP · 96.28%*",
+    projectId: "finbert-lora-rag-sentiment",
+    title: "FinBERT LoRA & RAG",
+    lines: [
+      { num: "01", text: "cfg = LoraConfig(r=16, lora_alpha=32)", accent: true },
+      { num: "02", text: "ctx = weaviate.retrieve(query, top_k=5)" },
+      { num: "03", text: "model = get_peft_model(finbert, cfg)" },
+      { num: "04", text: "# 2.36M / 109.48M trainable (-97.85%)" },
+      { num: "05", text: "serve(adapter='~9MB', qps=16.91)", accent: true },
+    ],
   },
   {
     id: "umud",
     fig: "Fig. 02",
-    meta: "Biomedical CV / 2026",
-    title: "Ultrasound Muscle Architecture",
-    src: "assets/pipelines/pipeline-02-kaggle-umud.svg",
-    alt: "Biomedical ultrasound muscle architecture pipeline",
+    file: "umud_geometry.py",
+    meta: "Medical CV · 0.29895 LB",
     projectId: "kaggle-umud",
+    title: "Ultrasound Architecture",
+    lines: [
+      { num: "01", text: "apo, fasc = unet_r34(scan_384x576)", accent: true },
+      { num: "02", text: "pa, fl, mt = extract_geometry(apo, fasc)" },
+      { num: "03", text: "splits = dhash_group_split(samples)" },
+      { num: "04", text: "# nested MultExp LOOCV S = 0.1345" },
+      { num: "05", text: "calibrate_affine(pa, mt, fl='raw')", accent: true },
+    ],
   },
   {
     id: "meme",
     fig: "Fig. 03",
-    meta: "Multimodal VLM / 2026",
-    title: "Meme Caption AI (Qwen2-VL)",
-    src: "assets/pipelines/pipeline-03-meme-caption-ai.svg",
-    alt: "Humor-aware Qwen2-VL-7B 4-bit QLoRA pipeline",
+    file: "qwen2_qlora.py",
+    meta: "VLM · 4-bit NF4",
     projectId: "meme-caption-ai",
+    title: "Meme Caption AI",
+    lines: [
+      { num: "01", text: "vlm = Qwen2VL('7B-Instruct', nf4=4)", accent: true },
+      { num: "02", text: "splits = clip_kmeans(k=30, ratio='70/15/15')" },
+      { num: "03", text: "loss = sft_loss + humor_scorer(pred)" },
+      { num: "04", text: "# 7 linear projections · 6 humor styles" },
+      { num: "05", text: "deploy_gradio(profile='L40 | 8GB')", accent: true },
+    ],
   },
 ];
 
 const METRICS = [
   { value: 12, label: "Public repos", suffix: "" },
+  { value: 6, label: "Pinned systems", suffix: "" },
   { value: 5, label: "IBM AI certs", suffix: "" },
-  { value: 98, label: "LoRA reduction", suffix: "%" },
-  { value: 5, label: "Case studies", suffix: "" },
+  { value: 98, label: "LoRA savings", suffix: "%" },
 ];
 
 export function HeroSection({ onOpenProject }: HeroSectionProps) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const current = STAGE_SLIDES[activeIdx];
+  const current = CODE_PLATES[activeIdx];
 
   function handleInspect() {
-    const found = PORTFOLIO_DATA.flagshipProjects.find((p) => p.id === current.projectId);
+    const found = PORTFOLIO_DATA.pinnedProjects.find((p) => p.id === current.projectId);
     if (found) onOpenProject(found);
   }
 
@@ -87,7 +105,7 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
             </div>
 
             <p className="sd-hero-lead-short">
-              CityU Data Science (Top 10% Capstone) &amp; Research Assistant — 3D/4D vision, medical imaging, and reproducible AI.
+              CityU Data Science (Top 10% Capstone) &amp; Research Assistant — 3D vision, medical imaging, and applied AI.
             </p>
 
             <ul className="sd-disciplines" aria-label="Core disciplines">
@@ -114,24 +132,35 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
             </div>
           </div>
 
+          {/* Interactive Optical Source-Code Stage (zero pipeline graphs) */}
           <div
-            className="sd-stage sd-stage-light"
+            className="sd-stage sd-code-stage"
             role="group"
-            aria-label="Featured work preview"
+            aria-label="Featured architecture snapshot"
             onPointerMove={tiltMedia}
             onPointerLeave={resetMediaTilt}
             onPointerCancel={resetMediaTilt}
           >
             <div className="sd-stage-top">
-              <span>{current.fig}</span>
+              <span>{current.fig} · {current.file}</span>
               <span>{current.meta}</span>
             </div>
 
             <span className="sd-crosshair sd-crosshair-left" aria-hidden="true">+</span>
             <span className="sd-crosshair sd-crosshair-right" aria-hidden="true">+</span>
 
-            <div className="sd-stage-media">
-              <img src={current.src} alt={current.alt} />
+            <div className="sd-code-body" aria-live="polite">
+              {current.lines.map((line, idx) => (
+                <div key={line.num} className={`sd-code-line${line.accent ? " is-accent" : ""}`}>
+                  <span className="sd-code-ln">{line.num}</span>
+                  <code>
+                    {line.text}
+                    {idx === current.lines.length - 1 && (
+                      <span className="sd-code-cursor" aria-hidden="true" />
+                    )}
+                  </code>
+                </div>
+              ))}
             </div>
 
             <div className="sd-stage-bottom">
@@ -140,14 +169,14 @@ export function HeroSection({ onOpenProject }: HeroSectionProps) {
                 <span aria-hidden="true">↗</span>
               </button>
 
-              <div className="sd-stage-stepper" role="tablist" aria-label="Select featured plate">
-                {STAGE_SLIDES.map((slide, idx) => (
+              <div className="sd-stage-stepper" role="tablist" aria-label="Select featured snapshot">
+                {CODE_PLATES.map((plate, idx) => (
                   <button
-                    key={slide.id}
+                    key={plate.id}
                     type="button"
                     role="tab"
                     aria-selected={idx === activeIdx}
-                    aria-label={slide.title}
+                    aria-label={plate.title}
                     className={`sd-step-btn${idx === activeIdx ? " active" : ""}`}
                     onClick={() => setActiveIdx(idx)}
                   >

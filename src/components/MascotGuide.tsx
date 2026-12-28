@@ -20,30 +20,35 @@ const PET_SPRITES: Record<string, string> = {
 };
 
 const PROJECT_GUIDES: Record<string, GuideEntry> = {
-  "cityu-3d-motion-watermarking": {
-    tag: "3D Motion & Watermark",
-    pose: "camera",
-    text: "Plan: recover 4D karate pose from sparse video & test watermark robustness.",
+  "aapl-arima-lstm-option-pricing": {
+    tag: "01 · Quant Pricing",
+    pose: "sit",
+    text: "Plan: combine Auto-ARIMA + residual LSTM & Monte Carlo GBM vs. Black-Scholes.",
+  },
+  "finbert-lora-rag-sentiment": {
+    tag: "02 · FinBERT RAG",
+    pose: "jump",
+    text: "Idea: ~9 MB LoRA adapter with Weaviate RAG, pytest & Docker CI/CD.",
+  },
+  "finbert-sentiment-baseline-audit": {
+    tag: "03 · FinBERT Audit",
+    pose: "stand",
+    text: "Plan: audit baseline labels, split leakage & serving latency before scaling.",
   },
   "kaggle-umud": {
-    tag: "Ultrasound CV",
+    tag: "04 · Ultrasound CV",
     pose: "camera",
-    text: "Idea: combine ResNet34 U-Nets, classical geometry & leak-free LOOCV.",
+    text: "Idea: pair ResNet34 U-Nets with classical geometry & leak-free LOOCV.",
   },
   "meme-caption-ai": {
-    tag: "Meme VLM",
+    tag: "05 · Meme VLM",
     pose: "wink",
     text: "Idea: Qwen2-VL-7B 4-bit QLoRA with CLIP template splits & HumorScorer.",
   },
-  "imbalanced-tabular-classification-pytorch": {
-    tag: "Rare-Event ML",
-    pose: "sit",
-    text: "Plan: solve 17.1:1 skew via weighted BCE & per-fold F1 calibration.",
-  },
-  "finbert-lora-rag-sentiment": {
-    tag: "FinBERT RAG",
-    pose: "jump",
-    text: "Idea: ~9 MB LoRA adapter with Weaviate RAG, pytest & Docker CI/CD.",
+  "speaker-recognition-conformer-voxceleb": {
+    tag: "06 · Speech Conformer",
+    pose: "camera",
+    text: "Plan: 6-layer Conformer with relative bias & attentive pooling on 600 speakers.",
   },
 };
 
@@ -54,9 +59,9 @@ const SECTION_GUIDES: Record<string, GuideEntry> = {
     text: "Click any project or section—I'll walk over with the plan behind it!",
   },
   projects: {
-    tag: "Selected work",
+    tag: "Pinned work",
     pose: "camera",
-    text: "Filter, search, or click any card for the full pipeline & specs.",
+    text: "Ordered to match GitHub—filter, search, or click any project for specs.",
   },
   "scene-3d": {
     tag: "3D Scene",
@@ -352,12 +357,7 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
         return;
       }
 
-      if (
-        target.closest("[data-slot='dialog-content']") ||
-        target.closest(".sd-work-plate") ||
-        target.textContent?.includes("Case study") ||
-        target.textContent?.includes("Zoom")
-      ) {
+      if (target.closest("[data-slot='dialog-content']") || target.closest(".sd-pinned-trigger")) {
         clearPendingTimers();
         retreatToClosestEdge(++pet.actionToken);
         return;

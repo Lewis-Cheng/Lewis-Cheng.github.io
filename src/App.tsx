@@ -3,19 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/ui/navbar";
 import { AboutSection } from "@/components/AboutSection";
 import { ContactSection } from "@/components/ContactSection";
-import { DiagramLightbox, type LightboxImage } from "@/components/DiagramLightbox";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { HeroSection } from "@/components/HeroSection";
 import { MascotGuide } from "@/components/MascotGuide";
 import { ProjectDialog } from "@/components/ProjectDialog";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SceneSection } from "@/components/SceneSection";
+import { SourceCodeGraphBg } from "@/components/SourceCodeGraphBg";
 import { StackSection } from "@/components/StackSection";
-import { type FlagshipProject } from "@/data/portfolioData";
+import { type PinnedProject } from "@/data/portfolioData";
 import { scrollSpy, scrollToSection } from "@/lib/sodium-scroll-spy";
 
 const NAV_ITEMS = [
-  { id: "projects", label: "Work", href: "#projects" },
+  { id: "projects", label: "Projects", href: "#projects" },
   { id: "scene-3d", label: "3D Scene", href: "#scene-3d" },
   { id: "architecture", label: "Stack", href: "#architecture" },
   { id: "experience", label: "Experience", href: "#experience" },
@@ -30,8 +30,7 @@ const LC_MARK = (
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("top");
-  const [activeProject, setActiveProject] = useState<FlagshipProject | null>(null);
-  const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null);
+  const [activeProject, setActiveProject] = useState<PinnedProject | null>(null);
   const [scrollPct, setScrollPct] = useState(0);
   const [showTop, setShowTop] = useState(false);
 
@@ -63,6 +62,9 @@ export default function App() {
         Skip to main content
       </a>
 
+      {/* Translucent Decorative Source-Code AST Graph Backdrop */}
+      <SourceCodeGraphBg />
+
       {/* Signature Sodium D-Line Scroll Spline */}
       <div className="sd-spline-rail" aria-hidden="true">
         <div className="sd-spline-fill" style={{ height: `${scrollPct.toFixed(1)}%` }}>
@@ -70,7 +72,7 @@ export default function App() {
         </div>
       </div>
 
-      <div data-sd-shell="">
+      <div data-sd-shell="" className="sd-app-shell">
         <Navbar
           name="Lewis Cheng"
           href="#top"
@@ -90,10 +92,7 @@ export default function App() {
 
         <main id="main-content" tabIndex={-1}>
           <HeroSection onOpenProject={setActiveProject} />
-          <ProjectsSection
-            onOpenProject={setActiveProject}
-            onZoomDiagram={(src, alt, caption) => setLightboxImage({ src, alt, caption })}
-          />
+          <ProjectsSection onOpenProject={setActiveProject} />
           <SceneSection />
           <AboutSection />
           <StackSection />
@@ -102,7 +101,7 @@ export default function App() {
         </main>
       </div>
 
-      <MascotGuide modalOpen={Boolean(activeProject || lightboxImage)} />
+      <MascotGuide modalOpen={Boolean(activeProject)} />
 
       <Button
         className={`floating-top-btn${showTop ? " is-visible" : ""}`}
@@ -115,13 +114,7 @@ export default function App() {
         ↑
       </Button>
 
-      <ProjectDialog
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
-        onZoomDiagram={(src, alt, caption) => setLightboxImage({ src, alt, caption })}
-      />
-
-      <DiagramLightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
+      <ProjectDialog project={activeProject} onClose={() => setActiveProject(null)} />
     </>
   );
 }

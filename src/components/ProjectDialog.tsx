@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Button, buttonAttrs } from "@/components/ui/button";
+import { buttonAttrs } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -10,83 +9,26 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
-import type { FlagshipProject } from "@/data/portfolioData";
+import type { PinnedProject } from "@/data/portfolioData";
 
 interface ProjectDialogProps {
-  project: FlagshipProject | null;
+  project: PinnedProject | null;
   onClose: () => void;
-  onZoomDiagram: (src: string, alt: string, caption: string) => void;
 }
 
-export function ProjectDialog({ project, onClose, onZoomDiagram }: ProjectDialogProps) {
-  const [mediaView, setMediaView] = useState<"pipeline" | "empirical">("pipeline");
-
-  const activeSrc =
-    project && mediaView === "empirical" && project.empiricalSrc
-      ? project.empiricalSrc
-      : project?.pipelineSrc ?? "";
-  const activeAlt =
-    project && mediaView === "empirical" && project.empiricalAlt
-      ? project.empiricalAlt
-      : project?.pipelineAlt ?? "";
-  const activeCaption =
-    project && mediaView === "empirical" && project.empiricalCaption
-      ? project.empiricalCaption
-      : project?.pipelineCaption ?? "";
-
+export function ProjectDialog({ project, onClose }: ProjectDialogProps) {
   return (
-    <Dialog
-      open={Boolean(project)}
-      onOpenChange={(open) => {
-        if (!open) {
-          setMediaView("pipeline");
-          onClose();
-        }
-      }}
-    >
+    <Dialog open={Boolean(project)} onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent className="sd-case-dialog">
         {project && (
           <>
             <DialogHeader>
               <span className="sd-mono-label">
-                {project.badge} / {project.year}
+                {project.index} · {project.tag} / {project.year}
               </span>
               <DialogTitle>{project.title}</DialogTitle>
               <DialogDescription>{project.abstract}</DialogDescription>
             </DialogHeader>
-
-            <figure className="sd-dialog-figure">
-              <img
-                src={activeSrc}
-                alt={activeAlt}
-                onClick={() => onZoomDiagram(activeSrc, activeAlt, activeCaption)}
-              />
-              <figcaption>
-                <span>{activeCaption}</span>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                  {project.empiricalSrc && (
-                    <Tabs
-                      value={mediaView}
-                      onValueChange={(v) => setMediaView(v === "empirical" ? "empirical" : "pipeline")}
-                    >
-                      <TabsList variant="segmented" aria-label="Diagram view">
-                        <TabsTab value="pipeline">Pipeline</TabsTab>
-                        <TabsTab value="empirical">Empirical</TabsTab>
-                      </TabsList>
-                      <TabsPanel value="pipeline" hidden />
-                      <TabsPanel value="empirical" hidden />
-                    </Tabs>
-                  )}
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => onZoomDiagram(activeSrc, activeAlt, activeCaption)}
-                  >
-                    Zoom
-                  </Button>
-                </div>
-              </figcaption>
-            </figure>
 
             <div className="sd-dialog-metrics">
               {project.metrics.map((m) => (
@@ -142,7 +84,7 @@ export function ProjectDialog({ project, onClose, onZoomDiagram }: ProjectDialog
                 rel="noopener noreferrer"
                 {...buttonAttrs("primary", "md")}
               >
-                {project.urlLabel.replace("→", "↗")}
+                View on GitHub ↗
               </a>
             </DialogFooter>
           </>
