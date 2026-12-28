@@ -64,29 +64,24 @@ async function copyText(text, label) {
   }
 }
 
-// ---------- Hero Self-Description + 5 IBM Certifications ----------
+// ---------- Open Editorial Self-Description + 5 IBM Certifications ----------
 function renderHeroProfileAndCerts() {
   const aboutCard = qs("#hero-about-card");
   if (aboutCard) {
     const sd = DATA.profile.selfDescription;
     aboutCard.innerHTML = `
-      <div class="dossier-head">
-        <span class="dossier-kicker">${esc(sd.eyebrow)}</span>
-        <span class="chip chip-gold">CityU Hong Kong</span>
-      </div>
-      <h2 class="self-desc-title">${esc(sd.title)}</h2>
       <p class="self-desc-lead">${esc(sd.lead)}</p>
       ${sd.paragraphs.map((p) => `<p class="self-desc-p">${esc(p)}</p>`).join("")}
       <div class="self-desc-chips">
-        ${sd.chips.map((c, idx) => `<span class="chip ${idx === 0 ? "chip-gold" : idx === 2 ? "chip-purple" : "chip-blue"}">${esc(c)}</span>`).join("")}
+        ${sd.chips.map((c, idx) => `<span class="chip ${idx === 0 ? "chip-gold" : idx === 2 ? "chip-purple" : "chip-emerald"}">${esc(c)}</span>`).join("")}
       </div>`;
   }
 
   const certCard = qs("#hero-credentials");
   if (certCard) {
     certCard.innerHTML = `
-      <div class="dossier-head">
-        <span class="dossier-kicker emerald">Verified Credentials</span>
+      <div class="certs-heading-row">
+        <span class="certs-label">Verified Credentials</span>
         <span class="chip chip-emerald">${DATA.certifications.length} IBM Certs</span>
       </div>
       <div class="hero-cert-list">
@@ -98,7 +93,7 @@ function renderHeroProfileAndCerts() {
               <div class="hero-cert-name">${esc(c.title)}</div>
               <div class="hero-cert-meta">${esc(c.issuer)} · ${esc(c.date)} · ID: ${esc(c.credentialId)}</div>
             </div>
-            <button class="hero-cert-copy" type="button" data-copy-cred="${esc(c.credentialId)}">Copy</button>
+            <button class="hero-cert-copy" type="button" data-copy-cred="${esc(c.credentialId)}" aria-label="Copy credential ID ${esc(c.credentialId)}">Copy ID</button>
           </div>`
           )
           .join("")}
@@ -211,15 +206,16 @@ function initProjectsPipelineBackdrop() {
   }
 }
 
-// ---------- Project Visuals (Standalone SVG Pipelines + Empirical Switcher + Zoom) ----------
+// ---------- Project Visuals (Warm Parchment Plate + ARIA Switcher + Zoom) ----------
 function renderProjectMedia(p) {
   const hasEmpirical = Boolean(p.empiricalSrc);
+  const panelId = `media-panel-${p.id}`;
   const toolbarLeft = hasEmpirical
-    ? `<div class="media-switch" role="tablist" aria-label="Visual view switcher">
-         <button class="media-switch-btn active" type="button" role="tab" aria-selected="true" data-media-view="pipeline">Pipeline Diagram</button>
-         <button class="media-switch-btn" type="button" role="tab" aria-selected="false" data-media-view="empirical">Empirical Figure</button>
+    ? `<div class="media-switch" role="tablist" aria-label="Visual view switcher for ${esc(p.title)}">
+         <button class="media-switch-btn active" type="button" role="tab" id="tab-pipe-${esc(p.id)}" aria-controls="${esc(panelId)}" aria-selected="true" data-media-view="pipeline">Pipeline</button>
+         <button class="media-switch-btn" type="button" role="tab" id="tab-emp-${esc(p.id)}" aria-controls="${esc(panelId)}" aria-selected="false" tabindex="-1" data-media-view="empirical">Empirical</button>
        </div>`
-    : `<span class="media-label-solo">Architecture Pipeline</span>`;
+    : `<span class="media-label-solo">Architecture pipeline</span>`;
 
   return `
     <figure class="project-media" data-project-media="${esc(p.id)}">
@@ -227,7 +223,7 @@ function renderProjectMedia(p) {
         ${toolbarLeft}
         <button class="media-zoom-btn" type="button" data-zoom-media aria-label="Zoom ${esc(p.title)} diagram">⤢ Zoom</button>
       </div>
-      <div class="project-media-stage">
+      <div class="project-media-stage" id="${esc(panelId)}" ${hasEmpirical ? `role="tabpanel" aria-labelledby="tab-pipe-${esc(p.id)}"` : ""}>
         <img
           src="${esc(p.pipelineSrc)}"
           alt="${esc(p.pipelineAlt)}"
@@ -239,54 +235,32 @@ function renderProjectMedia(p) {
     </figure>`;
 }
 
-// ---------- 5 Curated Flagship Case Studies (Motion-Studio 1+2x2 Editorial Bento) ----------
+// ---------- Calm Editorial Case-Study Gallery (1+2x2; specs moved into modal) ----------
 function renderFlagshipSpine() {
   const spine = qs("#flagship-spine");
   if (!spine) return;
 
   const cardsHtml = DATA.flagshipProjects
     .map((p, idx) => {
-      const kpiHtml = `
-        <div class="mini-kpi-strip">
-          ${p.kpis
-            .map(
-              (k) => `<div class="mini-kpi"><div class="mini-kpi-val">${esc(k.val)}</div><div class="mini-kpi-lbl">${esc(k.lbl)}</div></div>`
-            )
-            .join("")}
-        </div>`;
-
-      const tabsHtml = `
-        <div class="tabbed-panel" data-project-tabs="${esc(p.id)}">
-          <div class="panel-tabs" role="tablist">
-            ${p.tabs
-              .map(
-                (t, ti) =>
-                  `<button class="panel-tab ${ti === 0 ? "active" : ""}" type="button" role="tab" aria-selected="${ti === 0}" data-tab-idx="${ti}">${esc(t.label)}</button>`
-              )
-              .join("")}
-          </div>
-          <pre class="panel-code">${esc(p.tabs[0].code)}</pre>
-        </div>`;
-
+      const kpiLine = p.kpis.map((k) => `${k.lbl}: ${k.val}`).join(" · ");
       const footerHtml = `
         <div class="work-footer">
-          <a class="work-repo-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel.replace("→", "↗"))}</a>
-          <button class="work-brief-btn" type="button" data-open-project="${esc(p.id)}">Technical Brief</button>
+          <a class="editorial-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel.replace("→", "↗"))}</a>
+          <button class="work-brief-btn" type="button" data-open-project="${esc(p.id)}">Read Case Study →</button>
         </div>`;
 
       if (idx === 0) {
         return `
         <article class="work-card work-card-featured">
           <div class="work-card-featured-inner">
-            <div>
+            <div class="work-card-copy">
               <div class="quest-meta">
                 <span class="quest-num">#${esc(p.index)} · ${esc(p.year)}</span>
                 <span class="chip ${esc(p.badgeTone)}">${esc(p.badge)}</span>
               </div>
               <h3 class="quest-title">${esc(p.title)}</h3>
               <p class="quest-desc">${esc(p.oneLiner)}</p>
-              ${kpiHtml}
-              ${tabsHtml}
+              <div class="work-metrics-line">${esc(kpiLine)}</div>
               ${footerHtml}
             </div>
             <div>
@@ -305,8 +279,7 @@ function renderFlagshipSpine() {
         <h3 class="quest-title">${esc(p.title)}</h3>
         <p class="quest-desc">${esc(p.oneLiner)}</p>
         ${renderProjectMedia(p)}
-        ${kpiHtml}
-        ${tabsHtml}
+        <div class="work-metrics-line">${esc(kpiLine)}</div>
         ${footerHtml}
       </article>`;
     })
@@ -314,56 +287,50 @@ function renderFlagshipSpine() {
 
   spine.innerHTML = cardsHtml;
 
-  qsa("[data-project-tabs]", spine).forEach((panel) => {
-    const p = DATA.flagshipProjects.find((item) => item.id === panel.getAttribute("data-project-tabs"));
-    const codeEl = qs(".panel-code", panel);
-    const tabBtns = qsa(".panel-tab", panel);
-    tabBtns.forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const idx = Number(btn.getAttribute("data-tab-idx"));
-        tabBtns.forEach((b) => {
-          b.classList.toggle("active", b === btn);
-          b.setAttribute("aria-selected", String(b === btn));
-        });
-        if (codeEl && p?.tabs?.[idx]) {
-          codeEl.textContent = p.tabs[idx].code;
-          safeAnimate(codeEl, { opacity: [0.3, 1], y: [3, 0] }, { duration: 0.2 });
-        }
-      })
-    );
-  });
-
   qsa("[data-project-media]", spine).forEach((figure) => {
     const p = DATA.flagshipProjects.find((item) => item.id === figure.getAttribute("data-project-media"));
     if (!p) return;
+    const stageEl = qs(".project-media-stage", figure);
     const imgEl = qs("img", figure);
     const capEl = qs("figcaption", figure);
     const switchBtns = qsa("[data-media-view]", figure);
     let currentView = "pipeline";
 
-    switchBtns.forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const view = btn.getAttribute("data-media-view");
-        if (view === currentView) return;
-        currentView = view;
-        switchBtns.forEach((b) => {
-          b.classList.toggle("active", b === btn);
-          b.setAttribute("aria-selected", String(b === btn));
-        });
-        if (imgEl && capEl) {
-          if (view === "empirical" && p.empiricalSrc) {
-            imgEl.src = p.empiricalSrc;
-            imgEl.alt = p.empiricalAlt || p.title;
-            capEl.textContent = p.empiricalCaption || "";
-          } else {
-            imgEl.src = p.pipelineSrc;
-            imgEl.alt = p.pipelineAlt || p.title;
-            capEl.textContent = p.pipelineCaption || "";
-          }
-          safeAnimate(imgEl, { opacity: [0.35, 1] }, { duration: 0.22 });
+    function selectMediaTab(btn) {
+      const view = btn.getAttribute("data-media-view");
+      currentView = view;
+      switchBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+        b.setAttribute("tabindex", active ? "0" : "-1");
+      });
+      if (stageEl && btn.id) stageEl.setAttribute("aria-labelledby", btn.id);
+      if (imgEl && capEl) {
+        if (view === "empirical" && p.empiricalSrc) {
+          imgEl.src = p.empiricalSrc;
+          imgEl.alt = p.empiricalAlt || p.title;
+          capEl.textContent = p.empiricalCaption || "";
+        } else {
+          imgEl.src = p.pipelineSrc;
+          imgEl.alt = p.pipelineAlt || p.title;
+          capEl.textContent = p.pipelineCaption || "";
         }
-      })
-    );
+        safeAnimate(imgEl, { opacity: [0.35, 1] }, { duration: 0.22 });
+      }
+    }
+
+    switchBtns.forEach((btn, idx) => {
+      btn.addEventListener("click", () => selectMediaTab(btn));
+      btn.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          const next = switchBtns[(idx + 1) % switchBtns.length];
+          selectMediaTab(next);
+          next.focus();
+        }
+      });
+    });
 
     qsa("[data-zoom-media]", figure).forEach((trigger) =>
       trigger.addEventListener("click", () => {
@@ -382,19 +349,18 @@ function renderFlagshipSpine() {
   );
 }
 
-// ---------- Compact Additional Open-Source Strip ----------
+// ---------- Open Hairline-Ruled Supporting Repos ----------
 function renderMoreRepos() {
   const grid = qs("#more-repos-grid");
   if (!grid) return;
   grid.innerHTML = DATA.moreRepos
     .map(
       (r) => `
-    <a class="mini-repo-card" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
+    <a class="mini-repo-row" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">
       <div class="mini-repo-top">
-        <span class="chip chip-blue" style="font-size:10.5px;padding:2px 8px">${esc(r.tag)}</span>
-        <span style="font-size:12px;color:#6B7280">↗</span>
+        <span class="mini-repo-title">${esc(r.title)} ↗</span>
+        <span class="mini-repo-tag">${esc(r.tag)}</span>
       </div>
-      <div class="mini-repo-title">${esc(r.title)}</div>
       <div class="mini-repo-note">${esc(r.note)}</div>
     </a>`
     )
@@ -456,7 +422,7 @@ function renderFinbertClassChart() {
   for (const t of [85, 90, 95, 100]) {
     const y = yOf(t).toFixed(1);
     grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#3D2517" stroke-dasharray="${t === 85 ? "" : "3 3"}"/>
-      <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#BFA98A" font-family="JetBrains Mono, monospace" font-size="10.5">${t}%</text>`;
+      <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#BFA98A" font-family="JetBrains Mono, monospace" font-size="11">${t}%</text>`;
   }
 
   let bars = "";
@@ -467,9 +433,9 @@ function renderFinbertClassChart() {
       const x = startX + si * 36;
       const y = yOf(s.v);
       bars += `<rect x="${x}" y="${y.toFixed(1)}" width="28" height="${(padT + plotH - y).toFixed(1)}" rx="4" fill="${s.c}"/>
-        <text x="${x + 14}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#F5E6D3" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">${s.v.toFixed(1)}</text>`;
+        <text x="${x + 14}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#F5E6D3" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">${s.v.toFixed(1)}</text>`;
     });
-    bars += `<text x="${center}" y="${H - 10}" text-anchor="middle" fill="#DFCBB0" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">${esc(r.cls)}</text>`;
+    bars += `<text x="${center}" y="${H - 10}" text-anchor="middle" fill="#DFCBB0" font-family="Inter, sans-serif" font-size="12" font-weight="600">${esc(r.cls)}</text>`;
   });
 
   wrap.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="FinBERT LoRA per-class metrics chart">${grid}${bars}</svg>`;
@@ -622,7 +588,7 @@ function renderExperienceAndEducation() {
     eduEl.innerHTML = DATA.education
       .map(
         (e) => `
-      <article class="card card-accent">
+      <article class="edu-item">
         <div class="cert-top"><span class="chip chip-gold">${esc(e.period)}</span><span class="cert-id">${esc(e.location)}</span></div>
         <h4 class="edu-degree">${esc(e.degree)}</h4>
         <div class="edu-school">${esc(e.institution)}</div>
@@ -662,9 +628,27 @@ function initContact() {
   }
 }
 
-// ---------- Modal & Full-Screen Diagram Lightbox ----------
+// ---------- Modal, Technical Specs ARIA Tabs & Focus Trap ----------
 let lastFocus = null;
 let lastLightboxFocus = null;
+
+function trapFocus(container, event) {
+  if (!container || event.key !== "Tab") return;
+  const focusables = qsa(
+    'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
+    container
+  ).filter((el) => el.offsetParent !== null);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
 
 function openLightbox(src, alt, caption) {
   const bd = qs("#image-lightbox");
@@ -713,7 +697,23 @@ function openProjectModal(id) {
        </figure>`
     : "";
 
-  qs("#modal-content").innerHTML = `
+  const tabsBlock = p.tabs?.length
+    ? `<div class="modal-sub">Technical Specifications</div>
+       <div class="tabbed-panel" id="modal-specs-tabs">
+         <div class="panel-tabs" role="tablist" aria-label="Technical specs for ${esc(p.title)}">
+           ${p.tabs
+             .map(
+               (t, ti) =>
+                 `<button class="panel-tab ${ti === 0 ? "active" : ""}" type="button" role="tab" id="mspec-tab-${ti}" aria-controls="mspec-panel" aria-selected="${ti === 0}" tabindex="${ti === 0 ? 0 : -1}" data-tab-idx="${ti}">${esc(t.label)}</button>`
+             )
+             .join("")}
+         </div>
+         <pre class="panel-code" id="mspec-panel" role="tabpanel" aria-labelledby="mspec-tab-0">${esc(p.tabs[0].code)}</pre>
+       </div>`
+    : "";
+
+  const content = qs("#modal-content");
+  content.innerHTML = `
     <span class="chip ${esc(p.badgeTone)}">${esc(p.badge)} · ${esc(p.year)}</span>
     <h2 class="modal-title" id="modal-title">${esc(p.title)}</h2>
     <p class="quest-desc">${esc(p.abstract)}</p>
@@ -721,16 +721,49 @@ function openProjectModal(id) {
     <div class="modal-metrics">
       ${p.metrics.map((m) => `<div class="modal-metric"><div class="modal-metric-val">${esc(m.value)}</div><div class="modal-metric-label">${esc(m.label)}</div></div>`).join("")}
     </div>
+    ${tabsBlock}
     <div class="modal-sub">Architecture &amp; Methodology</div>
     <ul class="modal-list">${p.methodology.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
     <div class="modal-sub">Technologies</div>
     <div class="tag-row">${p.stack.map((t) => `<span class="tag-mono">${esc(t)}</span>`).join("")}</div>
     <div class="modal-actions">
       <span class="cert-id">${esc(p.category)}</span>
-      <a class="btn btn-md btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel)}</a>
+      <a class="btn btn-primary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel.replace("→", "↗"))}</a>
     </div>`;
 
-  qsa("[data-modal-zoom]", qs("#modal-content")).forEach((trigger) =>
+  const tabBtns = qsa("[data-tab-idx]", content);
+  const codePanel = qs("#mspec-panel", content);
+  function activateSpecTab(btn) {
+    const idx = Number(btn.getAttribute("data-tab-idx"));
+    tabBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+      b.setAttribute("tabindex", active ? "0" : "-1");
+    });
+    if (codePanel && p.tabs[idx]) {
+      codePanel.setAttribute("aria-labelledby", btn.id);
+      codePanel.textContent = p.tabs[idx].code;
+    }
+  }
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => activateSpecTab(btn));
+    btn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        const next = tabBtns[(idx + 1) % tabBtns.length];
+        activateSpecTab(next);
+        next.focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+        activateSpecTab(prev);
+        prev.focus();
+      }
+    });
+  });
+
+  qsa("[data-modal-zoom]", content).forEach((trigger) =>
     trigger.addEventListener("click", () =>
       openLightbox(p.pipelineSrc, p.pipelineAlt || p.title, p.pipelineCaption || p.title)
     )
@@ -759,12 +792,14 @@ function initModal() {
     if (e.target.id === "project-modal") closeModal();
   });
   document.addEventListener("keydown", (e) => {
+    const lbOpen = qs("#image-lightbox")?.classList.contains("open");
+    const mdOpen = qs("#project-modal")?.classList.contains("open");
     if (e.key === "Escape") {
-      if (qs("#image-lightbox")?.classList.contains("open")) {
-        closeLightbox();
-      } else {
-        closeModal();
-      }
+      if (lbOpen) closeLightbox();
+      else if (mdOpen) closeModal();
+    } else if (e.key === "Tab") {
+      if (lbOpen) trapFocus(qs(".lightbox-dialog"), e);
+      else if (mdOpen) trapFocus(qs(".modal-dialog"), e);
     }
   });
 }
@@ -793,12 +828,12 @@ function initMotionAndNav() {
 
   // Kinetic Motion Studio entrance choreography
   if (!reducedMotion && motion?.animate) {
-    qsa(".hero-eyebrow, .hero-display, .hero-meta-stack, .hero-actions").forEach((el, i) => {
+    qsa(".hero-eyebrow, .hero-display, .hero-lead, .hero-actions").forEach((el, i) => {
       safeAnimate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: 0.08 * i, ease: "easeOut" });
     });
   }
   if (!reducedMotion && motion?.inView) {
-    qsa(".work-card, .more-repos-box").forEach((el) => {
+    qsa(".work-card, .more-repos-section").forEach((el) => {
       motion.inView(el, () => {
         safeAnimate(el, { opacity: [0.35, 1], y: [18, 0] }, { duration: 0.45, ease: "easeOut" });
       }, { amount: 0.05 });
