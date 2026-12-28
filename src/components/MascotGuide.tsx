@@ -21,29 +21,29 @@ const PET_SPRITES: Record<string, string> = {
 
 const PROJECT_GUIDES: Record<string, GuideEntry> = {
   "cityu-3d-motion-watermarking": {
-    tag: "01 · 3D Motion & Watermark",
+    tag: "3D Motion & Watermark",
     pose: "camera",
-    text: "Plan: recover 3D/4D karate motion from uncalibrated video & test digital watermarking robustness against common manipulations.",
+    text: "Plan: recover 4D karate pose from sparse video & test watermark robustness.",
   },
   "kaggle-umud": {
-    tag: "02 · Ultrasound CV Plan",
+    tag: "Ultrasound CV",
     pose: "camera",
-    text: "Idea: pair ResNet34 U-Nets with classical muscle geometry and leak-free LOOCV so offline gains match hidden test transfer.",
+    text: "Idea: combine ResNet34 U-Nets, classical geometry & leak-free LOOCV.",
   },
   "meme-caption-ai": {
-    tag: "03 · Meme VLM Plan",
+    tag: "Meme VLM",
     pose: "wink",
-    text: "Idea: fine-tune Qwen2-VL-7B with 4-bit QLoRA, CLIP K-Means splits to stop template leakage, and a 4-signal HumorScorer.",
+    text: "Idea: Qwen2-VL-7B 4-bit QLoRA with CLIP template splits & HumorScorer.",
   },
   "imbalanced-tabular-classification-pytorch": {
-    tag: "04 · Rare-Event ML Plan",
+    tag: "Rare-Event ML",
     pose: "sit",
-    text: "Plan: handle 17.1:1 skew with RobustScaler, PCA, inverse-weighted BCE loss, and per-fold F1 threshold calibration.",
+    text: "Plan: solve 17.1:1 skew via weighted BCE & per-fold F1 calibration.",
   },
   "finbert-lora-rag-sentiment": {
-    tag: "05 · FinBERT RAG Plan",
+    tag: "FinBERT RAG",
     pose: "jump",
-    text: "Idea: upgrade FinBERT with Weaviate RAG, a ~9 MB LoRA adapter (2.36M params), Optuna tuning, pytest, and Docker CI/CD.",
+    text: "Idea: ~9 MB LoRA adapter with Weaviate RAG, pytest & Docker CI/CD.",
   },
 };
 
@@ -51,37 +51,37 @@ const SECTION_GUIDES: Record<string, GuideEntry> = {
   top: {
     tag: "Welcome",
     pose: "wave",
-    text: "Click any project, chart, or section and I'll walk over to explain the plan & idea!",
+    text: "Click any project or section—I'll walk over with the plan behind it!",
   },
   projects: {
-    tag: "01 · Selected Work",
+    tag: "Selected work",
     pose: "camera",
-    text: "Use the filter & search bar above, or click any project card to hear its plan & idea!",
+    text: "Filter, search, or click any card for the full pipeline & specs.",
+  },
+  "scene-3d": {
+    tag: "3D Scene",
+    pose: "jump",
+    text: "Drag to orbit, scroll to zoom, or drop a .glb file to preview!",
   },
   "about-profile": {
-    tag: "02 · About & Certs",
+    tag: "About",
     pose: "sit",
-    text: "Built around honest validation and plain failure diagnosis—paired with 5 verified IBM AI credentials.",
-  },
-  benchmarks: {
-    tag: "03 · Benchmarks",
-    pose: "jump",
-    text: "Every fold shows mean ± SD with sample context so claims match real statistical evidence.",
+    text: "Evidence-first ML research + 5 verified IBM AI credentials.",
   },
   architecture: {
-    tag: "04 · The Stack",
+    tag: "Stack",
     pose: "wink",
-    text: "How the pieces connect: statistical care at the base, deep learning in the middle, health & 3D apps on top.",
+    text: "Expand any pillar to inspect Lewis's 3D vision, CV, and LLM tools.",
   },
   experience: {
-    tag: "05 · Experience",
+    tag: "Experience",
     pose: "stand",
-    text: "CityU supervised 3D/4D vision & watermarking research paired with digital analytics work at R-Digital.",
+    text: "CityU 3D vision research & R-Digital analytics background.",
   },
   contact: {
-    tag: "06 · Get In Touch",
+    tag: "Contact",
     pose: "wave",
-    text: "Open to Hong Kong public-health, medical CV, and applied AI roles—copy the email or grab the printable CV!",
+    text: "Open to Hong Kong health-data, CV & AI roles—say hi!",
   },
 };
 
@@ -120,15 +120,15 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
       pre.src = src;
     });
 
-    const isMobile = () => window.innerWidth <= 860;
+    const isMobile = () => window.innerWidth <= 720;
 
     const pet = {
       sectionId: "top",
       sleeping: false,
       walking: false,
       bubbleOpen: false,
-      posX: Math.max(10, window.innerWidth - 122),
-      posY: Math.max(92, window.innerHeight - 196),
+      posX: Math.max(10, window.innerWidth - 118),
+      posY: Math.max(92, window.innerHeight - 190),
       targetX: 0,
       targetY: 0,
       walkFrame: 0,
@@ -140,7 +140,7 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
       onArrive: null as (() => void) | null,
     };
 
-    const spriteSize = () => (isMobile() ? 82 : pet.sleeping ? 82 : 112);
+    const spriteSize = () => (isMobile() ? 78 : pet.sleeping ? 78 : 108);
 
     function setPose(key: string) {
       const src = PET_SPRITES[key] || PET_SPRITES.wave;
@@ -343,13 +343,19 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
       if (pet.sleeping || modalOpenRef.current) return;
       const target = e.target as HTMLElement | null;
       if (!target) return;
-      if (target.closest("#mascot-companion") || target.closest(".floating-top-btn")) return;
+      // Don't interrupt WebGL canvas orbiting or mascot/back-to-top buttons
+      if (
+        target.closest("#mascot-companion") ||
+        target.closest(".floating-top-btn") ||
+        target.closest(".sd-viewer-canvas")
+      ) {
+        return;
+      }
 
-      // Opening modal/lightbox or pressing Zoom/Read Case Study retreats mascot cleanly
       if (
         target.closest("[data-slot='dialog-content']") ||
-        target.closest(".project-media img") ||
-        target.textContent?.includes("Read Case Study") ||
+        target.closest(".sd-work-plate") ||
+        target.textContent?.includes("Case study") ||
         target.textContent?.includes("Zoom")
       ) {
         clearPendingTimers();
@@ -416,7 +422,7 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
     sleepBtn.addEventListener("click", onSleep);
     spriteBtn.addEventListener("click", onSpriteClick);
 
-    const initEdge = getClosestEdgeTarget(window.innerWidth - 122, window.innerHeight - 196);
+    const initEdge = getClosestEdgeTarget(window.innerWidth - 118, window.innerHeight - 190);
     pet.posX = initEdge.x;
     pet.posY = initEdge.y;
     wrap.classList.toggle("facing-left", !initEdge.goLeft);
@@ -460,7 +466,7 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
           </button>
         </div>
         <p ref={textRef} id="mascot-bubble-text" className="mascot-bubble-text">
-          Click any project, chart, or section and I&apos;ll walk over to explain the plan &amp; idea!
+          Click any project or section—I&apos;ll walk over with the plan behind it!
         </p>
         <span className="mascot-bubble-tail" aria-hidden="true" />
       </div>
@@ -480,8 +486,8 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
           className="mascot-img"
           src="assets/pet/wave.webp"
           alt="Lewis's cartoon civet mascot holding a camera"
-          width={112}
-          height={112}
+          width={108}
+          height={108}
           decoding="async"
         />
       </button>

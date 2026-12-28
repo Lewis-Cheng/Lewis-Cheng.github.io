@@ -9,13 +9,20 @@ import {
 } from "@/components/ui/timeline";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
 
+const SHORT_EXP: Record<string, string> = {
+  "Undergraduate Research Assistant (Supervised Research)":
+    "Sparse 3D/4D motion recovery (kata karate), joint-orientation evaluation, and watermarking robustness experiments.",
+  "Digital Marketing Intern":
+    "Campaign analytics, webpage development, SEO/SEM reporting, and Excel data analysis.",
+};
+
 export function ExperienceSection() {
   return (
     <section id="experience" className="sd-section" aria-label="Experience and education">
       <div className="sd-wrap">
         <div className="sd-two-col">
           <div>
-            <h2 className="sd-h2" style={{ marginBottom: "1.75rem" }}>
+            <h2 className="sd-h2" style={{ marginBottom: "1.5rem" }}>
               Experience
             </h2>
             <Timeline orientation="vertical">
@@ -29,16 +36,10 @@ export function ExperienceSection() {
                     <TimelineTime>{ex.period}</TimelineTime>
                     <TimelineTitle>{ex.role}</TimelineTitle>
                     <TimelineDescription>
-                      <div style={{ fontWeight: 500, color: "var(--sd-fg)", marginBottom: "0.35rem" }}>
-                        {ex.organization}
-                        {ex.localName ? ` · ${ex.localName}` : ""} · {ex.location}
+                      <div style={{ fontWeight: 500, color: "var(--sd-fg)", marginBottom: "0.25rem" }}>
+                        {ex.organization} · {ex.location}
                       </div>
-                      <div>{ex.description}</div>
-                      <div className="sd-tag-line">
-                        {ex.skills.map((s) => (
-                          <span key={s}>{s}</span>
-                        ))}
-                      </div>
+                      <div>{SHORT_EXP[ex.role] ?? ex.description}</div>
                     </TimelineDescription>
                   </TimelineItem>
                 );
@@ -47,7 +48,7 @@ export function ExperienceSection() {
           </div>
 
           <div>
-            <h2 className="sd-h2" style={{ marginBottom: "1.75rem" }}>
+            <h2 className="sd-h2" style={{ marginBottom: "1.5rem" }}>
               Education
             </h2>
             {PORTFOLIO_DATA.education.map((e) => (
@@ -58,12 +59,12 @@ export function ExperienceSection() {
                 <h3>{e.degree}</h3>
                 <div className="sd-edu-school">{e.institution}</div>
                 <p className="sd-bio-p" style={{ margin: 0 }}>
-                  {e.details}
+                  Top-10% Capstone in CV &amp; geometric modeling · 3D Vision, GenAI, LLMs, Statistics.
                 </p>
               </article>
             ))}
 
-            <span className="sd-mono-label" style={{ display: "block", marginBottom: "0.6rem" }}>
+            <span className="sd-mono-label" style={{ display: "block", marginBottom: "0.5rem" }}>
               Target focus
             </span>
             {PORTFOLIO_DATA.profile.targetRoles.map((r) => (

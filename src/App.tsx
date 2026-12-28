@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/ui/navbar";
 import { AboutSection } from "@/components/AboutSection";
-import { BenchmarksSection } from "@/components/BenchmarksSection";
 import { ContactSection } from "@/components/ContactSection";
 import { DiagramLightbox, type LightboxImage } from "@/components/DiagramLightbox";
 import { ExperienceSection } from "@/components/ExperienceSection";
@@ -10,17 +9,24 @@ import { HeroSection } from "@/components/HeroSection";
 import { MascotGuide } from "@/components/MascotGuide";
 import { ProjectDialog } from "@/components/ProjectDialog";
 import { ProjectsSection } from "@/components/ProjectsSection";
+import { SceneSection } from "@/components/SceneSection";
 import { StackSection } from "@/components/StackSection";
 import { type FlagshipProject } from "@/data/portfolioData";
 import { scrollSpy, scrollToSection } from "@/lib/sodium-scroll-spy";
 
 const NAV_ITEMS = [
   { id: "projects", label: "Work", href: "#projects" },
-  { id: "benchmarks", label: "Benchmarks", href: "#benchmarks" },
+  { id: "scene-3d", label: "3D Scene", href: "#scene-3d" },
   { id: "architecture", label: "Stack", href: "#architecture" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "contact", label: "Contact", href: "#contact" },
 ];
+
+const LC_MARK = (
+  <span className="sd-monogram" aria-hidden="true">
+    LC
+  </span>
+);
 
 export default function App() {
   const [activeSection, setActiveSection] = useState("top");
@@ -31,7 +37,7 @@ export default function App() {
 
   useEffect(() => {
     return scrollSpy(
-      ["top", "projects", "about-profile", "benchmarks", "architecture", "experience", "contact"],
+      ["top", "projects", "scene-3d", "about-profile", "architecture", "experience", "contact"],
       setActiveSection
     );
   }, []);
@@ -68,7 +74,7 @@ export default function App() {
         <Navbar
           name="Lewis Cheng"
           href="#top"
-          avatar={{ src: "assets/images/lewis-portrait.jpg", alt: "" }}
+          logo={LC_MARK}
           items={NAV_ITEMS}
           current={activeSection}
           onNavigate={(id) => {
@@ -76,7 +82,7 @@ export default function App() {
             scrollToSection(id);
           }}
           actions={[{ id: "cv", label: "CV ↗", href: "cv.html", variant: "outline" }]}
-          status={{ label: "Available for work", status: "success" }}
+          status={{ label: "Available", status: "success" }}
           time={{ timeZone: "Asia/Hong_Kong", city: "Hong Kong" }}
           theme={{ storageKey: "lewis-sodium-theme" }}
           motion="pill"
@@ -88,8 +94,8 @@ export default function App() {
             onOpenProject={setActiveProject}
             onZoomDiagram={(src, alt, caption) => setLightboxImage({ src, alt, caption })}
           />
+          <SceneSection />
           <AboutSection />
-          <BenchmarksSection />
           <StackSection />
           <ExperienceSection />
           <ContactSection />

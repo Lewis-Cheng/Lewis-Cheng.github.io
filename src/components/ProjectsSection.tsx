@@ -6,6 +6,24 @@ import { PORTFOLIO_DATA, type FlagshipProject } from "@/data/portfolioData";
 
 type DomainFilter = "all" | "vision" | "nlp" | "ml";
 
+const SHORT_SUMMARIES: Record<string, string> = {
+  "cityu-3d-motion-watermarking": "Sparse 3D/4D motion recovery & watermarking robustness.",
+  "kaggle-umud": "ResNet34 U-Net ultrasound geometry with leak-free LOOCV.",
+  "meme-caption-ai": "Qwen2-VL-7B 4-bit QLoRA with CLIP splits & HumorScorer.",
+  "imbalanced-tabular-classification-pytorch": "17.1:1 rare-event MLP with weighted BCE & F1 tuning.",
+  "finbert-lora-rag-sentiment": "FinBERT LoRA (~9 MB) with Weaviate RAG, pytest & Docker.",
+};
+
+const SHORT_REPO_NOTES: Record<string, string> = {
+  "hk-border-traffic-analytics": "11,210 daily HK border records (2021–2024).",
+  "speaker-recognition-conformer-voxceleb": "Custom 6-layer Conformer on 600 speakers.",
+  "nerf-gan-eg3d-distillation-losses": "Smooth L1 + VGG16 distillation atop EG3D.",
+  "sentiment-analysis-phrased-w2v-bilstm": "100k-text corpus · 90.70% ± 0.60% 5-fold CV.",
+  "flower-classification-moco-resnet50": "MoCo v2 contrastive SSL + 6-fold CV.",
+  "llm-esr-sequential-recommendation-toys": "Sequential RecSys with MiniLM embeddings.",
+  "aapl-arima-lstm-option-pricing": "Hybrid ARIMA-LSTM & Monte Carlo GBM pricing.",
+};
+
 interface ProjectsSectionProps {
   onOpenProject: (project: FlagshipProject) => void;
   onZoomDiagram: (src: string, alt: string, caption: string) => void;
@@ -37,12 +55,7 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
     <section id="projects" className="sd-section" aria-label="Selected work">
       <div className="sd-wrap">
         <div className="sd-section-head">
-          <div>
-            <h2 className="sd-h2">Selected work</h2>
-            <p className="sd-sub">
-              Five flagship pipelines across 3D vision, biomedical ultrasound, multimodal QLoRA, rare-event ML, and production RAG.
-            </p>
-          </div>
+          <h2 className="sd-h2">Selected work</h2>
 
           <div className="sd-work-controls">
             <div id="project-filters">
@@ -53,21 +66,21 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
                 size="sm"
               >
                 <SegmentedControlItem value="all">All</SegmentedControlItem>
-                <SegmentedControlItem value="vision">3D &amp; Med CV</SegmentedControlItem>
+                <SegmentedControlItem value="vision">3D &amp; CV</SegmentedControlItem>
                 <SegmentedControlItem value="nlp">VLM &amp; NLP</SegmentedControlItem>
-                <SegmentedControlItem value="ml">Tabular ML</SegmentedControlItem>
+                <SegmentedControlItem value="ml">Tabular</SegmentedControlItem>
               </SegmentedControl>
             </div>
 
             <div className="sd-search-box">
               <label htmlFor="work-search" className="sr-only">
-                Search projects and repositories
+                Search projects
               </label>
               <InputGroup>
                 <Input
                   id="work-search"
                   size="sm"
-                  placeholder="Search stack or task..."
+                  placeholder="Search..."
                   value={query}
                   onValueChange={setQuery}
                 />
@@ -94,21 +107,10 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
 
                   <div className="sd-work-head">
                     <h3 className="sd-work-title">{p.title}</h3>
-                    <span className="sd-work-meta">
-                      {p.category.split(" ")[0]} / {p.year.slice(-4)}
-                    </span>
+                    <span className="sd-work-meta">{p.year.slice(-4)}</span>
                   </div>
 
-                  <p className="sd-work-desc">{p.oneLiner}</p>
-
-                  <div className="sd-work-kpi">
-                    {p.kpis.map((k, i) => (
-                      <span key={k.lbl}>
-                        {i > 0 && " · "}
-                        {k.val} <span>({k.lbl})</span>
-                      </span>
-                    ))}
-                  </div>
+                  <p className="sd-work-desc">{SHORT_SUMMARIES[p.id] ?? p.oneLiner}</p>
 
                   <div className="sd-work-actions">
                     <button type="button" className="sd-text-link" onClick={() => onOpenProject(p)}>
@@ -119,7 +121,7 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
                       className="sd-text-link"
                       onClick={() => onZoomDiagram(p.pipelineSrc, p.pipelineAlt, p.pipelineCaption)}
                     >
-                      Zoom diagram
+                      Zoom
                     </button>
                     <a className="sd-text-link" href={p.url} target="_blank" rel="noopener noreferrer">
                       GitHub ↗
@@ -131,7 +133,7 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
           </ul>
         ) : (
           <div className="sd-empty">
-            <p>No projects match &ldquo;{query}&rdquo;.</p>
+            <p>No matches for &ldquo;{query}&rdquo;.</p>
             <Button
               variant="outline"
               size="sm"
@@ -140,15 +142,15 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
                 setQuery("");
               }}
             >
-              Reset filter
+              Reset
             </Button>
           </div>
         )}
 
         <div className="sd-ledger-block">
           <div className="sd-ledger-head">
-            <h3 className="sd-h2" style={{ fontSize: "1.15rem" }}>
-              Additional repositories
+            <h3 className="sd-mono-label" style={{ margin: 0 }}>
+              More repositories
             </h3>
             <a
               className="sd-text-link"
@@ -156,7 +158,7 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
               target="_blank"
               rel="noopener noreferrer"
             >
-              All repositories on GitHub ↗
+              GitHub ↗
             </a>
           </div>
           <ul className="sd-ledger">
@@ -164,7 +166,7 @@ export function ProjectsSection({ onOpenProject, onZoomDiagram }: ProjectsSectio
               <li key={r.name}>
                 <a className="sd-ledger-row" href={r.url} target="_blank" rel="noopener noreferrer">
                   <span className="sd-ledger-title">{r.title} ↗</span>
-                  <span className="sd-ledger-detail">{r.note}</span>
+                  <span className="sd-ledger-detail">{SHORT_REPO_NOTES[r.name] ?? r.note}</span>
                   <span className="sd-ledger-tag">{r.tag}</span>
                 </a>
               </li>
