@@ -1072,7 +1072,7 @@ function initMotionButtons() {
   }
 }
 
-// ---------- Interactive Cartoon Mascot Guide (Walk Cycle + Mouse-Seeking + Comic Bubble) ----------
+// ---------- Interactive Cartoon Mascot Guide (Click-Driven + 4s Auto-Close + Closest-Edge Retreat) ----------
 function initMascotGuide() {
   const wrap = qs("#mascot-companion");
   const img = qs("#mascot-img");
@@ -1100,65 +1100,135 @@ function initMascotGuide() {
     pre.src = src;
   });
 
+  const PROJECT_GUIDES = {
+    "cityu-3d-motion-watermarking": {
+      tag: "01 · 3D Motion & Watermark",
+      pose: "camera",
+      text: "Plan: recover 3D/4D karate motion from uncalibrated video & test digital watermarking robustness against common manipulations.",
+    },
+    "kaggle-umud": {
+      tag: "02 · Ultrasound CV Plan",
+      pose: "camera",
+      text: "Idea: pair ResNet34 U-Nets with classical muscle geometry and leak-free LOOCV so offline gains match hidden test transfer.",
+    },
+    "meme-caption-ai": {
+      tag: "03 · Meme VLM Plan",
+      pose: "wink",
+      text: "Idea: fine-tune Qwen2-VL-7B with 4-bit QLoRA, CLIP K-Means splits to stop template leakage, and a 4-signal HumorScorer.",
+    },
+    "imbalanced-tabular-classification-pytorch": {
+      tag: "04 · Rare-Event ML Plan",
+      pose: "sit",
+      text: "Plan: handle 17.1:1 skew with RobustScaler, PCA, inverse-weighted BCE loss, and per-fold F1 threshold calibration.",
+    },
+    "finbert-lora-rag-sentiment": {
+      tag: "05 · FinBERT RAG Plan",
+      pose: "jump",
+      text: "Idea: upgrade FinBERT with Weaviate RAG, a ~9 MB LoRA adapter (2.36M params), Optuna tuning, pytest, and Docker CI/CD.",
+    },
+  };
+
+  const FILTER_GUIDES = {
+    all: {
+      tag: "Filter · All 5 Systems",
+      pose: "wave",
+      text: "Showing all five flagship projects across 3D/medical vision, multimodal VLM/NLP, and rare-event statistical ML.",
+    },
+    vision: {
+      tag: "Filter · 3D & Medical CV",
+      pose: "camera",
+      text: "Focus on geometric vision: sparse 4D human motion recovery and biomedical ultrasound segmentation pipelines.",
+    },
+    nlp: {
+      tag: "Filter · Multimodal & NLP",
+      pose: "wink",
+      text: "Focus on parameter-efficient transformers: Qwen2-VL-7B humor QLoRA and FinBERT LoRA with Weaviate RAG.",
+    },
+    ml: {
+      tag: "Filter · Statistical ML",
+      pose: "sit",
+      text: "Focus on rare-event risk modeling under severe 17.1:1 imbalance using calibrated thresholds instead of raw accuracy.",
+    },
+  };
+
+  const BENCH_GUIDES = {
+    accuracy: {
+      tag: "Bench · Task Scores",
+      pose: "jump",
+      text: "Plan: compare each model against honest dataset-specific baselines instead of mixing unrelated tasks on one curve.",
+    },
+    efficiency: {
+      tag: "Bench · LoRA Footprint",
+      pose: "wink",
+      text: "Idea: highlight real update & storage savings (97.85% fewer trainable params, ~9 MB adapter) plus serving latency.",
+    },
+    scale: {
+      tag: "Bench · Corpus Scale",
+      pose: "stand",
+      text: "Context across public mobility, speech, tabular, and NLP datasets ranging from 2.5k days to 100k+ text samples.",
+    },
+  };
+
   const SECTION_GUIDES = {
     top: {
       tag: "Welcome",
       pose: "wave",
-      text: "Hi! I'm Lewis's guide. Move into any section and I'll walk over with a quick tour.",
+      text: "Click any project, chart, or section and I'll walk over to explain the plan & idea!",
     },
     projects: {
       tag: "01 · Selected Work",
       pose: "camera",
-      text: "Try the filter buttons above! Click any diagram to zoom, or open a full case study for code & metrics.",
+      text: "Each card maps a real problem to a leak-free pipeline. Click a card to hear its plan, or zoom any diagram!",
     },
     "about-profile": {
       tag: "02 · About & Certs",
       pose: "sit",
-      text: "CityU Data Science grad focused on honest validation—plus 5 verified IBM AI credentials on the right.",
+      text: "Built around honest validation and plain failure diagnosis—paired with 5 verified IBM AI credentials.",
     },
     benchmarks: {
       tag: "03 · Benchmarks",
       pose: "jump",
-      text: "Switch Task Scores, LoRA Footprint, or Corpus Scale! Every fold reports mean ± SD with baseline context.",
+      text: "Every fold shows mean ± SD with sample context so claims match real statistical evidence.",
     },
     architecture: {
       tag: "04 · The Stack",
       pose: "wink",
-      text: "Expand any domain pillar around the core stack to explore 3D vision, medical CV, LLM/RAG & MLOps.",
+      text: "How the pieces connect: statistical care at the base, deep learning in the middle, health & 3D apps on top.",
     },
     experience: {
       tag: "05 · Experience",
       pose: "stand",
-      text: "CityU supervised 3D/4D vision & watermarking research paired with digital analytics at R-Digital.",
+      text: "CityU supervised 3D/4D vision & watermarking research paired with digital analytics work at R-Digital.",
     },
     contact: {
       tag: "06 · Get In Touch",
       pose: "wave",
-      text: "Open to Hong Kong public-health, medical CV, and applied AI roles. Grab the printable CV or say hello!",
+      text: "Open to Hong Kong public-health, medical CV, and applied AI roles—click Copy Email or grab the printable CV!",
     },
   };
 
   const WALK_SEQ = ["walk-1", "walk-2", "walk-3", "walk-2"];
+  const SPEAK_MS = 4000;
+  const WALK_SPEED = 360; // px/sec brisk stroll
   const isMobile = () => window.innerWidth <= 860;
-  const spriteSize = () => (isMobile() ? 82 : state.sleeping ? 82 : 112);
+  const spriteSize = () => (isMobile() ? 82 : pet.sleeping ? 82 : 112);
 
-  let state = {
+  const pet = {
     sectionId: "top",
     sleeping: false,
     walking: false,
     bubbleOpen: false,
-    posX: Math.max(20, window.innerWidth - 156),
-    posY: Math.max(96, window.innerHeight - 146),
-    targetX: Math.max(20, window.innerWidth - 156),
-    targetY: Math.max(96, window.innerHeight - 146),
-    mouseX: window.innerWidth * 0.65,
-    mouseY: window.innerHeight * 0.45,
+    posX: Math.max(10, window.innerWidth - 122),
+    posY: Math.max(92, window.innerHeight - 196),
+    targetX: Math.max(10, window.innerWidth - 122),
+    targetY: Math.max(92, window.innerHeight - 196),
     walkFrame: 0,
     walkFrameTimer: 0,
-    lastSeekAt: 0,
     lastTs: 0,
     rafId: 0,
-    dwellTimer: null,
+    speakTimer: null,
+    actionToken: 0,
+    onArrive: null,
   };
 
   function setPose(key) {
@@ -1171,16 +1241,28 @@ function initMascotGuide() {
       wrap.style.transform = "";
       return;
     }
-    wrap.style.transform = `translate3d(${state.posX.toFixed(1)}px, ${state.posY.toFixed(1)}px, 0)`;
+    wrap.style.transform = `translate3d(${pet.posX.toFixed(1)}px, ${pet.posY.toFixed(1)}px, 0)`;
   }
 
   function clampPos(x, y) {
     const sz = spriteSize();
-    const minX = 16;
-    const maxX = Math.max(minX, window.innerWidth - sz - 18);
+    const minX = 10;
+    const maxX = Math.max(minX, window.innerWidth - sz - 10);
     const minY = 92; // stay cleanly below sticky 72px navbar
     const maxY = Math.max(minY, window.innerHeight - sz - 24);
     return [Math.max(minX, Math.min(maxX, x)), Math.max(minY, Math.min(maxY, y))];
+  }
+
+  function getClosestEdgeTarget(fromX = pet.posX, fromY = pet.posY) {
+    const sz = spriteSize();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const goLeft = fromX + sz / 2 < vw / 2;
+    const edgeX = goLeft ? 10 : Math.max(10, vw - sz - 10);
+    // Avoid overlapping the bottom-right Back-to-Top button when parking on the right edge
+    const edgeY = !goLeft && fromY > vh - sz - 84 ? Math.max(92, vh - sz - 84) : fromY;
+    const [cx, cy] = clampPos(edgeX, edgeY);
+    return { x: cx, y: cy, goLeft };
   }
 
   function positionBubble() {
@@ -1190,233 +1272,319 @@ function initMascotGuide() {
       return;
     }
     const vw = window.innerWidth;
-    if (state.posX < 180) bubble.classList.add("bubble-align-left");
-    else if (state.posX > vw - 290) bubble.classList.add("bubble-align-right");
-    if (state.posY < 220) bubble.classList.add("bubble-below");
+    if (pet.posX < 180) bubble.classList.add("bubble-align-left");
+    else if (pet.posX > vw - 290) bubble.classList.add("bubble-align-right");
+    if (pet.posY < 220) bubble.classList.add("bubble-below");
   }
 
-  function showBubbleFor(secId) {
-    const guide = SECTION_GUIDES[secId] || SECTION_GUIDES.top;
+  function showBubble(guide) {
     bubbleTag.textContent = guide.tag;
     bubbleText.textContent = guide.text;
     positionBubble();
     const wasHidden = bubble.hidden;
     bubble.hidden = false;
-    state.bubbleOpen = true;
+    pet.bubbleOpen = true;
     spriteBtn.setAttribute("aria-expanded", "true");
     if (wasHidden || !reducedMotion) {
-      safeAnimate(bubble, { opacity: [0, 1], scale: [0.88, 1], y: [8, 0] }, { duration: 0.26, ease: [0.22, 1.35, 0.36, 1] });
+      safeAnimate(bubble, { opacity: [0, 1], scale: [0.88, 1], y: [8, 0] }, { duration: 0.24, ease: [0.22, 1.35, 0.36, 1] });
     }
   }
 
   function hideBubble() {
     bubble.hidden = true;
-    state.bubbleOpen = false;
+    pet.bubbleOpen = false;
     spriteBtn.setAttribute("aria-expanded", "false");
   }
 
-  function stopWalkAndArrive() {
-    state.walking = false;
-    wrap.classList.remove("is-walking");
-    if (!state.sleeping) {
-      wrap.classList.add("is-idle");
-      const guide = SECTION_GUIDES[state.sectionId] || SECTION_GUIDES.top;
-      setPose(guide.pose);
-      showBubbleFor(state.sectionId);
-    }
-    if (state.rafId) {
-      cancelAnimationFrame(state.rafId);
-      state.rafId = 0;
+  function clearPendingTimers() {
+    clearTimeout(pet.speakTimer);
+    pet.speakTimer = null;
+    if (pet.rafId) {
+      cancelAnimationFrame(pet.rafId);
+      pet.rafId = 0;
     }
   }
 
-  function walkStep(ts) {
-    if (!state.walking) return;
-    if (!state.lastTs) state.lastTs = ts;
-    const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
-    state.lastTs = ts;
+  function walkTo(tx, ty, onArrive) {
+    const [cx, cy] = clampPos(tx, ty);
+    pet.targetX = cx;
+    pet.targetY = cy;
+    pet.onArrive = onArrive || null;
 
-    const dx = state.targetX - state.posX;
-    const dy = state.targetY - state.posY;
-    const dist = Math.hypot(dx, dy);
-
-    if (dist <= 10) {
-      state.posX = state.targetX;
-      state.posY = state.targetY;
-      applyTransform();
-      stopWalkAndArrive();
+    if (isMobile() || reducedMotion || Math.hypot(cx - pet.posX, cy - pet.posY) <= 12) {
+      if (!isMobile()) {
+        pet.posX = cx;
+        pet.posY = cy;
+        applyTransform();
+      }
+      pet.walking = false;
+      wrap.classList.remove("is-walking");
+      if (pet.onArrive) {
+        const cb = pet.onArrive;
+        pet.onArrive = null;
+        cb();
+      }
       return;
     }
 
-    const speed = 320; // px/sec brisk cute stroll
-    const step = Math.min(dist, speed * dt);
-    state.posX += (dx / dist) * step;
-    state.posY += (dy / dist) * step;
+    wrap.classList.remove("is-idle");
+    wrap.classList.add("is-walking");
+    pet.walking = true;
+    pet.walkFrame = 0;
+    pet.walkFrameTimer = 0;
+    pet.lastTs = 0;
+    setPose(WALK_SEQ[0]);
+    if (pet.rafId) cancelAnimationFrame(pet.rafId);
+    pet.rafId = requestAnimationFrame(walkStep);
+  }
+
+  function walkStep(ts) {
+    if (!pet.walking) return;
+    if (!pet.lastTs) pet.lastTs = ts;
+    const dt = Math.min(0.05, (ts - pet.lastTs) / 1000);
+    pet.lastTs = ts;
+
+    const dx = pet.targetX - pet.posX;
+    const dy = pet.targetY - pet.posY;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist <= 10) {
+      pet.posX = pet.targetX;
+      pet.posY = pet.targetY;
+      applyTransform();
+      pet.walking = false;
+      wrap.classList.remove("is-walking");
+      pet.rafId = 0;
+      if (pet.onArrive) {
+        const cb = pet.onArrive;
+        pet.onArrive = null;
+        cb();
+      }
+      return;
+    }
+
+    const step = Math.min(dist, WALK_SPEED * dt);
+    pet.posX += (dx / dist) * step;
+    pet.posY += (dy / dist) * step;
     applyTransform();
 
     if (dx < -4) wrap.classList.add("facing-left");
     else if (dx > 4) wrap.classList.remove("facing-left");
 
-    state.walkFrameTimer += dt * 1000;
-    if (state.walkFrameTimer >= 135) {
-      state.walkFrameTimer = 0;
-      state.walkFrame = (state.walkFrame + 1) % WALK_SEQ.length;
-      setPose(WALK_SEQ[state.walkFrame]);
+    pet.walkFrameTimer += dt * 1000;
+    if (pet.walkFrameTimer >= 130) {
+      pet.walkFrameTimer = 0;
+      pet.walkFrame = (pet.walkFrame + 1) % WALK_SEQ.length;
+      setPose(WALK_SEQ[pet.walkFrame]);
     }
 
-    state.rafId = requestAnimationFrame(walkStep);
+    pet.rafId = requestAnimationFrame(walkStep);
   }
 
-  function walkTowardMouse(secId, force = false) {
-    if (state.sleeping) return;
-    const now = performance.now();
-    if (!force && now - state.lastSeekAt < 650) return;
-    state.lastSeekAt = now;
-    if (secId) state.sectionId = secId;
+  function retreatToClosestEdge(token) {
+    if (pet.sleeping || token !== pet.actionToken) return;
+    hideBubble();
+    if (isMobile()) {
+      wrap.classList.remove("is-walking", "facing-left");
+      wrap.classList.add("is-idle");
+      setPose("stand");
+      return;
+    }
+    const edge = getClosestEdgeTarget(pet.posX, pet.posY);
+    walkTo(edge.x, edge.y, () => {
+      if (pet.sleeping || token !== pet.actionToken) return;
+      wrap.classList.add("is-idle");
+      // Face gently inward toward page content while parked on the edge
+      wrap.classList.toggle("facing-left", !edge.goLeft);
+      setPose("stand");
+    });
+  }
 
-    if (isMobile() || reducedMotion) {
-      const guide = SECTION_GUIDES[state.sectionId] || SECTION_GUIDES.top;
-      setPose(guide.pose);
-      showBubbleFor(state.sectionId);
+  function speakAndRetreat(guide, nearX, nearY) {
+    if (pet.sleeping) return;
+    clearPendingTimers();
+    const token = ++pet.actionToken;
+    hideBubble();
+
+    const startSpeech = () => {
+      if (pet.sleeping || token !== pet.actionToken) return;
+      wrap.classList.add("is-idle");
+      if (!isMobile()) {
+        wrap.classList.toggle("facing-left", pet.posX > window.innerWidth * 0.65);
+      }
+      setPose(guide.pose || "wave");
+      showBubble(guide);
+      pet.speakTimer = setTimeout(() => retreatToClosestEdge(token), SPEAK_MS);
+    };
+
+    if (isMobile() || nearX == null || nearY == null) {
+      startSpeech();
       return;
     }
 
     const vw = window.innerWidth;
-    const offsetX = state.mouseX > vw * 0.62 ? -138 : 42;
-    const offsetY = -36;
-    const [tx, ty] = clampPos(state.mouseX + offsetX, state.mouseY + offsetY);
-    state.targetX = tx;
-    state.targetY = ty;
+    const offsetX = nearX > vw * 0.5 ? -136 : 42;
+    const offsetY = -46;
+    walkTo(nearX + offsetX, nearY + offsetY, startSpeech);
+  }
 
-    if (Math.hypot(tx - state.posX, ty - state.posY) <= 14) {
-      stopWalkAndArrive();
+  function findVisibleSectionId() {
+    const probeY = window.innerHeight * 0.4;
+    for (const s of qsa("main section[id]")) {
+      const r = s.getBoundingClientRect();
+      if (r.top <= probeY && r.bottom >= probeY) return s.id;
+    }
+    return pet.sectionId || "top";
+  }
+
+  function resolveClickContext(target) {
+    if (!target || typeof target.closest !== "function") return null;
+
+    // 1. Opening modal or full-screen lightbox: tuck away at closest edge immediately
+    if (target.closest("[data-open-project], [data-zoom-media], .modal-backdrop, .lightbox-backdrop")) {
+      return { retreatOnly: true };
+    }
+
+    // 2. Project filter buttons
+    const filterBtn = target.closest("#project-filters [data-filter]");
+    if (filterBtn) {
+      const key = filterBtn.getAttribute("data-filter");
+      if (FILTER_GUIDES[key]) return { guide: FILTER_GUIDES[key], sectionId: "projects" };
+    }
+
+    // 3. Benchmark switcher buttons
+    const benchBtn = target.closest("#bench-switcher [data-bench]");
+    if (benchBtn) {
+      const key = benchBtn.getAttribute("data-bench");
+      if (BENCH_GUIDES[key]) return { guide: BENCH_GUIDES[key], sectionId: "benchmarks" };
+    }
+
+    // 4. Specific flagship project card
+    const projCard = target.closest("[data-project-id]");
+    if (projCard) {
+      const pid = projCard.getAttribute("data-project-id");
+      if (PROJECT_GUIDES[pid]) return { guide: PROJECT_GUIDES[pid], sectionId: "projects" };
+    }
+
+    // 5. Supporting open-source repo row
+    const repoRow = target.closest(".mini-repo-row");
+    if (repoRow) {
+      const title = qs(".mini-repo-title", repoRow)?.textContent?.replace("↗", "").trim() || "Open-Source Repo";
+      const note = qs(".mini-repo-note", repoRow)?.textContent?.trim() || "";
+      return {
+        guide: {
+          tag: "Supporting Repo",
+          pose: "wink",
+          text: note ? `${title}: ${note}` : `Opening ${title} on GitHub!`,
+        },
+        sectionId: "projects",
+      };
+    }
+
+    // 6. Stack accordion pillar
+    const pillar = target.closest(".accordion-pill");
+    if (pillar) {
+      const title = qs(".accordion-trigger span", pillar)?.textContent?.trim() || "Core Stack";
+      return {
+        guide: {
+          tag: "04 · Stack Pillar",
+          pose: "wink",
+          text: `${title} — part of Lewis's end-to-end plan connecting statistics, deep learning, and applied AI.`,
+        },
+        sectionId: "architecture",
+      };
+    }
+
+    // 7. Any section fallback (never skips a section because it triggers directly from click!)
+    const sec = target.closest("main section[id]");
+    const secId = sec?.id || findVisibleSectionId();
+    return {
+      guide: SECTION_GUIDES[secId] || SECTION_GUIDES.top,
+      sectionId: secId,
+    };
+  }
+
+  // Click anywhere on page: walk near the click, explain the plan & idea for 4s, then retreat to closest edge
+  document.addEventListener("click", (e) => {
+    if (pet.sleeping) return;
+    if (e.target.closest("#mascot-companion")) return;
+    if (e.target.closest("#back-to-top-btn")) return;
+
+    const modalOpen = qs("#project-modal")?.classList.contains("open");
+    const lbOpen = qs("#image-lightbox")?.classList.contains("open");
+    if (modalOpen || lbOpen) return;
+
+    const ctx = resolveClickContext(e.target);
+    if (!ctx) return;
+
+    if (ctx.retreatOnly) {
+      clearPendingTimers();
+      const token = ++pet.actionToken;
+      retreatToClosestEdge(token);
       return;
     }
 
-    hideBubble();
-    wrap.classList.remove("is-idle");
-    wrap.classList.add("is-walking");
-    state.walking = true;
-    state.walkFrame = 0;
-    state.walkFrameTimer = 0;
-    state.lastTs = 0;
-    setPose(WALK_SEQ[0]);
-    if (!state.rafId) state.rafId = requestAnimationFrame(walkStep);
-  }
-
-  // Track cursor cleanly & gently follow after a calm 1.6s dwell if cursor moved far away
-  window.addEventListener(
-    "pointermove",
-    (e) => {
-      if (e.pointerType === "touch") return;
-      state.mouseX = e.clientX;
-      state.mouseY = e.clientY;
-      clearTimeout(state.dwellTimer);
-      if (state.sleeping || isMobile() || reducedMotion) return;
-      state.dwellTimer = setTimeout(() => {
-        const dist = Math.hypot(state.mouseX - (state.posX + 56), state.mouseY - (state.posY + 56));
-        if (dist > 310 && performance.now() - state.lastSeekAt > 1800) {
-          walkTowardMouse(state.sectionId, false);
-        }
-      }, 1600);
-    },
-    { passive: true }
-  );
-
-  window.addEventListener("resize", () => {
-    const [cx, cy] = clampPos(state.posX, state.posY);
-    state.posX = cx;
-    state.posY = cy;
-    applyTransform();
-    if (state.bubbleOpen) positionBubble();
+    pet.sectionId = ctx.sectionId;
+    speakAndRetreat(ctx.guide, e.clientX, e.clientY);
   });
 
-  // Active-section detector using a viewport probe line (works reliably for very tall sections like #projects)
-  const sections = qsa("main section[id]");
-  if (sections.length) {
-    let scrollTick = false;
-    function detectActiveSection() {
-      scrollTick = false;
-      const probeY = window.innerHeight * 0.38;
-      let activeId = state.sectionId;
-      for (const s of sections) {
-        const r = s.getBoundingClientRect();
-        if (r.top <= probeY && r.bottom >= probeY) {
-          activeId = s.id;
-          break;
-        }
-      }
-      if (activeId !== state.sectionId) {
-        walkTowardMouse(activeId, true);
-      }
-    }
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!scrollTick) {
-          scrollTick = true;
-          requestAnimationFrame(detectActiveSection);
-        }
-      },
-      { passive: true }
-    );
-  }
+  window.addEventListener("resize", () => {
+    const [cx, cy] = clampPos(pet.posX, pet.posY);
+    pet.posX = cx;
+    pet.posY = cy;
+    applyTransform();
+    if (pet.bubbleOpen) positionBubble();
+  });
 
-  // Sleep / dismiss button
+  // Sleep / rest button: hide bubble and park peacefully on closest edge
   sleepBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    state.sleeping = true;
-    state.walking = false;
-    if (state.rafId) {
-      cancelAnimationFrame(state.rafId);
-      state.rafId = 0;
-    }
+    clearPendingTimers();
+    ++pet.actionToken;
+    pet.sleeping = true;
+    pet.walking = false;
     hideBubble();
     wrap.classList.remove("is-walking", "is-idle", "facing-left");
     wrap.classList.add("is-sleeping");
     setPose("sleep");
     if (!isMobile()) {
-      const [dx, dy] = clampPos(16, window.innerHeight - 104);
-      state.posX = dx;
-      state.posY = dy;
+      const edge = getClosestEdgeTarget(pet.posX, pet.posY);
+      pet.posX = edge.x;
+      pet.posY = edge.y;
       applyTransform();
     }
     showToast("Guide mascot is resting — click it anytime to wake up!");
   });
 
-  // Click mascot: wake up OR happy jump + toggle/refresh comic guide bubble
-  spriteBtn.addEventListener("click", () => {
-    if (state.sleeping) {
-      state.sleeping = false;
+  // Click mascot directly: wake up OR hop + explain current visible section for 4s, then retreat
+  spriteBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (pet.sleeping) {
+      pet.sleeping = false;
       wrap.classList.remove("is-sleeping");
       wrap.classList.add("is-idle");
-      setPose("jump");
-      walkTowardMouse(state.sectionId, true);
-      return;
     }
-    if (state.bubbleOpen) {
-      hideBubble();
-      safeAnimate(img, { y: [0, -10, 0] }, { duration: 0.32, ease: "easeOut" });
-    } else {
-      const guide = SECTION_GUIDES[state.sectionId] || SECTION_GUIDES.top;
-      setPose("jump");
-      showBubbleFor(state.sectionId);
-      safeAnimate(img, { y: [0, -14, 0] }, { duration: 0.38, ease: [0.22, 1.4, 0.36, 1] });
-      setTimeout(() => {
-        if (!state.walking && !state.sleeping) setPose(guide.pose);
-      }, 680);
-    }
+    const secId = findVisibleSectionId();
+    pet.sectionId = secId;
+    const guide = SECTION_GUIDES[secId] || SECTION_GUIDES.top;
+    speakAndRetreat(guide, null, null);
+    safeAnimate(img, { y: [0, -12, 0] }, { duration: 0.34, ease: [0.22, 1.4, 0.36, 1] });
   });
 
-  // Initial calm placement at bottom-right hero area with greeting after brief beat
-  const [initX, initY] = clampPos(window.innerWidth - 154, window.innerHeight - 148);
-  state.posX = initX;
-  state.posY = initY;
+  // Initial calm welcome parked on right edge: speaks for 4s, closes bubble, rests facing inward
+  const initEdge = getClosestEdgeTarget(window.innerWidth - 122, window.innerHeight - 196);
+  pet.posX = initEdge.x;
+  pet.posY = initEdge.y;
+  wrap.classList.toggle("facing-left", !initEdge.goLeft);
   applyTransform();
   setPose("wave");
+  const initToken = ++pet.actionToken;
   setTimeout(() => {
-    if (!state.sleeping && !state.walking) showBubbleFor("top");
-  }, 650);
+    if (!pet.sleeping && initToken === pet.actionToken) {
+      showBubble(SECTION_GUIDES.top);
+      pet.speakTimer = setTimeout(() => retreatToClosestEdge(initToken), SPEAK_MS);
+    }
+  }, 550);
 }
 
 // ---------- Boot ----------
