@@ -1677,10 +1677,258 @@ button { cursor: pointer; }
   display: none;
 }
 
+/* ==========================================================================
+   INTERACTIVE MASCOT PET & COMIC CHAT BLOCK (QuestUI Parchment + Gold Ink)
+   ========================================================================== */
+.mascot-companion {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 145;
+  pointer-events: none;
+  will-change: transform;
+  user-select: none;
+}
+
+.mascot-sprite-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 112px;
+  height: 112px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: grid;
+  place-items: end center;
+  cursor: pointer;
+  transition: width 220ms ease, height 220ms ease;
+}
+
+.mascot-sprite-btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 4px;
+  border-radius: var(--r-md);
+}
+
+.mascot-shadow {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: 64px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(12, 6, 3, 0.56);
+  transform: translateX(-50%);
+  filter: blur(3px);
+  pointer-events: none;
+  transition: transform 200ms ease, opacity 200ms ease;
+}
+
+.mascot-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.42));
+  transform-origin: center bottom;
+  transition: transform 140ms ease;
+}
+
+.mascot-companion.facing-left .mascot-img {
+  transform: scaleX(-1);
+}
+
+.mascot-companion.is-walking .mascot-img {
+  animation: petStepBob 270ms ease-in-out infinite;
+}
+
+.mascot-companion.facing-left.is-walking .mascot-img {
+  animation: petStepBobLeft 270ms ease-in-out infinite;
+}
+
+.mascot-companion.is-idle .mascot-img {
+  animation: petBreathe 3.2s ease-in-out infinite;
+}
+
+.mascot-companion.facing-left.is-idle .mascot-img {
+  animation: petBreatheLeft 3.2s ease-in-out infinite;
+}
+
+.mascot-companion.is-sleeping .mascot-sprite-btn {
+  width: 82px;
+  height: 82px;
+}
+
+.mascot-companion.is-sleeping .mascot-img {
+  animation: petSleep 4.2s ease-in-out infinite;
+  opacity: 0.92;
+}
+
+.mascot-companion.is-sleeping .mascot-shadow {
+  width: 56px;
+}
+
+@keyframes petStepBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(1.6deg); }
+}
+
+@keyframes petStepBobLeft {
+  0%, 100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+  50% { transform: scaleX(-1) translateY(-4px) rotate(1.6deg); }
+}
+
+@keyframes petBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.028) translateY(-1px); }
+}
+
+@keyframes petBreatheLeft {
+  0%, 100% { transform: scaleX(-1) scaleY(1); }
+  50% { transform: scaleX(-1) scaleY(1.028) translateY(-1px); }
+}
+
+@keyframes petSleep {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.038); }
+}
+
+/* Comic Speech Bubble (QuestUI Parchment #F5E6D3 + Gold Border + Hard Shadow) */
+.mascot-bubble {
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  width: min(278px, calc(100vw - 36px));
+  background: #F5E6D3;
+  color: #1A0F0A;
+  border: 2px solid #CA8A04;
+  border-radius: 6px;
+  padding: 10px 12px 12px;
+  box-shadow: 4px 4px 0 #140B07, 0 10px 26px rgba(0, 0, 0, 0.44);
+  font-family: var(--font-display);
+  transform-origin: center bottom;
+}
+
+.mascot-bubble[hidden] {
+  display: none !important;
+}
+
+.mascot-bubble.bubble-align-left {
+  left: -4px;
+  transform: none;
+  transform-origin: 48px bottom;
+}
+
+.mascot-bubble.bubble-align-right {
+  left: auto;
+  right: -4px;
+  transform: none;
+  transform-origin: calc(100% - 48px) bottom;
+}
+
+.mascot-bubble.bubble-below {
+  bottom: auto;
+  top: calc(100% + 12px);
+  transform-origin: center top;
+}
+
+.mascot-bubble-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.mascot-bubble-tag {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #991B1B;
+  line-height: 1.2;
+}
+
+.mascot-sleep-btn {
+  min-width: 44px;
+  min-height: 44px;
+  margin: -12px -12px -10px 2px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #5C3D2E;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.mascot-sleep-btn:hover {
+  color: #1A0F0A;
+  background: rgba(202, 138, 4, 0.22);
+}
+
+.mascot-bubble-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.48;
+  color: #1A0F0A;
+}
+
+.mascot-bubble-tail {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: #F5E6D3;
+  border-right: 2px solid #CA8A04;
+  border-bottom: 2px solid #CA8A04;
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.mascot-bubble.bubble-align-left .mascot-bubble-tail {
+  left: 44px;
+  transform: rotate(45deg);
+}
+
+.mascot-bubble.bubble-align-right .mascot-bubble-tail {
+  left: auto;
+  right: 44px;
+  transform: rotate(45deg);
+}
+
+.mascot-bubble.bubble-below .mascot-bubble-tail {
+  bottom: auto;
+  top: -10px;
+  border-right: none;
+  border-bottom: none;
+  border-left: 2px solid #CA8A04;
+  border-top: 2px solid #CA8A04;
+}
+
 /* Complete Reduced-Motion Support */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pipe-flow { animation: none !important; }
+  .pipe-flow,
+  .mascot-companion.is-walking .mascot-img,
+  .mascot-companion.facing-left.is-walking .mascot-img,
+  .mascot-companion.is-idle .mascot-img,
+  .mascot-companion.facing-left.is-idle .mascot-img,
+  .mascot-companion.is-sleeping .mascot-img { animation: none !important; }
   .btn-primary-hero::before,
   .work-brief-btn::before,
   .btn-pill::before,
@@ -1755,6 +2003,33 @@ button { cursor: pointer; }
   .floating-top-btn {
     right: 16px;
     bottom: 18px;
+  }
+  .mascot-companion {
+    left: 12px;
+    bottom: 16px;
+    top: auto;
+    transform: none !important;
+  }
+  .mascot-sprite-btn {
+    width: 82px;
+    height: 82px;
+  }
+  .mascot-bubble {
+    left: 0 !important;
+    right: auto !important;
+    bottom: calc(100% + 10px) !important;
+    top: auto !important;
+    width: min(262px, calc(100vw - 88px));
+  }
+  .mascot-bubble-tail {
+    left: 34px !important;
+    right: auto !important;
+    bottom: -10px !important;
+    top: auto !important;
+    border-left: none !important;
+    border-top: none !important;
+    border-right: 2px solid #CA8A04 !important;
+    border-bottom: 2px solid #CA8A04 !important;
   }
   .hero-inline-links {
     gap: 2px 18px;

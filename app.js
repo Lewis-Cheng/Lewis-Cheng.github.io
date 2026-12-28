@@ -1072,6 +1072,347 @@ function initMotionButtons() {
   }
 }
 
+// ---------- Interactive Cartoon Mascot Guide (Walk Cycle + Mouse-Seeking + Comic Bubble) ----------
+function initMascotGuide() {
+  const wrap = qs("#mascot-companion");
+  const img = qs("#mascot-img");
+  const spriteBtn = qs("#mascot-sprite-btn");
+  const bubble = qs("#mascot-bubble");
+  const bubbleTag = qs("#mascot-bubble-tag");
+  const bubbleText = qs("#mascot-bubble-text");
+  const sleepBtn = qs("#mascot-sleep-btn");
+  if (!wrap || !img || !spriteBtn || !bubble || !bubbleTag || !bubbleText || !sleepBtn) return;
+
+  const PET_SPRITES = {
+    "walk-1": "assets/pet/walk-1.webp",
+    "walk-2": "assets/pet/walk-2.webp",
+    "walk-3": "assets/pet/walk-3.webp",
+    wave: "assets/pet/wave.webp",
+    camera: "assets/pet/camera.webp",
+    sit: "assets/pet/sit.webp",
+    jump: "assets/pet/jump.webp",
+    wink: "assets/pet/wink.webp",
+    stand: "assets/pet/stand.webp",
+    sleep: "assets/pet/sleep.webp",
+  };
+  Object.values(PET_SPRITES).forEach((src) => {
+    const pre = new Image();
+    pre.src = src;
+  });
+
+  const SECTION_GUIDES = {
+    top: {
+      tag: "Welcome",
+      pose: "wave",
+      text: "Hi! I'm Lewis's guide. Move into any section and I'll walk over with a quick tour.",
+    },
+    projects: {
+      tag: "01 · Selected Work",
+      pose: "camera",
+      text: "Try the filter buttons above! Click any diagram to zoom, or open a full case study for code & metrics.",
+    },
+    "about-profile": {
+      tag: "02 · About & Certs",
+      pose: "sit",
+      text: "CityU Data Science grad focused on honest validation—plus 5 verified IBM AI credentials on the right.",
+    },
+    benchmarks: {
+      tag: "03 · Benchmarks",
+      pose: "jump",
+      text: "Switch Task Scores, LoRA Footprint, or Corpus Scale! Every fold reports mean ± SD with baseline context.",
+    },
+    architecture: {
+      tag: "04 · The Stack",
+      pose: "wink",
+      text: "Expand any domain pillar around the core stack to explore 3D vision, medical CV, LLM/RAG & MLOps.",
+    },
+    experience: {
+      tag: "05 · Experience",
+      pose: "stand",
+      text: "CityU supervised 3D/4D vision & watermarking research paired with digital analytics at R-Digital.",
+    },
+    contact: {
+      tag: "06 · Get In Touch",
+      pose: "wave",
+      text: "Open to Hong Kong public-health, medical CV, and applied AI roles. Grab the printable CV or say hello!",
+    },
+  };
+
+  const WALK_SEQ = ["walk-1", "walk-2", "walk-3", "walk-2"];
+  const isMobile = () => window.innerWidth <= 860;
+  const spriteSize = () => (isMobile() ? 82 : state.sleeping ? 82 : 112);
+
+  let state = {
+    sectionId: "top",
+    sleeping: false,
+    walking: false,
+    bubbleOpen: false,
+    posX: Math.max(20, window.innerWidth - 156),
+    posY: Math.max(96, window.innerHeight - 146),
+    targetX: Math.max(20, window.innerWidth - 156),
+    targetY: Math.max(96, window.innerHeight - 146),
+    mouseX: window.innerWidth * 0.65,
+    mouseY: window.innerHeight * 0.45,
+    walkFrame: 0,
+    walkFrameTimer: 0,
+    lastSeekAt: 0,
+    lastTs: 0,
+    rafId: 0,
+    dwellTimer: null,
+  };
+
+  function setPose(key) {
+    const src = PET_SPRITES[key] || PET_SPRITES.wave;
+    if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+  }
+
+  function applyTransform() {
+    if (isMobile()) {
+      wrap.style.transform = "";
+      return;
+    }
+    wrap.style.transform = `translate3d(${state.posX.toFixed(1)}px, ${state.posY.toFixed(1)}px, 0)`;
+  }
+
+  function clampPos(x, y) {
+    const sz = spriteSize();
+    const minX = 16;
+    const maxX = Math.max(minX, window.innerWidth - sz - 18);
+    const minY = 92; // stay cleanly below sticky 72px navbar
+    const maxY = Math.max(minY, window.innerHeight - sz - 24);
+    return [Math.max(minX, Math.min(maxX, x)), Math.max(minY, Math.min(maxY, y))];
+  }
+
+  function positionBubble() {
+    bubble.classList.remove("bubble-align-left", "bubble-align-right", "bubble-below");
+    if (isMobile()) {
+      bubble.classList.add("bubble-align-left");
+      return;
+    }
+    const vw = window.innerWidth;
+    if (state.posX < 180) bubble.classList.add("bubble-align-left");
+    else if (state.posX > vw - 290) bubble.classList.add("bubble-align-right");
+    if (state.posY < 220) bubble.classList.add("bubble-below");
+  }
+
+  function showBubbleFor(secId) {
+    const guide = SECTION_GUIDES[secId] || SECTION_GUIDES.top;
+    bubbleTag.textContent = guide.tag;
+    bubbleText.textContent = guide.text;
+    positionBubble();
+    const wasHidden = bubble.hidden;
+    bubble.hidden = false;
+    state.bubbleOpen = true;
+    spriteBtn.setAttribute("aria-expanded", "true");
+    if (wasHidden || !reducedMotion) {
+      safeAnimate(bubble, { opacity: [0, 1], scale: [0.88, 1], y: [8, 0] }, { duration: 0.26, ease: [0.22, 1.35, 0.36, 1] });
+    }
+  }
+
+  function hideBubble() {
+    bubble.hidden = true;
+    state.bubbleOpen = false;
+    spriteBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function stopWalkAndArrive() {
+    state.walking = false;
+    wrap.classList.remove("is-walking");
+    if (!state.sleeping) {
+      wrap.classList.add("is-idle");
+      const guide = SECTION_GUIDES[state.sectionId] || SECTION_GUIDES.top;
+      setPose(guide.pose);
+      showBubbleFor(state.sectionId);
+    }
+    if (state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+  }
+
+  function walkStep(ts) {
+    if (!state.walking) return;
+    if (!state.lastTs) state.lastTs = ts;
+    const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
+    state.lastTs = ts;
+
+    const dx = state.targetX - state.posX;
+    const dy = state.targetY - state.posY;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist <= 10) {
+      state.posX = state.targetX;
+      state.posY = state.targetY;
+      applyTransform();
+      stopWalkAndArrive();
+      return;
+    }
+
+    const speed = 320; // px/sec brisk cute stroll
+    const step = Math.min(dist, speed * dt);
+    state.posX += (dx / dist) * step;
+    state.posY += (dy / dist) * step;
+    applyTransform();
+
+    if (dx < -4) wrap.classList.add("facing-left");
+    else if (dx > 4) wrap.classList.remove("facing-left");
+
+    state.walkFrameTimer += dt * 1000;
+    if (state.walkFrameTimer >= 135) {
+      state.walkFrameTimer = 0;
+      state.walkFrame = (state.walkFrame + 1) % WALK_SEQ.length;
+      setPose(WALK_SEQ[state.walkFrame]);
+    }
+
+    state.rafId = requestAnimationFrame(walkStep);
+  }
+
+  function walkTowardMouse(secId, force = false) {
+    if (state.sleeping) return;
+    const now = performance.now();
+    if (!force && now - state.lastSeekAt < 650) return;
+    state.lastSeekAt = now;
+    if (secId) state.sectionId = secId;
+
+    if (isMobile() || reducedMotion) {
+      const guide = SECTION_GUIDES[state.sectionId] || SECTION_GUIDES.top;
+      setPose(guide.pose);
+      showBubbleFor(state.sectionId);
+      return;
+    }
+
+    const vw = window.innerWidth;
+    const offsetX = state.mouseX > vw * 0.62 ? -138 : 42;
+    const offsetY = -36;
+    const [tx, ty] = clampPos(state.mouseX + offsetX, state.mouseY + offsetY);
+    state.targetX = tx;
+    state.targetY = ty;
+
+    if (Math.hypot(tx - state.posX, ty - state.posY) <= 14) {
+      stopWalkAndArrive();
+      return;
+    }
+
+    hideBubble();
+    wrap.classList.remove("is-idle");
+    wrap.classList.add("is-walking");
+    state.walking = true;
+    state.walkFrame = 0;
+    state.walkFrameTimer = 0;
+    state.lastTs = 0;
+    setPose(WALK_SEQ[0]);
+    if (!state.rafId) state.rafId = requestAnimationFrame(walkStep);
+  }
+
+  // Track cursor cleanly & gently follow after a calm 1.6s dwell if cursor moved far away
+  window.addEventListener(
+    "pointermove",
+    (e) => {
+      if (e.pointerType === "touch") return;
+      state.mouseX = e.clientX;
+      state.mouseY = e.clientY;
+      clearTimeout(state.dwellTimer);
+      if (state.sleeping || isMobile() || reducedMotion) return;
+      state.dwellTimer = setTimeout(() => {
+        const dist = Math.hypot(state.mouseX - (state.posX + 56), state.mouseY - (state.posY + 56));
+        if (dist > 310 && performance.now() - state.lastSeekAt > 1800) {
+          walkTowardMouse(state.sectionId, false);
+        }
+      }, 1600);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("resize", () => {
+    const [cx, cy] = clampPos(state.posX, state.posY);
+    state.posX = cx;
+    state.posY = cy;
+    applyTransform();
+    if (state.bubbleOpen) positionBubble();
+  });
+
+  // Section observer: whenever visitor enters a new section, pet walks to mouse and guides!
+  const sections = qsa("main section[id]");
+  if ("IntersectionObserver" in window && sections.length) {
+    let initialized = false;
+    const secObs = new IntersectionObserver(
+      (entries) => {
+        const best = entries
+          .filter((en) => en.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!best) return;
+        const nextId = best.target.id;
+        if (!initialized) {
+          initialized = true;
+          state.sectionId = nextId;
+          return;
+        }
+        if (nextId !== state.sectionId) {
+          walkTowardMouse(nextId, true);
+        }
+      },
+      { rootMargin: "-15% 0px -35% 0px", threshold: [0.15, 0.35, 0.55] }
+    );
+    sections.forEach((s) => secObs.observe(s));
+  }
+
+  // Sleep / dismiss button
+  sleepBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    state.sleeping = true;
+    state.walking = false;
+    if (state.rafId) {
+      cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+    hideBubble();
+    wrap.classList.remove("is-walking", "is-idle", "facing-left");
+    wrap.classList.add("is-sleeping");
+    setPose("sleep");
+    if (!isMobile()) {
+      const [dx, dy] = clampPos(16, window.innerHeight - 104);
+      state.posX = dx;
+      state.posY = dy;
+      applyTransform();
+    }
+    showToast("Guide mascot is resting — click it anytime to wake up!");
+  });
+
+  // Click mascot: wake up OR happy jump + toggle/refresh comic guide bubble
+  spriteBtn.addEventListener("click", () => {
+    if (state.sleeping) {
+      state.sleeping = false;
+      wrap.classList.remove("is-sleeping");
+      wrap.classList.add("is-idle");
+      setPose("jump");
+      walkTowardMouse(state.sectionId, true);
+      return;
+    }
+    if (state.bubbleOpen) {
+      hideBubble();
+      safeAnimate(img, { y: [0, -10, 0] }, { duration: 0.32, ease: "easeOut" });
+    } else {
+      const guide = SECTION_GUIDES[state.sectionId] || SECTION_GUIDES.top;
+      setPose("jump");
+      showBubbleFor(state.sectionId);
+      safeAnimate(img, { y: [0, -14, 0] }, { duration: 0.38, ease: [0.22, 1.4, 0.36, 1] });
+      setTimeout(() => {
+        if (!state.walking && !state.sleeping) setPose(guide.pose);
+      }, 680);
+    }
+  });
+
+  // Initial calm placement at bottom-right hero area with greeting after brief beat
+  const [initX, initY] = clampPos(window.innerWidth - 154, window.innerHeight - 148);
+  state.posX = initX;
+  state.posY = initY;
+  applyTransform();
+  setPose("wave");
+  setTimeout(() => {
+    if (!state.sleeping && !state.walking) showBubbleFor("top");
+  }, 650);
+}
+
 // ---------- Boot ----------
 renderHeroProfileAndCerts();
 renderFlagshipSpine();
@@ -1089,6 +1430,7 @@ initMotionAndNav();
 initProjectsPipelineBackdrop();
 initHeroCanvas();
 initMotionButtons();
+initMascotGuide();
 
 const yearEl = qs("#footer-year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
