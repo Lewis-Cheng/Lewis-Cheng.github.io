@@ -242,7 +242,9 @@ function renderFlagshipSpine() {
 
   const cardsHtml = DATA.flagshipProjects
     .map((p, idx) => {
-      const kpiLine = p.kpis.map((k) => `${k.lbl}: ${k.val}`).join(" · ");
+      const kpiHtml = `<div class="work-metrics-row">${p.kpis
+        .map((k) => `<span class="metric-token">${esc(k.lbl)}: <strong>${esc(k.val)}</strong></span>`)
+        .join("")}</div>`;
       const footerHtml = `
         <div class="work-footer">
           <a class="editorial-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel.replace("→", "↗"))}</a>
@@ -260,7 +262,7 @@ function renderFlagshipSpine() {
               </div>
               <h3 class="quest-title">${esc(p.title)}</h3>
               <p class="quest-desc">${esc(p.oneLiner)}</p>
-              <div class="work-metrics-line">${esc(kpiLine)}</div>
+              ${kpiHtml}
               ${footerHtml}
             </div>
             <div>
@@ -279,7 +281,7 @@ function renderFlagshipSpine() {
         <h3 class="quest-title">${esc(p.title)}</h3>
         <p class="quest-desc">${esc(p.oneLiner)}</p>
         ${renderProjectMedia(p)}
-        <div class="work-metrics-line">${esc(kpiLine)}</div>
+        ${kpiHtml}
         ${footerHtml}
       </article>`;
     })
@@ -840,20 +842,42 @@ function initMotionAndNav() {
     });
   }
 
-  function onScroll() {
-    const y = window.scrollY;
-    navbar?.classList.toggle("scrolled", y > 16);
-    if (!motion?.scroll) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress && max > 0) progress.style.transform = `scaleX(${Math.min(1, y / max)})`;
-    }
-    let current = "";
-    for (const s of sections) if (y + 180 >= s.offsetTop) current = s.id;
-    navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${current}`));
+  // Modern Web Guidance: IntersectionObserver for navbar border & scrollspy fallback
+  // (Chromium supports native CSS scroll-target-group: auto + :target-current)
+  const heroSection = qs("#top");
+  if ("IntersectionObserver" in window && heroSection && navbar) {
+    new IntersectionObserver(
+      ([entry]) => navbar.classList.toggle("scrolled", !entry.isIntersecting),
+      { threshold: 0.92 }
+    ).observe(heroSection);
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  const supportsNativeScrollSpy =
+    typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("scroll-target-group", "auto");
+
+  if (!supportsNativeScrollSpy && "IntersectionObserver" in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const id = visible.target.id;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.25, 0.5] }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  if (!motion?.scroll && progress) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max > 0) progress.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
+      },
+      { passive: true }
+    );
+  }
 
   const toggle = qs("#menu-toggle"), drawer = qs("#mobile-drawer");
   if (toggle && drawer) {
