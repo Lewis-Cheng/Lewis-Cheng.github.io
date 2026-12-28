@@ -115,81 +115,81 @@ function initProjectsPipelineBackdrop() {
   const projSection = qs("#projects");
   if (!bg || !projSection) return;
 
-  // Purely abstract geometric pipeline nodes & flowing dashed conduits — ZERO ghost text
+  // Purely abstract geometric pipeline nodes & flowing dashed conduits (QuestUI dark gold/purple) — ZERO ghost text
   bg.innerHTML = `
     <svg id="pipeline-svg" viewBox="0 0 1440 860" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
       <defs>
         <linearGradient id="pGoldBlue" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stop-color="#CA8A04"/>
-          <stop offset="50%" stop-color="#6D28D9"/>
-          <stop offset="100%" stop-color="#2563EB"/>
+          <stop offset="50%" stop-color="#A855F7"/>
+          <stop offset="100%" stop-color="#DAA520"/>
         </linearGradient>
         <linearGradient id="pPurpleGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#6D28D9"/>
-          <stop offset="100%" stop-color="#16A34A"/>
+          <stop offset="0%" stop-color="#A855F7"/>
+          <stop offset="100%" stop-color="#22C55E"/>
         </linearGradient>
         <pattern id="pipeDots" width="38" height="38" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.4" fill="#CBD5E1"/>
+          <circle cx="2" cy="2" r="1.4" fill="#5C3D2E"/>
         </pattern>
       </defs>
       <rect width="1440" height="860" fill="url(#pipeDots)" opacity="0.5"/>
       <path d="M180 185 C300 185, 310 295, 430 295 C550 295, 575 180, 710 180 C845 180, 880 325, 1005 325 C1130 325, 1150 215, 1280 215" stroke="url(#pGoldBlue)" stroke-width="3.5" class="pipe-flow"/>
       <path d="M180 435 C315 435, 310 295, 430 295 C560 295, 570 525, 710 525 C855 525, 865 325, 1005 325 C1135 325, 1145 555, 1280 555" stroke="url(#pPurpleGreen)" stroke-width="3" class="pipe-flow"/>
-      <path d="M180 655 C305 655, 320 565, 445 565 C570 565, 575 525, 710 525 C855 525, 870 665, 1015 665 C1140 665, 1165 555, 1280 555" stroke="#94A3B8" stroke-width="2.5" class="pipe-flow"/>
+      <path d="M180 655 C305 655, 320 565, 445 565 C570 565, 575 525, 710 525 C855 525, 870 665, 1015 665 C1140 665, 1165 555, 1280 555" stroke="#5C3D2E" stroke-width="2.5" class="pipe-flow"/>
 
       <!-- Minimal geometric wireframe boxes (no text labels) -->
-      <rect x="64" y="140" width="190" height="88" rx="14" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/>
+      <rect x="64" y="140" width="190" height="88" rx="14" fill="#2C1A10" stroke="#CA8A04" stroke-width="2"/>
       <rect x="86" y="166" width="84" height="8" rx="4" fill="#CA8A04" opacity="0.45"/>
       <rect x="86" y="186" width="136" height="6" rx="3" fill="#CA8A04" opacity="0.24"/>
 
-      <rect x="64" y="390" width="190" height="88" rx="14" fill="#F3E8FF" stroke="#6D28D9" stroke-width="2"/>
-      <rect x="86" y="416" width="96" height="8" rx="4" fill="#6D28D9" opacity="0.4"/>
-      <rect x="86" y="436" width="128" height="6" rx="3" fill="#6D28D9" opacity="0.22"/>
+      <rect x="64" y="390" width="190" height="88" rx="14" fill="#2C1A10" stroke="#A855F7" stroke-width="2"/>
+      <rect x="86" y="416" width="96" height="8" rx="4" fill="#A855F7" opacity="0.42"/>
+      <rect x="86" y="436" width="128" height="6" rx="3" fill="#A855F7" opacity="0.22"/>
 
-      <rect x="64" y="610" width="190" height="88" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-      <rect x="86" y="636" width="76" height="8" rx="4" fill="#2563EB" opacity="0.4"/>
-      <rect x="86" y="656" width="142" height="6" rx="3" fill="#2563EB" opacity="0.22"/>
+      <rect x="64" y="610" width="190" height="88" rx="14" fill="#2C1A10" stroke="#5C3D2E" stroke-width="2"/>
+      <rect x="86" y="636" width="76" height="8" rx="4" fill="#DAA520" opacity="0.38"/>
+      <rect x="86" y="656" width="142" height="6" rx="3" fill="#5C3D2E"/>
 
-      <rect x="345" y="245" width="205" height="96" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
-      <rect x="369" y="274" width="102" height="9" rx="4.5" fill="#6D28D9" opacity="0.38"/>
-      <rect x="369" y="297" width="144" height="6" rx="3" fill="#CBD5E1"/>
+      <rect x="345" y="245" width="205" height="96" rx="14" fill="#3D2517" stroke="#A855F7" stroke-width="2.2"/>
+      <rect x="369" y="274" width="102" height="9" rx="4.5" fill="#C084FC" opacity="0.4"/>
+      <rect x="369" y="297" width="144" height="6" rx="3" fill="#5C3D2E"/>
 
-      <rect x="345" y="514" width="205" height="96" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2.2"/>
-      <rect x="369" y="544" width="110" height="9" rx="4.5" fill="#2563EB" opacity="0.38"/>
-      <rect x="369" y="567" width="132" height="6" rx="3" fill="#CBD5E1"/>
+      <rect x="345" y="514" width="205" height="96" rx="14" fill="#3D2517" stroke="#CA8A04" stroke-width="2.2"/>
+      <rect x="369" y="544" width="110" height="9" rx="4.5" fill="#DAA520" opacity="0.4"/>
+      <rect x="369" y="567" width="132" height="6" rx="3" fill="#5C3D2E"/>
 
-      <rect x="625" y="130" width="222" height="102" rx="14" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.4"/>
-      <rect x="650" y="160" width="118" height="9" rx="4.5" fill="#CA8A04" opacity="0.45"/>
+      <rect x="625" y="130" width="222" height="102" rx="14" fill="#2C1A10" stroke="#CA8A04" stroke-width="2.4"/>
+      <rect x="650" y="160" width="118" height="9" rx="4.5" fill="#DAA520" opacity="0.48"/>
       <rect x="650" y="184" width="154" height="6" rx="3" fill="#CA8A04" opacity="0.25"/>
 
-      <rect x="625" y="470" width="222" height="102" rx="14" fill="#F3E8FF" stroke="#6D28D9" stroke-width="2.4"/>
-      <rect x="650" y="500" width="112" height="9" rx="4.5" fill="#6D28D9" opacity="0.42"/>
-      <rect x="650" y="524" width="158" height="6" rx="3" fill="#6D28D9" opacity="0.22"/>
+      <rect x="625" y="470" width="222" height="102" rx="14" fill="#2C1A10" stroke="#A855F7" stroke-width="2.4"/>
+      <rect x="650" y="500" width="112" height="9" rx="4.5" fill="#C084FC" opacity="0.42"/>
+      <rect x="650" y="524" width="158" height="6" rx="3" fill="#A855F7" opacity="0.22"/>
 
-      <rect x="920" y="274" width="205" height="98" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.2"/>
-      <rect x="945" y="304" width="96" height="9" rx="4.5" fill="#16A34A" opacity="0.42"/>
-      <rect x="945" y="328" width="142" height="6" rx="3" fill="#16A34A" opacity="0.24"/>
+      <rect x="920" y="274" width="205" height="98" rx="14" fill="#2C1A10" stroke="#22C55E" stroke-width="2.2"/>
+      <rect x="945" y="304" width="96" height="9" rx="4.5" fill="#22C55E" opacity="0.45"/>
+      <rect x="945" y="328" width="142" height="6" rx="3" fill="#22C55E" opacity="0.24"/>
 
-      <rect x="920" y="618" width="205" height="92" rx="14" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
-      <rect x="945" y="646" width="88" height="8" rx="4" fill="#2563EB" opacity="0.38"/>
-      <rect x="945" y="668" width="136" height="6" rx="3" fill="#2563EB" opacity="0.2"/>
+      <rect x="920" y="618" width="205" height="92" rx="14" fill="#2C1A10" stroke="#5C3D2E" stroke-width="2"/>
+      <rect x="945" y="646" width="88" height="8" rx="4" fill="#CA8A04" opacity="0.38"/>
+      <rect x="945" y="668" width="136" height="6" rx="3" fill="#5C3D2E"/>
 
-      <rect x="1190" y="166" width="190" height="92" rx="14" fill="#FFFFFF" stroke="#CA8A04" stroke-width="2.2"/>
-      <rect x="1214" y="196" width="92" height="8" rx="4" fill="#CA8A04" opacity="0.4"/>
-      <rect x="1214" y="218" width="128" height="6" rx="3" fill="#CBD5E1"/>
+      <rect x="1190" y="166" width="190" height="92" rx="14" fill="#3D2517" stroke="#CA8A04" stroke-width="2.2"/>
+      <rect x="1214" y="196" width="92" height="8" rx="4" fill="#DAA520" opacity="0.42"/>
+      <rect x="1214" y="218" width="128" height="6" rx="3" fill="#5C3D2E"/>
 
-      <rect x="1190" y="508" width="190" height="92" rx="14" fill="#FFFFFF" stroke="#16A34A" stroke-width="2.2"/>
-      <rect x="1214" y="538" width="98" height="8" rx="4" fill="#16A34A" opacity="0.4"/>
-      <rect x="1214" y="560" width="124" height="6" rx="3" fill="#CBD5E1"/>
+      <rect x="1190" y="508" width="190" height="92" rx="14" fill="#3D2517" stroke="#22C55E" stroke-width="2.2"/>
+      <rect x="1214" y="538" width="98" height="8" rx="4" fill="#22C55E" opacity="0.42"/>
+      <rect x="1214" y="560" width="124" height="6" rx="3" fill="#5C3D2E"/>
 
       <circle cx="254" cy="185" r="6" fill="#CA8A04"/>
-      <circle cx="254" cy="435" r="6" fill="#6D28D9"/>
-      <circle cx="550" cy="295" r="6" fill="#6D28D9"/>
-      <circle cx="550" cy="565" r="6" fill="#2563EB"/>
+      <circle cx="254" cy="435" r="6" fill="#A855F7"/>
+      <circle cx="550" cy="295" r="6" fill="#C084FC"/>
+      <circle cx="550" cy="565" r="6" fill="#DAA520"/>
       <circle cx="847" cy="180" r="6" fill="#CA8A04"/>
-      <circle cx="847" cy="525" r="6" fill="#6D28D9"/>
-      <circle cx="1125" cy="325" r="6" fill="#16A34A"/>
-      <circle cx="1125" cy="665" r="6" fill="#2563EB"/>
+      <circle cx="847" cy="525" r="6" fill="#A855F7"/>
+      <circle cx="1125" cy="325" r="6" fill="#22C55E"/>
+      <circle cx="1125" cy="665" r="6" fill="#DAA520"/>
     </svg>`;
 
   function updateVisibility() {
@@ -239,63 +239,80 @@ function renderProjectMedia(p) {
     </figure>`;
 }
 
-// ---------- 5 Curated Flagship Case Studies ----------
+// ---------- 5 Curated Flagship Case Studies (Motion-Studio 1+2x2 Editorial Bento) ----------
 function renderFlagshipSpine() {
   const spine = qs("#flagship-spine");
   if (!spine) return;
 
-  const stepsHtml = DATA.flagshipProjects
+  const cardsHtml = DATA.flagshipProjects
     .map((p, idx) => {
-      const side = idx % 2 === 0 ? "left" : "right";
-      return `
-      <div class="spine-step ${side}">
-        <div class="spine-content">
-          <article class="card card-accent">
-            <div class="quest-meta">
-              <span class="quest-num">${esc(p.index)} · ${esc(p.year)}</span>
-              <span class="chip ${esc(p.badgeTone)}">${esc(p.badge)}</span>
-            </div>
-            <h3 class="quest-title">${esc(p.title)}</h3>
-            <p class="quest-desc">${esc(p.oneLiner)}</p>
+      const kpiHtml = `
+        <div class="mini-kpi-strip">
+          ${p.kpis
+            .map(
+              (k) => `<div class="mini-kpi"><div class="mini-kpi-val">${esc(k.val)}</div><div class="mini-kpi-lbl">${esc(k.lbl)}</div></div>`
+            )
+            .join("")}
+        </div>`;
 
-            ${renderProjectMedia(p)}
+      const tabsHtml = `
+        <div class="tabbed-panel" data-project-tabs="${esc(p.id)}">
+          <div class="panel-tabs" role="tablist">
+            ${p.tabs
+              .map(
+                (t, ti) =>
+                  `<button class="panel-tab ${ti === 0 ? "active" : ""}" type="button" role="tab" aria-selected="${ti === 0}" data-tab-idx="${ti}">${esc(t.label)}</button>`
+              )
+              .join("")}
+          </div>
+          <pre class="panel-code">${esc(p.tabs[0].code)}</pre>
+        </div>`;
 
-            <div class="mini-kpi-strip">
-              ${p.kpis
-                .map(
-                  (k) => `<div class="mini-kpi"><div class="mini-kpi-val">${esc(k.val)}</div><div class="mini-kpi-lbl">${esc(k.lbl)}</div></div>`
-                )
-                .join("")}
-            </div>
+      const footerHtml = `
+        <div class="work-footer">
+          <a class="work-repo-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel.replace("→", "↗"))}</a>
+          <button class="work-brief-btn" type="button" data-open-project="${esc(p.id)}">Technical Brief</button>
+        </div>`;
 
-            <div class="tabbed-panel" data-project-tabs="${esc(p.id)}">
-              <div class="panel-tabs" role="tablist">
-                ${p.tabs
-                  .map(
-                    (t, ti) =>
-                      `<button class="panel-tab ${ti === 0 ? "active" : ""}" type="button" role="tab" aria-selected="${ti === 0}" data-tab-idx="${ti}">${esc(t.label)}</button>`
-                  )
-                  .join("")}
+      if (idx === 0) {
+        return `
+        <article class="work-card work-card-featured">
+          <div class="work-card-featured-inner">
+            <div>
+              <div class="quest-meta">
+                <span class="quest-num">#${esc(p.index)} · ${esc(p.year)}</span>
+                <span class="chip ${esc(p.badgeTone)}">${esc(p.badge)}</span>
               </div>
-              <pre class="panel-code">${esc(p.tabs[0].code)}</pre>
+              <h3 class="quest-title">${esc(p.title)}</h3>
+              <p class="quest-desc">${esc(p.oneLiner)}</p>
+              ${kpiHtml}
+              ${tabsHtml}
+              ${footerHtml}
             </div>
+            <div>
+              ${renderProjectMedia(p)}
+            </div>
+          </div>
+        </article>`;
+      }
 
-            <div class="quest-actions">
-              <button class="btn btn-sm btn-primary" type="button" data-open-project="${esc(p.id)}">Technical Brief</button>
-              <a class="btn btn-sm btn-secondary" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.urlLabel)}</a>
-            </div>
-          </article>
+      return `
+      <article class="work-card">
+        <div class="quest-meta">
+          <span class="quest-num">#${esc(p.index)} · ${esc(p.year)}</span>
+          <span class="chip ${esc(p.badgeTone)}">${esc(p.badge)}</span>
         </div>
-        <div class="spine-node" aria-hidden="true"><span class="spine-orb"></span></div>
-      </div>`;
+        <h3 class="quest-title">${esc(p.title)}</h3>
+        <p class="quest-desc">${esc(p.oneLiner)}</p>
+        ${renderProjectMedia(p)}
+        ${kpiHtml}
+        ${tabsHtml}
+        ${footerHtml}
+      </article>`;
     })
     .join("");
 
-  spine.innerHTML = `
-    <div class="spine-line-bg" aria-hidden="true"></div>
-    <div class="spine-line-fill" id="spine-line-fill" aria-hidden="true"></div>
-    ${stepsHtml}
-    <div class="spine-cap">5 CORE<br/>STUDIES</div>`;
+  spine.innerHTML = cardsHtml;
 
   qsa("[data-project-tabs]", spine).forEach((panel) => {
     const p = DATA.flagshipProjects.find((item) => item.id === panel.getAttribute("data-project-tabs"));
@@ -438,21 +455,21 @@ function renderFinbertClassChart() {
   let grid = "";
   for (const t of [85, 90, 95, 100]) {
     const y = yOf(t).toFixed(1);
-    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="${t === 85 ? "" : "3 3"}"/>
-      <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#6B7280" font-family="JetBrains Mono, monospace" font-size="10.5">${t}%</text>`;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#3D2517" stroke-dasharray="${t === 85 ? "" : "3 3"}"/>
+      <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" fill="#BFA98A" font-family="JetBrains Mono, monospace" font-size="10.5">${t}%</text>`;
   }
 
   let bars = "";
   rows.forEach((r, gi) => {
     const center = padL + (plotW / rows.length) * (gi + 0.5);
     const startX = center - 50;
-    [{ v: r.precision, c: "#2563EB" }, { v: r.recall, c: "#6D28D9" }, { v: r.f1, c: "#CA8A04" }].forEach((s, si) => {
+    [{ v: r.precision, c: "#CA8A04" }, { v: r.recall, c: "#C084FC" }, { v: r.f1, c: "#22C55E" }].forEach((s, si) => {
       const x = startX + si * 36;
       const y = yOf(s.v);
       bars += `<rect x="${x}" y="${y.toFixed(1)}" width="28" height="${(padT + plotH - y).toFixed(1)}" rx="4" fill="${s.c}"/>
-        <text x="${x + 14}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#111827" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">${s.v.toFixed(1)}</text>`;
+        <text x="${x + 14}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#F5E6D3" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">${s.v.toFixed(1)}</text>`;
     });
-    bars += `<text x="${center}" y="${H - 10}" text-anchor="middle" fill="#374151" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">${esc(r.cls)}</text>`;
+    bars += `<text x="${center}" y="${H - 10}" text-anchor="middle" fill="#DFCBB0" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">${esc(r.cls)}</text>`;
   });
 
   wrap.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="FinBERT LoRA per-class metrics chart">${grid}${bars}</svg>`;
@@ -474,8 +491,8 @@ function buildCvSubplotSvg(ds, yMin, yMax, idPrefix) {
   const step = yMax - yMin > 12 ? 5 : 4;
   for (let t = Math.ceil(yMin / step) * step; t <= yMax; t += step) {
     const y = yOf(t).toFixed(1);
-    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="2 3"/>
-      <text x="${padL - 5}" y="${Number(y) + 3.5}" text-anchor="end" fill="#6B7280" font-family="JetBrains Mono, monospace" font-size="9">${t}%</text>`;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#3D2517" stroke-dasharray="2 3"/>
+      <text x="${padL - 5}" y="${Number(y) + 3.5}" text-anchor="end" fill="#BFA98A" font-family="JetBrains Mono, monospace" font-size="9">${t}%</text>`;
   }
 
   const sdTop = yOf(ds.mean + ds.sd).toFixed(1);
@@ -491,9 +508,9 @@ function buildCvSubplotSvg(ds, yMin, yMax, idPrefix) {
       const delta = (v - ds.mean).toFixed(2);
       const sign = Number(delta) >= 0 ? "+" : "";
       return `
-        <rect class="cv-bar" data-prefix="${idPrefix}" data-label="${esc(ds.title)}" data-fold="${esc(ds.folds[i])}" data-val="${v.toFixed(2)}" data-delta="${sign}${delta}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="22" height="${bh.toFixed(1)}" rx="3" fill="${ds.color}" opacity="0.88" style="cursor:pointer"/>
-        <text x="${(bx + 11).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" fill="#111827" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600">${v.toFixed(1)}</text>
-        <text x="${(bx + 11).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#374151" font-family="Inter, sans-serif" font-size="10" font-weight="600">${esc(ds.folds[i])}</text>`;
+        <rect class="cv-bar" data-prefix="${idPrefix}" data-label="${esc(ds.title)}" data-fold="${esc(ds.folds[i])}" data-val="${v.toFixed(2)}" data-delta="${sign}${delta}" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="22" height="${bh.toFixed(1)}" rx="3" fill="${ds.color}" opacity="0.9" style="cursor:pointer"/>
+        <text x="${(bx + 11).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" fill="#F5E6D3" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="600">${v.toFixed(1)}</text>
+        <text x="${(bx + 11).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#DFCBB0" font-family="Inter, sans-serif" font-size="10" font-weight="600">${esc(ds.folds[i])}</text>`;
     })
     .join("");
 
@@ -505,7 +522,7 @@ function buildCvSubplotSvg(ds, yMin, yMax, idPrefix) {
       </div>
       <svg class="svg-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ds.title)} 5-fold discrete bar chart">
         ${grid}
-        <rect x="${padL}" y="${sdTop}" width="${plotW}" height="${sdH}" fill="${ds.color}" opacity="0.11"/>
+        <rect x="${padL}" y="${sdTop}" width="${plotW}" height="${sdH}" fill="${ds.color}" opacity="0.18"/>
         <line x1="${padL}" y1="${meanY}" x2="${W - padR}" y2="${meanY}" stroke="${ds.color}" stroke-width="1.5" stroke-dasharray="4 3"/>
         ${bars}
       </svg>
@@ -550,7 +567,7 @@ function buildDonutSvg(segments, centerBig, centerSub) {
     <div class="donut-block">
       <div class="donut-svg-wrap">
         <svg viewBox="0 0 168 168" style="transform:rotate(-90deg)" role="img" aria-label="${esc(centerSub)} donut chart">
-          <circle cx="84" cy="84" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="20"/>
+          <circle cx="84" cy="84" r="${r}" fill="none" stroke="#3D2517" stroke-width="20"/>
           ${circles}
         </svg>
         <div class="donut-center"><div class="donut-center-big">${esc(centerBig)}</div><div class="donut-center-sub">${esc(centerSub)}</div></div>
@@ -774,6 +791,20 @@ function initMotionAndNav() {
     spineFill.style.transform = "translateX(-50%) scaleY(1)";
   }
 
+  // Kinetic Motion Studio entrance choreography
+  if (!reducedMotion && motion?.animate) {
+    qsa(".hero-eyebrow, .hero-display, .hero-meta-stack, .hero-actions").forEach((el, i) => {
+      safeAnimate(el, { opacity: [0, 1], y: [18, 0] }, { duration: 0.55, delay: 0.08 * i, ease: "easeOut" });
+    });
+  }
+  if (!reducedMotion && motion?.inView) {
+    qsa(".work-card, .more-repos-box").forEach((el) => {
+      motion.inView(el, () => {
+        safeAnimate(el, { opacity: [0.35, 1], y: [18, 0] }, { duration: 0.45, ease: "easeOut" });
+      }, { amount: 0.05 });
+    });
+  }
+
   function onScroll() {
     const y = window.scrollY;
     navbar?.classList.toggle("scrolled", y > 16);
@@ -839,29 +870,29 @@ function initHeroCanvas() {
   function frame() {
     ctx.clearRect(0, 0, w, h);
     const cosY = Math.cos(angle + mx), sinY = Math.sin(angle + mx), cosX = Math.cos(0.24 + my), sinX = Math.sin(0.24 + my);
-    const cx = w * 0.5, cy = h * 0.45, scale = Math.min(w, h) * 0.44, fov = 3.2;
+    const cx = w * 0.76, cy = h * 0.50, scale = Math.min(w, h) * 0.56, fov = 3.2;
     const proj = pts.map((p) => {
       const x1 = p.x * cosY - p.z * sinY, z1 = p.x * sinY + p.z * cosY;
       const y2 = p.y * cosX - z1 * sinX, z2 = p.y * sinX + z1 * cosX;
       const persp = fov / (fov + z2 + 1.1);
       return { sx: cx + x1 * scale * persp, sy: cy + y2 * scale * persp, z: z2, s: p.s * persp, tone: p.tone };
     });
-    ctx.lineWidth = 0.7;
+    ctx.lineWidth = 0.75;
     for (let i = 0; i < proj.length; i += 3) {
       const a = proj[i];
       for (let j = i + 1; j < Math.min(i + 8, proj.length); j++) {
         const b = proj[j], d = Math.hypot(a.sx - b.sx, a.sy - b.sy);
-        if (d < 92) {
-          ctx.strokeStyle = `rgba(148, 163, 184, ${((1 - d / 92) * 0.24).toFixed(3)})`;
+        if (d < 98) {
+          ctx.strokeStyle = `rgba(202, 138, 4, ${((1 - d / 98) * 0.24).toFixed(3)})`;
           ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
         }
       }
     }
     for (const p of proj) {
-      const a = Math.max(0.14, Math.min(0.42, (1.4 - p.z) * 0.24));
-      const rgb = p.tone === "gold" ? "202, 138, 4" : p.tone === "purple" ? "109, 40, 217" : "37, 99, 235";
+      const a = Math.max(0.22, Math.min(0.68, (1.4 - p.z) * 0.36));
+      const rgb = p.tone === "gold" ? "218, 165, 32" : p.tone === "purple" ? "168, 85, 247" : "202, 138, 4";
       ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
-      ctx.beginPath(); ctx.arc(p.sx, p.sy, p.s * 1.15, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.sx, p.sy, p.s * 1.25, 0, Math.PI * 2); ctx.fill();
     }
     if (!reducedMotion) { angle += 0.0018; requestAnimationFrame(frame); }
   }
