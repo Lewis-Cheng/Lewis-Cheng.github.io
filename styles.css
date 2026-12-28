@@ -517,27 +517,41 @@ button { cursor: pointer; }
 }
 
 /* ==========================================================================
-   1. FRAMED SPLIT HERO (Flows straight into Selected work.)
+   1. FULL-WIDTH ELASTIC HERO (Blurry Environment + Edge-Faded Portrait)
    ========================================================================== */
 .hero {
   position: relative;
   z-index: 2;
-  padding: 24px 0 36px;
+  padding: 0;
   background: var(--bg);
+  overflow: hidden;
 }
 
 .hero-stage {
   position: relative;
-  border-radius: var(--r-xl);
-  border: 1px solid var(--border-subtle);
-  min-height: min(74vh, 580px);
-  padding: clamp(40px, 6vw, 80px);
+  width: 100%;
+  min-height: clamp(540px, 78vh, 720px);
   display: flex;
   align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 60% 85% at 78% 48%, rgba(202, 138, 4, 0.25), rgba(88, 28, 135, 0.24) 46%, rgba(26, 15, 10, 0.96) 78%),
-    linear-gradient(125deg, #1E110B 0%, #26160E 55%, #1A0F0A 100%);
+  background: var(--bg);
+  border-bottom: 1px solid rgba(92, 61, 46, 0.35);
+}
+
+/* Layer 1: Full-bleed elastic blurry & translucent scenic environment */
+.hero-env-bg {
+  position: absolute;
+  inset: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  object-fit: cover;
+  object-position: 50% 54%;
+  filter: blur(8px) saturate(0.72) brightness(0.76) sepia(0.28);
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, #000 18%, rgba(0,0,0,0.85) 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, #000 18%, rgba(0,0,0,0.85) 68%, transparent 100%);
 }
 
 #hero-canvas {
@@ -546,11 +560,42 @@ button { cursor: pointer; }
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+}
+
+/* Layer 2: Crisp portrait of Lewis with smooth 4-edge feathered fade */
+.hero-portrait-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: max(0px, calc((100% - 1340px) / 2));
+  width: clamp(360px, 48vw, 680px);
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 26%, #000 50%, #000 76%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0,0,0,0.72) 26%, #000 50%, #000 76%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%, #000 70%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: sepia(0.16) contrast(1.06) brightness(0.92);
+  opacity: 0.88;
 }
 
 .hero-arc {
   position: absolute;
-  top: 40px;
+  top: 38px;
   right: 44px;
   width: 28px;
   height: 28px;
@@ -559,6 +604,7 @@ button { cursor: pointer; }
   border-top-color: rgba(218, 165, 32, 0.65);
   border-right-color: rgba(218, 165, 32, 0.22);
   pointer-events: none;
+  z-index: 3;
   animation: slowSpin 14s linear infinite;
 }
 
@@ -566,17 +612,28 @@ button { cursor: pointer; }
   to { transform: rotate(360deg); }
 }
 
+/* Layer 3: QuestUI espresso readability scrim + warm gold/purple halo + bottom dissolve */
 .hero-vignette {
   position: absolute;
   inset: 0;
+  z-index: 2;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(26, 15, 10, 0.94) 0%, rgba(26, 15, 10, 0.68) 48%, rgba(26, 15, 10, 0.16) 100%);
+  background:
+    linear-gradient(to bottom, transparent 74%, var(--bg) 100%),
+    radial-gradient(ellipse 48% 62% at 72% 44%, rgba(202, 138, 4, 0.16), rgba(88, 28, 135, 0.14) 55%, transparent 78%),
+    linear-gradient(90deg, rgba(26, 15, 10, 0.94) 0%, rgba(26, 15, 10, 0.76) 36%, rgba(26, 15, 10, 0.18) 68%, rgba(26, 15, 10, 0.30) 100%);
+}
+
+.hero-container {
+  position: relative;
+  z-index: 3;
+  padding-top: clamp(56px, 7vh, 88px);
+  padding-bottom: clamp(56px, 7vh, 88px);
 }
 
 .hero-copy {
   position: relative;
-  z-index: 2;
-  max-width: 720px;
+  max-width: 680px;
 }
 
 .hero-eyebrow {
@@ -1831,13 +1888,29 @@ button { cursor: pointer; }
   .work-card-featured-inner .project-media img { height: 225px; }
   .bench-row { grid-template-columns: 1fr; gap: 6px; }
   .bench-val { text-align: left; }
-  .hero-stage { min-height: 440px; }
+  .hero-stage { min-height: 480px; }
+  .hero-portrait-wrap {
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 70%;
+    opacity: 0.56;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 18%, rgba(0,0,0,0.8) 58%, transparent 100%);
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 18%, rgba(0,0,0,0.8) 58%, transparent 100%);
+  }
+  .hero-vignette {
+    background:
+      linear-gradient(to bottom, rgba(26, 15, 10, 0.28) 0%, rgba(26, 15, 10, 0.72) 50%, var(--bg) 96%);
+  }
 }
 
 @media (max-width: 600px) {
   .container { padding: 0 20px; }
   .section { padding: 64px 0; }
-  .hero-stage { padding: 32px 22px; min-height: 400px; }
+  .hero-stage { min-height: 460px; }
+  .hero-container { padding-top: 84px; padding-bottom: 48px; }
   .hero-arc { display: none; }
   .hero-display { font-size: clamp(38px, 11vw, 52px); }
   .footer-grid { grid-template-columns: 1fr; }
