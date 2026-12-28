@@ -1331,29 +1331,35 @@ function initMascotGuide() {
     if (state.bubbleOpen) positionBubble();
   });
 
-  // Section observer: whenever visitor enters a new section, pet walks to mouse and guides!
+  // Active-section detector using a viewport probe line (works reliably for very tall sections like #projects)
   const sections = qsa("main section[id]");
-  if ("IntersectionObserver" in window && sections.length) {
-    let initialized = false;
-    const secObs = new IntersectionObserver(
-      (entries) => {
-        const best = entries
-          .filter((en) => en.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!best) return;
-        const nextId = best.target.id;
-        if (!initialized) {
-          initialized = true;
-          state.sectionId = nextId;
-          return;
+  if (sections.length) {
+    let scrollTick = false;
+    function detectActiveSection() {
+      scrollTick = false;
+      const probeY = window.innerHeight * 0.38;
+      let activeId = state.sectionId;
+      for (const s of sections) {
+        const r = s.getBoundingClientRect();
+        if (r.top <= probeY && r.bottom >= probeY) {
+          activeId = s.id;
+          break;
         }
-        if (nextId !== state.sectionId) {
-          walkTowardMouse(nextId, true);
+      }
+      if (activeId !== state.sectionId) {
+        walkTowardMouse(activeId, true);
+      }
+    }
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTick) {
+          scrollTick = true;
+          requestAnimationFrame(detectActiveSection);
         }
       },
-      { rootMargin: "-15% 0px -35% 0px", threshold: [0.15, 0.35, 0.55] }
+      { passive: true }
     );
-    sections.forEach((s) => secObs.observe(s));
   }
 
   // Sleep / dismiss button
