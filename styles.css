@@ -1811,7 +1811,7 @@ button { cursor: pointer; }
   padding: 10px 12px 12px;
   box-shadow: 4px 4px 0 #140B07, 0 10px 26px rgba(0, 0, 0, 0.44);
   font-family: var(--font-display);
-  transform: translateX(-50%);
+  translate: -50% 0;
   transform-origin: center bottom;
 }
 
@@ -1821,14 +1821,14 @@ button { cursor: pointer; }
 
 .mascot-bubble.bubble-align-left {
   left: -4px;
-  transform: none;
+  translate: none;
   transform-origin: 48px bottom;
 }
 
 .mascot-bubble.bubble-align-right {
   left: auto;
   right: -4px;
-  transform: none;
+  translate: none;
   transform-origin: calc(100% - 48px) bottom;
 }
 
@@ -2020,6 +2020,7 @@ button { cursor: pointer; }
     right: auto !important;
     bottom: calc(100% + 10px) !important;
     top: auto !important;
+    translate: none !important;
     width: min(262px, calc(100vw - 88px));
   }
   .mascot-bubble-tail {
