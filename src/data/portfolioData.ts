@@ -2,7 +2,18 @@
  * Portfolio Data Store — Lewis Cheng (Cheng Cho Yu)
  * Tailored for Public-Health / Medical Data Science, Computer Vision & Applied AI
  */
-window.PORTFOLIO_DATA = {
+export interface KpiItem { val: string; lbl: string }
+export interface ProjectTab { label: string; code: string }
+export interface ProjectMetric { label: string; value: string }
+export interface FlagshipProject {
+  id: string; index: string; badge: string; badgeTone: string; title: string; year: string; category: string;
+  pipelineSrc: string; pipelineAlt: string; pipelineCaption: string;
+  empiricalSrc?: string; empiricalAlt?: string; empiricalCaption?: string;
+  url: string; urlLabel: string; kpis: KpiItem[]; oneLiner: string; abstract: string;
+  tabs: ProjectTab[]; methodology: string[]; metrics: ProjectMetric[]; stack: string[];
+  domain: "vision" | "nlp" | "ml";
+}
+export const PORTFOLIO_DATA = {
   profile: {
     name: "Lewis Cheng",
     legalName: "Cheng Cho Yu",
@@ -43,6 +54,7 @@ window.PORTFOLIO_DATA = {
   flagshipProjects: [
     {
       id: "cityu-3d-motion-watermarking",
+      domain: "vision" as const,
       index: "01",
       badge: "Active Research",
       badgeTone: "chip-purple",
@@ -102,6 +114,7 @@ Philosophy  : Report failed runs plainly before claiming improvements`,
     },
     {
       id: "kaggle-umud",
+      domain: "vision" as const,
       index: "02",
       badge: "Biomedical CV",
       badgeTone: "chip-blue",
@@ -162,6 +175,7 @@ Protocol : LOOCV · dHash Duplicate Groups · Honest Negative Results`,
     },
     {
       id: "meme-caption-ai",
+      domain: "nlp" as const,
       index: "03",
       badge: "Multimodal VLM",
       badgeTone: "chip-emerald",
@@ -223,6 +237,7 @@ Eval Suite   : CLIP Sim · BLEU/ROUGE/METEOR · Distinct · GPT-2 PPL`,
     },
     {
       id: "imbalanced-tabular-classification-pytorch",
+      domain: "ml" as const,
       index: "04",
       badge: "Rare-Event ML",
       badgeTone: "chip-blue",
@@ -283,6 +298,7 @@ Best Single  : 0.8296 Val AUC  |  0.4646 Val F1`,
     },
     {
       id: "finbert-lora-rag-sentiment",
+      domain: "nlp" as const,
       index: "05",
       badge: "ML Engineering",
       badgeTone: "chip-gold",
