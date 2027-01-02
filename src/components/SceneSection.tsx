@@ -15,13 +15,13 @@ export function SceneSection() {
       <div className="sd-wrap">
         <div className="sd-section-head">
           <h2 className="sd-h2">3D Scene</h2>
-          <span className="sd-mono-label">Interactive WebGL · Ready for .glb</span>
+          <span className="sd-mono-label">Google model-viewer · .glb / .gltf / AR</span>
         </div>
 
         <Suspense
           fallback={
             <div className="sd-viewer-frame sd-viewer-loading">
-              <span className="sd-mono-label">Initializing WebGL viewer...</span>
+              <span className="sd-mono-label">Loading model-viewer...</span>
             </div>
           }
         >

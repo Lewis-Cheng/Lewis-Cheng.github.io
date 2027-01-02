@@ -17,7 +17,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes("node_modules/three")) return "three";
+          if (id.includes("@google/model-viewer") || id.includes("node_modules/three")) {
+            return "model-viewer";
+          }
         },
       },
     },

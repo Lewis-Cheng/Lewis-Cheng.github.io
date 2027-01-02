@@ -352,7 +352,8 @@ export function MascotGuide({ modalOpen }: MascotGuideProps) {
       if (
         target.closest("#mascot-companion") ||
         target.closest(".floating-top-btn") ||
-        target.closest(".sd-viewer-canvas")
+        target.closest(".sd-viewer-canvas") ||
+        target.closest("model-viewer")
       ) {
         return;
       }

@@ -654,19 +654,25 @@ a { color: inherit; }
 }
 
 /* ==========================================================================
-   INTERACTIVE 3D WEBGL SCENE VIEWER (.glb / .gltf Ready)
+   INTERACTIVE 3D SCENE VIEWER (Google <model-viewer> · .glb / .gltf / AR)
    ========================================================================== */
 .sd-viewer-frame {
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr auto;
   width: 100%;
-  min-height: clamp(340px, 50vh, 520px);
+  min-height: clamp(380px, 54vh, 560px);
   border-radius: 14px;
-  background: var(--sd-surface);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, color-mix(in srgb, var(--sd-amber) 7%, var(--sd-surface)), var(--sd-surface) 72%);
   border: 1px solid var(--sd-border);
   overflow: hidden;
   transition: border-color 180ms ease;
+}
+.sd-viewer-frame:fullscreen {
+  border-radius: 0;
+  border: none;
+  background: var(--sd-bg);
 }
 .sd-viewer-frame.is-dragging {
   border-color: var(--sd-amber);
@@ -683,7 +689,7 @@ a { color: inherit; }
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem 1rem;
-  padding: 0.9rem 1.15rem 0.5rem;
+  padding: 0.8rem 1.15rem;
   font-family: var(--sd-font-mono);
   font-size: 0.78125rem;
   text-transform: uppercase;
@@ -691,31 +697,51 @@ a { color: inherit; }
   color: var(--sd-muted-fg);
   border-bottom: 1px solid color-mix(in srgb, var(--sd-border) 60%, transparent);
 }
+.sd-viewer-top-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sd-viewer-status-label {
+  color: var(--sd-muted-fg);
+}
 .sd-viewer-canvas {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 300px;
-  cursor: grab;
-  touch-action: none;
+  min-height: clamp(320px, 46vh, 470px);
 }
-.sd-viewer-canvas:active {
-  cursor: grabbing;
-}
-.sd-viewer-canvas canvas {
+.sd-model-viewer {
   display: block;
   width: 100%;
   height: 100%;
+  min-height: clamp(320px, 46vh, 470px);
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: var(--sd-amber);
+  --progress-bar-height: 2px;
 }
-.sd-viewer-fallback {
+.sd-ar-btn {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  text-align: center;
-  font-size: 0.875rem;
-  color: var(--sd-muted-fg);
+  right: 1rem;
+  bottom: 1rem;
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--sd-border-control);
+  background: color-mix(in srgb, var(--sd-bg) 88%, transparent);
+  color: var(--sd-fg);
+  font-family: var(--sd-font-mono);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.sd-ar-btn:hover {
+  border-color: var(--sd-amber);
+  color: var(--sd-amber);
 }
 .sd-viewer-toast {
   position: absolute;
